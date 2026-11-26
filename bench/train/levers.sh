@@ -5,7 +5,7 @@ for l in ${LEVER//,/ }; do
   case $l in
     baseline) ;;
     grouped_gemm) LEVER_ARGS+=(--moe-grouped-gemm) ;;
-    fusion) LEVER_ARGS+=(--moe-permute-fusion --moe-router-fusion) ;;
+    fusion) LEVER_ARGS+=(--moe-permute-fusion) ;;  # --moe-router-fusion needs TE >= 2.7; container has 2.4
     overlap_a2a) LEVER_ARGS+=(--overlap-moe-expert-parallel-comm --delay-wgrad-compute); CDMC=32 ;;
     fp8) LEVER_ARGS+=(--fp8-format e4m3 --fp8-recipe blockwise --moe-router-padding-for-fp8) ;;
     distopt) LEVER_ARGS+=(--use-distributed-optimizer --overlap-grad-reduce --overlap-param-gather) ;;
