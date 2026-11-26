@@ -44,3 +44,7 @@ train-4005671,train,dense,grouped_gemm,8,32,1,4096,128,16,ok,0.544,30118,242.4
 train-4005672,train,g4,grouped_gemm,8,32,32,4096,128,16,ok,1.4859,11026,85.3
 train-4005673,train,g8,grouped_gemm,8,32,32,4096,128,16,ok,2.2796,7187,55.0
 train-4005674,train,g16,grouped_gemm,8,32,32,4096,128,16,ok,3.9331,4166,31.8
+train-4029037,train,g1,baseline,1,4,4,4096,16,16,failed,,,
+train-4029049,train,big,"grouped_gemm,distopt",1,4,4,4096,16,4,failed,,,
+train-4030688_0,train,big,"grouped_gemm,distopt",1,4,4,4096,16,4,ok,0.4739,34570,263.9
+train-4031502_0,train,g8,"grouped_gemm,overlap_a2a",2,8,8,4096,32,16,ok,1.0392,15765,120.6
