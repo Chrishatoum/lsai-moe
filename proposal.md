@@ -8,7 +8,7 @@
 |---|---|---|
 | Christophe Hatoum | `course_00651` | `@Chrishatoum` |
 | Darius Foodeei | `course_00628` | `@userdarius` |
-| Alexandros Pantalos | `course_XXXXX` [TODO] | `@Alexp34` |
+| Alexandros Pantalos | `course_00689` | `@Alexp34` |
 | Theo Le Fur | `course_XXXXX` [TODO] | `@0xtlf` |
 
 ## Objective
