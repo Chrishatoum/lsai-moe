@@ -1,0 +1,4 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline ep] concs=[8] waves=2 reps=1 in=1024 out=64 tag=SMOKE
+[2026-12-01T19:21:39.646] error: execve(): /users/course_00674/.local/bin/env: Permission denied
+srun: error: nid007185: task 0: Exited with exit code 13
+srun: Terminating StepId=4083698.0
