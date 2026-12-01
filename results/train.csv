@@ -166,3 +166,7 @@ train-4055291,train,g2,"grouped_gemm,overlap_a2a_nodw",4,16,16,4096,64,16,failed
 train-4055292,train,g4,"grouped_gemm,overlap_a2a_nodw",8,32,32,4096,128,16,failed,,,
 train-4055293,train,g8,"grouped_gemm,overlap_a2a_nodw",2,8,8,4096,32,16,ok,1.0573,15496,118.4
 train-4055294,train,g4,"grouped_gemm,overlap_a2a_nodw",4,16,16,4096,64,16,ok,1.1723,13976,115.8
+train-4064675,train,g2,"grouped_gemm,fusion,overlap_a2a",2,8,8,4096,32,16,ok,0.8418,19464,158.2
+train-4064676,train,g4,"grouped_gemm,fusion,overlap_a2a",2,8,8,4096,32,16,ok,0.7635,21460,164.0
+train-4064677,train,g8,"grouped_gemm,fusion,overlap_a2a",2,8,8,4096,32,16,ok,1.0786,15189,117.6
+train-4064678,train,g16,"grouped_gemm,fusion,overlap_a2a",2,8,8,4096,32,16,ok,1.8314,8946,68.4
