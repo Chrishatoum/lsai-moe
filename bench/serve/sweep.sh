@@ -7,10 +7,16 @@ PORT=8000; i=0
 
 header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA"; }
 
+BPATH=$PYTHONPATH
 DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
 if [ $DATA = text ]; then
   PROMPTS=${TEXT%.txt}-${SMODEL##*/}-$IN.jsonl
   python3 bench/serve/prompts.py $TEXT "$SMODEL" $IN $PROMPTS || exit 1
+  # the custom dataset loader needs pandas, which the container lacks
+  LIB=${TEXT%/*}/pylib
+  [ -d $LIB/pandas ] || python3 -m pip install -q --no-deps --target $LIB "pandas<3" python-dateutil pytz tzdata six
+  BPATH=$LIB${PYTHONPATH:+:$PYTHONPATH}
+  PYTHONPATH=$BPATH python3 -c "import pandas; pandas.read_json('$PROMPTS', lines=True)['prompt']" || exit 1
   DSET=(--dataset-name custom --dataset-path $PROMPTS --custom-output-len $OUT --skip-chat-template)
 fi
 
@@ -53,7 +59,7 @@ for LEVER in $LEVERS; do
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R
-          timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
+          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
             --num-prompts $N --request-rate inf \
             --max-concurrency $C --num-warmups $W --seed $R \
             --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos
