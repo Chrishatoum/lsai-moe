@@ -55,6 +55,19 @@ bench/submit.sh serve Qwen/Qwen3-30B-A3B cudagraph,ep
 
 Workload via env: `IN`, `OUT`, `N`, `RATE` (default 1024/512/512/inf). FP8 or MXFP4 weights by choosing a released checkpoint, e.g. `Qwen/Qwen3-30B-A3B-FP8`, `openai/gpt-oss-120b`.
 
+### Sweep: several lever sets in one job
+
+```bash
+bench/submit.sh sweep HF_MODEL ["LEVER LEVER ..."] [TIME]
+SMOKE=1 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "baseline ep"        # short check on debug, not parsed
+bench/submit.sh sweep Qwen/Qwen3-30B-A3B "" 00:45:00                  # baseline, ep, cudagraph, cudagraph,ep
+bench/submit.sh sweep mistralai/Mixtral-8x7B-v0.1 "" 01:20:00
+```
+
+One allocation, one server start per lever set, then closed-loop load at each concurrency (`CONCS`, default `32 256`): `conc` requests warm up, then `WAVES`×`conc` requests are measured (default 2), repeated `REPS` times (default 2) with a different prompt seed. The same seeds are used for every lever set, so runs pair up. Each point is its own `results/logs/serve-<job>_<i>.out`; a lever set whose server fails to start is recorded as failed and the job continues.
+
+TP vs EP: with `ep` on one engine vLLM keeps attention tensor-parallel and gives each GPU whole experts (Qwen3-30B-A3B: 32 of 128, width 768; Mixtral-8x7B: 2 of 8, width 14336) instead of a quarter-width slice of every expert. Tokens are already on every GPU, so there is no all-to-all; the cost of EP is uneven load when routing is skewed.
+
 ## Network
 
 `for n in 1 2 4 8; do sbatch -N $n bench/nccl/a2a.sbatch; done` measures all-to-all bandwidth per node count.
