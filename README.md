@@ -108,6 +108,7 @@ bench/submit.sh train g16 fp8 4                         # one model, one optimis
 bench/submit.sh serve Qwen/Qwen3-30B-A3B cudagraph      # serving with one optimisation
 
 python3 bench/parse.py                                  # logs -> results/train.csv, results/serve.csv
+python3 bench/plot.py                                   # results/train.csv -> docs/img/*.svg (charts in docs/results.md)
 ```
 
 Training optimisations: `grouped_gemm`, `fusion`, `overlap_a2a`, `fp8`, `distopt`, `recompute`, `deepep`, `grouplimit` (comma-separated to combine). Serving: `cudagraph`, `ep`, `fp8kv`, `prefix`.

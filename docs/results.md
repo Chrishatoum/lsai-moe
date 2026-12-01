@@ -2,7 +2,7 @@
 
 LSAIE Track A · team status · 1 Dec 2026 · deadline 20 Dec
 
-Same content as `docs/results.html`, without the charts. Items marked *(Darius)* were done by Darius.
+Same content as `docs/results.html`. Items marked *(Darius)* were done by Darius. The charts are drawn from `results/train.csv` by `python3 bench/plot.py`.
 
 **Question:** how small can MoE experts get before the network slows training down? We train models with the same work per token but finer experts (g1 to g16) on 1 to 8 Clariden nodes, measure where speed drops, and test which optimisations recover it.
 
@@ -72,6 +72,8 @@ g1 and g2 stop early because they have fewer experts than there are GPUs on 4 or
 
 Grouped GEMM computes all of a GPU's experts as one job.
 
+![Training speed per GPU on 1 to 8 nodes, without optimisations and with grouped GEMM](img/grouped_gemm.svg)
+
 | Model | 1 node | 2 nodes | 4 nodes | 8 nodes | 1-node gain over baseline |
 |---|---|---|---|---|---|
 | g1 | 25,959 | 25,489 | – | – | 1.2× |
@@ -87,6 +89,8 @@ Grouped GEMM computes all of a GPU's experts as one job.
 ## Training tricks, one at a time *(Darius)*
 
 Change in speed when one trick is added to grouped GEMM, same model and node count. The first column is grouped GEMM alone in tokens/s/GPU. "crash" means the run failed; "–" means not run.
+
+![Change in speed for each trick added to grouped GEMM, per model and node count](img/levers.svg)
 
 **1 node**
 
@@ -134,6 +138,8 @@ Noise: repeated runs differ by 1–4% on one or two nodes, but two identical den
 - **Distributed optimizer, recompute and group-limited routing show no consistent gain.** Recompute costs 3–9% on one node.
 
 ### Tricks combined, 2 nodes *(Darius)*
+
+![Speed on 2 nodes with grouped GEMM, comm overlap and fusion, against the 1-node speed](img/combined.svg)
 
 | Model | grouped GEMM | + overlap | + fusion + overlap | vs grouped GEMM |
 |---|---|---|---|---|
