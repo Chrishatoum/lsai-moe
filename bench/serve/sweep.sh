@@ -5,7 +5,14 @@
 cd "$REPO"
 PORT=8000; i=0
 
-header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3"; }
+header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA"; }
+
+DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
+if [ $DATA = text ]; then
+  PROMPTS=${TEXT%.txt}-${SMODEL##*/}-$IN.jsonl
+  python3 bench/serve/prompts.py $TEXT "$SMODEL" $IN $PROMPTS || exit 1
+  DSET=(--dataset-name custom --dataset-path $PROMPTS --custom-output-len $OUT --skip-chat-template)
+fi
 
 for LEVER in $LEVERS; do
   FLAGS=(--tensor-parallel-size $GPUS --max-model-len $((IN + OUT + 128)) --port $PORT)
@@ -36,6 +43,9 @@ for LEVER in $LEVERS; do
     out=results/logs/serve-${JOB}_$i.out; i=$((i + 1))
     { header - 0 0; echo "server did not start, see $slog"; tail -n 40 "$slog"; } > "$out"
   else
+    nvidia-smi --query-gpu=timestamp,index,utilization.gpu,power.draw,memory.used --format=csv,noheader,nounits -l 1 \
+      > results/logs/gpu-${JOB}_${LEVER//,/+}.csv 2> /dev/null &
+    SMI=$!
     for C in $CONCS; do
       for R in $(seq $REPS); do
         out=results/logs/serve-${JOB}_$i.out; i=$((i + 1))
@@ -43,14 +53,15 @@ for LEVER in $LEVERS; do
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R
-          timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT --dataset-name random \
-            --random-input-len $IN --random-output-len $OUT --num-prompts $N --request-rate inf \
+          timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
+            --num-prompts $N --request-rate inf \
             --max-concurrency $C --num-warmups $W --seed $R \
             --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos
           echo "bench exit $?"
         } > "$out" 2>&1
       done
     done
+    kill $SMI 2> /dev/null
   fi
 
   kill $PID 2> /dev/null; wait $PID 2> /dev/null
