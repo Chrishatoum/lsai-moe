@@ -19,7 +19,7 @@ for l in ${LEVERS//,/ }; do
 done
 echo "sweep model=$SMODEL levers=[$LEVERS] concs=[$CONCS] waves=$WAVES reps=$REPS in=$IN out=$OUT tag=$TAG"
 
-srun --environment=vllm env REPO="$PWD" JOB=$SLURM_JOB_ID TAG=$TAG SMODEL="$SMODEL" LEVERS="$LEVERS" GPUS=$GPUS \
+srun --environment=vllm /usr/bin/env REPO="$PWD" JOB=$SLURM_JOB_ID TAG=$TAG SMODEL="$SMODEL" LEVERS="$LEVERS" GPUS=$GPUS \
   IN=$IN OUT=$OUT CONCS="$CONCS" WAVES=$WAVES REPS=$REPS \
   START_TIMEOUT=${START_TIMEOUT:-1500} BENCH_TIMEOUT=${BENCH_TIMEOUT:-600} \
   bash bench/serve/sweep.sh
