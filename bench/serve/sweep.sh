@@ -5,7 +5,7 @@
 cd "$REPO"
 PORT=8000; i=0
 
-header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA"; }
+header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA ckpt=$CKPT"; }
 
 BPATH=$PYTHONPATH
 DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
@@ -20,9 +20,11 @@ if [ $DATA = text ]; then
   DSET=(--dataset-name custom --dataset-path $PROMPTS --custom-output-len $OUT --skip-chat-template)
 fi
 
+MAXC=$(echo $CONCS | tr ' ' '\n' | sort -n | tail -1)
+
 for LEVER in $LEVERS; do
   FLAGS=(--tensor-parallel-size $GPUS --max-model-len $((IN + OUT + 128)) --port $PORT)
-  EAGER=1; PREFIX=0
+  EAGER=1; PREFIX=0; CKPT=$SMODEL
   for l in ${LEVER//,/ }; do
     case $l in
       baseline) ;;
@@ -30,14 +32,19 @@ for LEVER in $LEVERS; do
       ep) FLAGS+=(--enable-expert-parallel) ;;
       fp8kv) FLAGS+=(--kv-cache-dtype fp8) ;;
       prefix) PREFIX=1 ;;
+      fp8w) CKPT=$FP8W ;;
+      int4w) CKPT=$INT4W ;;
+      chunk*) FLAGS+=(--max-num-batched-tokens ${l#chunk}) ;;
     esac
   done
   [ $EAGER = 1 ] && FLAGS+=(--enforce-eager)
   [ $PREFIX = 0 ] && FLAGS+=(--no-enable-prefix-caching)
+  [ $CKPT != $SMODEL ] && FLAGS+=(--served-model-name $SMODEL)  # same name, prompts and client for every checkpoint
+  [ $MAXC -gt 256 ] && FLAGS+=(--max-num-seqs $MAXC)
 
   slog=results/logs/vllm-server-${JOB}_${LEVER//,/+}.log
-  echo "$(date +%T) start $LEVER: vllm serve $SMODEL ${FLAGS[*]}"
-  vllm serve "$SMODEL" "${FLAGS[@]}" > "$slog" 2>&1 &
+  echo "$(date +%T) start $LEVER: vllm serve $CKPT ${FLAGS[*]}"
+  vllm serve "$CKPT" "${FLAGS[@]}" > "$slog" 2>&1 &
   PID=$!; SECONDS=0; UP=0
   while kill -0 $PID 2> /dev/null && [ $SECONDS -lt $START_TIMEOUT ]; do
     curl -sf localhost:$PORT/health > /dev/null && { UP=1; break; }
