@@ -79,3 +79,30 @@ TP vs EP: with `ep` on one engine vLLM keeps attention tensor-parallel and gives
 `for n in 1 2 4 8; do sbatch -N $n bench/nccl/a2a.sbatch; done` measures all-to-all bandwidth per node count.
 
 On the login node use `python3`, not `python`: `python3 bench/parse.py`.
+
+### Prefix caching on real-text prompts
+
+On Clariden, run `bash env/setup.sh` once for the clone. From the repo root:
+
+```bash
+P=bench/serve/prefix
+JOB=$(bash "$P/submit.sh" qwen smoke)
+echo "$JOB"
+squeue -u "$USER"
+# After the array finishes
+python3 "$P/report.py" "${JOB%%;*}" smoke
+```
+
+Repeat with `full` in both commands to collect measurements, and substitute
+`mixtral` for `qwen` to run the second model. Each array runs four TP4 cases,
+one at a time: distinct prefixes with cache off/on (indices 0/1) and a shared
+768-token prefix with cache off/on (indices 2/3). Inputs are 1,024 tokens with
+matched suffixes across workloads and identical requests within each cache pair.
+
+Full runs use CUDA graphs, 512 output tokens, concurrency 256 and two seeded
+repeats. Each repeat starts a fresh server and uses 256 separate warmup requests
+before the 512 measured requests. Warmup primes the shared prefix. Smoke runs
+use shorter outputs and one repeat. The report prints generated tokens/s/GPU
+and p50/p99 time to first token averaged over repeats. Per-repeat measurements
+are in `results/prefix-<array>.csv`. For missing or failed points inspect
+`results/logs/prefix-<array>_<index>.log` and the corresponding server and client logs.
