@@ -1,0 +1,149 @@
+import csv, os, collections
+
+# Serving charts for docs/serving.md, drawn as plain SVG (no dependencies), same look as bench/plot.py.
+OUT = "docs/img"
+INK, INK2, GRID, AXIS, SURF = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
+BLUE, ORANGE, GREY, RED = "#257de0", "#f47230", "#b9b9b9", "#ec4647"
+Q, M = "Qwen/Qwen3-30B-A3B", "mistralai/Mixtral-8x7B-v0.1"
+NAME = {Q: "Qwen3-30B-A3B", M: "Mixtral-8x7B"}
+
+R = collections.defaultdict(list)  # (job, lever, concurrency) -> rows of the repeats
+for r in csv.DictReader(open("results/serve.csv")):
+    if r["status"] == "ok" and r.get("conc"):
+        R[r["job"].split("-")[1].split("_")[0], r["lever"], int(r["conc"])].append(r)
+
+def mean(job, lever, conc, col="out_tok_s_gpu"):
+    rs = R[job, lever, conc]
+    return sum(float(r[col]) for r in rs) / len(rs)
+
+def text(x, y, s, anchor="start", fill=INK2, size=12, weight=400):
+    return '<text x="%.1f" y="%.1f" text-anchor="%s" fill="%s" font-size="%s" font-weight="%s">%s</text>' % (x, y, anchor, fill, size, weight, s)
+
+def save(name, w, h, title, sub, body):
+    os.makedirs(OUT, exist_ok=True)
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
+           'font-family="system-ui, -apple-system, \'Segoe UI\', sans-serif"><title>%s</title>'
+           '<rect x="0.5" y="0.5" width="%d" height="%d" rx="8" fill="%s" stroke="%s"/>'
+           % (w, h, w, h, title, w - 1, h - 1, SURF, GRID))
+    svg += text(24, 30, title, fill=INK, size=15, weight=600) + text(24, 50, sub, size=12.5) + body + "</svg>\n"
+    open("%s/%s.svg" % (OUT, name), "w").write(svg)
+
+def yaxis(x0, x1, top, bot, ymax, step, fmt="{:,}"):
+    s = ""
+    for t in range(0, ymax + 1, step):
+        y = bot - (bot - top) * t / ymax
+        s += '<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="%s"/>' % (x0, x1, y, y, AXIS if t == 0 else GRID)
+        s += text(x0 - 8, y + 4, fmt.format(t), "end")
+    return s
+
+def legend(items, x=24, y=72):
+    s = ""
+    for label, c in items:
+        s += '<rect x="%d" y="%d" width="12" height="12" rx="2" fill="%s"/>' % (x, y - 6, c) + text(x + 18, y + 4, label)
+        x += 18 + len(label) * 6.7 + 22
+    return s
+
+def bars(name, title, sub, series, groups, note):
+    # series: [(label, colour)]; groups: [(label, [values], text above the pair)]
+    W, H, top, bot, ymax, x0, x1 = 860, 416, 116, 340, 5000, 64, 836
+    ys = lambda v: bot - (bot - top) * v / ymax
+    b = legend(series) + yaxis(x0, x1, top, bot, ymax, 1000)
+    band = (x1 - x0) / float(len(groups))
+    for i, (label, vals, above) in enumerate(groups):
+        cx = x0 + band * (i + .5)
+        for k, v in enumerate(vals):
+            bx, by = cx - 31 + k * 38, ys(v)
+            b += '<path d="M%.1f %d V%.1f a4 4 0 0 1 4 -4 h16 a4 4 0 0 1 4 4 V%d Z" fill="%s"/>' % (bx, bot, by + 4, bot, series[k][1])
+            b += text(bx + 12, by - 6, "{:,.0f}".format(v), "middle", size=11)
+        b += text(cx, ys(max(vals)) - 24, above, "middle", fill=INK, weight=600)
+        b += text(cx, bot + 20, label[0], "middle", fill=INK) + text(cx, bot + 36, label[1], "middle", size=11.5)
+    b += text(24, H - 12, note, size=11.5)
+    save(name, W, H, title, sub, b)
+
+def groups(jobs, a, b, above):
+    g = []
+    for m in (Q, M):
+        for c in (32, 256):
+            va, vb = mean(jobs[m], a, c), mean(jobs[m], b, c)
+            g.append(((NAME[m], "%d requests at once" % c), [va, vb], above(va, vb)))
+    return g
+
+def cudagraph():
+    jobs = {Q: "4083785", M: "4083786"}
+    bars("serve_cudagraph", "CUDA graphs are the largest serving gain",
+         "Unoptimised server against the same server with CUDA graphs, TP=4, random-token prompts",
+         [("unoptimised (eager)", GREY), ("CUDA graphs", BLUE)],
+         groups(jobs, "baseline", "cudagraph", lambda a, b: "%.1f×" % (b / a)),
+         "Generated tokens/s per GPU, mean of 2 repeats. 1,024 tokens in, 512 out.")
+
+def tp_ep():
+    jobs = {Q: "4087619", M: "4087620"}
+    bars("serve_tp_ep", "Expert parallelism never beats tensor parallelism on one node",
+         "Same server with experts sliced across GPUs (TP) or placed whole on one GPU each (EP), CUDA graphs, real-text prompts",
+         [("TP", BLUE), ("EP", ORANGE)],
+         groups(jobs, "cudagraph", "cudagraph,ep", lambda a, b: ("EP %+.0f%%" % (100 * (b / a - 1))).replace("-", "−")),
+         "Generated tokens/s per GPU, mean of 2 repeats. Qwen3 has 128 experts of width 768, Mixtral 8 of width 14,336.")
+
+LEVERS = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,ep", "EP, BF16 weights"), ("cudagraph,ep,fp8w", "EP + FP8 weights"),
+          ("cudagraph,ep,int4w", "EP + INT4 weights"), ("cudagraph,chunk2048", "prefill budget 2,048"), ("cudagraph,chunk32768", "prefill budget 32,768")]
+
+def levers():
+    job, W, rh, y0, x00, pw, lo, hi = "4088844", 860, 30, 132, 190, 290, -40, 10
+    b = legend([("faster", BLUE), ("slower", RED), ("within ±3%, the run-to-run noise", GREY)])
+    for p, c in enumerate((32, 256)):
+        x0 = x00 + p * (pw + 50)
+        xs = lambda d: x0 + pw * (d - lo) / float(hi - lo)
+        b += text(x0, y0 - 22, "%d requests at once" % c, fill=INK, size=13, weight=600)
+        for t in range(lo, hi + 1, 10):
+            b += '<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s"/>' % (xs(t), xs(t), y0 - 8, y0 + 6 * rh, AXIS if t == 0 else GRID)
+            b += text(xs(t), y0 + 6 * rh + 16, ("%+d%%" % t).replace("-", "−") if t else "0", "middle", size=11)
+        ref = mean(job, "cudagraph", c)
+        for j, (lv, label) in enumerate(LEVERS):
+            y, d = y0 + j * rh, 100 * (mean(job, lv, c) / ref - 1)
+            if p == 0:
+                b += text(x00 - 16, y + 16, label, "end", fill=INK)
+            col = GREY if abs(d) < 3 else BLUE if d > 0 else RED
+            w, r = abs(xs(d) - xs(0)), min(4, abs(xs(d) - xs(0)))
+            if d > 0:
+                b += '<path d="M%.1f %d h%.1f a%.1f %.1f 0 0 1 %.1f %.1f v%.1f a%.1f %.1f 0 0 1 -%.1f %.1f h-%.1f Z" fill="%s"/>' % (
+                    xs(0), y + 4, w - r, r, r, r, r, 16 - 2 * r, r, r, r, r, w - r, col)
+            else:
+                b += '<path d="M%.1f %d h-%.1f a%.1f %.1f 0 0 0 -%.1f %.1f v%.1f a%.1f %.1f 0 0 0 %.1f %.1f h%.1f Z" fill="%s"/>' % (
+                    xs(0), y + 4, w - r, r, r, r, r, 16 - 2 * r, r, r, r, r, w - r, col)
+            b += text(xs(d) + (6 if d > 0 else -6), y + 16, ("%+.0f%%" % d).replace("-", "−"), "start" if d > 0 else "end", fill=INK, size=11.5, weight=600)
+    H = y0 + 6 * rh + 52
+    b += text(24, H - 12, "Change in generated tokens/s per GPU against TP + CUDA graphs in the same job (1,170 and 3,894). Mean of 2 repeats.", size=11.5)
+    save("serve_levers", W, H, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load",
+         "Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", b)
+
+def batching():
+    W, H, top, bot, pw = 860, 416, 116, 340, 330
+    jobs, CONCS = [(Q, "4088845", BLUE), (M, "4092025", ORANGE)], [32, 64, 128, 256, 512, 1024]
+    b = ""
+    for i, (m, _, c) in enumerate(jobs):
+        x = 24 + i * 150
+        b += '<line x1="%d" x2="%d" y1="72" y2="72" stroke="%s" stroke-width="2" stroke-linecap="round"/>' % (x, x + 16, c)
+        b += '<circle cx="%d" cy="72" r="4" fill="%s" stroke="%s" stroke-width="2"/>' % (x + 8, c, SURF) + text(x + 22, 76, NAME[m])
+    panels = [("Generated tokens/s per GPU", "out_tok_s_gpu", 5000, 1000, "{:,}"), ("Median time per token, ms", "p50_tpot_ms", 100, 20, "{}")]
+    for p, (label, col, ymax, step, fmt) in enumerate(panels):
+        x0 = 64 + p * (pw + 76)
+        xs = lambda c: x0 + 20 + CONCS.index(c) * (pw - 40) / 5.0
+        ys = lambda v: bot - (bot - top) * v / ymax
+        b += text(x0, top - 14, label, fill=INK, size=13, weight=600) + yaxis(x0, x0 + pw, top, bot, ymax, step, fmt)
+        for c in CONCS:
+            b += text(xs(c), bot + 20, "{:,}".format(c), "middle")
+        b += text(x0 + pw / 2, bot + 38, "requests at once", "middle", size=11.5)
+        for m, job, colr in jobs:
+            pts = [(xs(c), ys(mean(job, "cudagraph", c, col))) for c in CONCS]
+            b += '<polyline fill="none" stroke="%s" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="%s"/>' % (
+                colr, " ".join("%.1f,%.1f" % q for q in pts))
+            for q in pts:
+                b += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="2"/>' % (q[0], q[1], colr, SURF)
+            v = mean(job, "cudagraph", 1024, col)
+            b += text(pts[-1][0] + 10, pts[-1][1] + 4, "{:,.0f}".format(v), fill=INK, size=11.5, weight=600)
+    b += text(24, H - 12, "TP=4, CUDA graphs, real-text prompts, mean of 2 repeats. The two Qwen3 repeats at 512 differ by 15% (4,498 and 3,866).", size=11.5)
+    save("serve_batching", W, H, "More requests at once stop paying off between 256 and 512",
+         "Throughput and time per token as the number of concurrent requests doubles", b)
+
+cudagraph(); tp_ep(); levers(); batching()
+print("wrote %s/serve_{cudagraph,tp_ep,levers,batching}.svg" % OUT)

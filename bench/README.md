@@ -90,6 +90,8 @@ DATA=text CONCS="32 64 128 256 512 1024" bench/submit.sh sweep Qwen/Qwen3-30B-A3
 
 TP vs EP: with `ep` on one engine vLLM keeps attention tensor-parallel and gives each GPU whole experts (Qwen3-30B-A3B: 32 of 128, width 768; Mixtral-8x7B: 2 of 8, width 14336) instead of a quarter-width slice of every expert. Tokens are already on every GPU, so there is no all-to-all; the cost of EP is uneven load when routing is skewed.
 
+Serving results are written up in `docs/serving.md`; `python3 bench/plot_serve.py` redraws its charts in `docs/img/` from `results/serve.csv`.
+
 ## Network
 
 `for n in 1 2 4 8; do sbatch -N $n bench/nccl/a2a.sbatch; done` measures all-to-all bandwidth per node count.
