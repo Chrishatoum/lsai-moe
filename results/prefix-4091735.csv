@@ -1,0 +1,9 @@
+point,rep,gpus,workload,cache,kind,model,lever,rate,n,mode,batch,attempt,in,out,status,out_tok_s_gpu,failed_reqs,p50_ttft_ms,p90_ttft_ms,p99_ttft_ms,p50_tpot_ms,p90_tpot_ms,p99_tpot_ms,p50_itl_ms,p90_itl_ms,p99_itl_ms,completed
+0,1,4,distinct,0,serve,Qwen/Qwen3-30B-A3B,cudagraph,inf,512,full,4091735,0,1024,512,ok,3890,0.0,618.46,2417.65,2849.9,14.78,15.09,15.4,11.55,12.16,74.91,512.0
+0,2,4,distinct,0,serve,Qwen/Qwen3-30B-A3B,cudagraph,inf,512,full,4091735,0,1024,512,ok,3916,0.0,597.25,2313.49,2692.22,14.81,15.06,15.45,11.49,12.06,74.38,512.0
+1,1,4,distinct,1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",inf,512,full,4091735,0,1024,512,ok,3925,0.0,450.61,2341.11,2784.54,14.96,15.03,15.35,11.5,12.01,74.51,512.0
+1,2,4,distinct,1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",inf,512,full,4091735,0,1024,512,ok,3911,0.0,454.26,2386.14,2818.81,15.02,15.12,15.32,11.47,12.05,75.1,512.0
+2,1,4,shared,0,serve,Qwen/Qwen3-30B-A3B,cudagraph,inf,512,full,4091735,0,1024,512,ok,3932,0.0,452.68,2347.02,2773.09,14.85,15.03,15.4,11.52,12.11,74.49,512.0
+2,2,4,shared,0,serve,Qwen/Qwen3-30B-A3B,cudagraph,inf,512,full,4091735,0,1024,512,ok,3923,0.0,597.14,2338.81,2774.97,14.69,15.04,15.37,11.52,12.11,74.38,512.0
+3,1,4,shared,1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",inf,512,full,4091735,0,1024,512,ok,5055,0.0,662.64,987.42,1094.58,11.32,11.65,11.82,10.77,11.38,30.6,512.0
+3,2,4,shared,1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",inf,512,full,4091735,0,1024,512,ok,5046,0.0,714.72,1073.84,1188.88,11.26,11.59,11.73,10.71,11.33,24.97,512.0
