@@ -106,3 +106,28 @@ use shorter outputs and one repeat. The report prints generated tokens/s/GPU
 and p50/p99 time to first token averaged over repeats. Per-repeat measurements
 are in `results/prefix-<array>.csv`. For missing or failed points inspect
 `results/logs/prefix-<array>_<index>.log` and the corresponding server and client logs.
+
+### Throughput at a latency target
+
+From the project root, with the prefix benchmark's War and Peace corpus in scratch
+and the vLLM environment configured, submit one four-GPU allocation per model:
+
+```bash
+mkdir -p results/logs
+sbatch bench/serve/latency/run.sbatch qwen
+sbatch bench/serve/latency/run.sbatch mixtral
+```
+
+Set `VLLM_ENV` at submission if the EDF has a different name. Each job uses
+TP4 with CUDA graphs, prefix caching disabled, and distinct 1,024-token prompts
+with 512-token outputs. For each seed, warm up on 32 separate prompts, then offer
+4, 8, 16, 24, 32 and 40 requests/s with no client concurrency cap. Each rate gets
+2,048 requests per repeat. Repeat two reverses the rate order on the same server.
+
+A rate qualifies if **both repeats** complete all requests without failures,
+p99 TTFT ≤1,000 ms, p99 TPOT ≤50 ms, and achieved requests/s ≥90% of the offered
+rate (including drain). Among qualifying rates select the highest mean generated
+tokens/s. A passing highest tested rate leaves the upper bound open. Per-repeat
+latencies, achieved throughput, and pass flags are in `results/latency-JOB-a0.csv`.
+The job prints its selection to `results/logs/latency-JOB.log`. Regenerate it
+with `python3 -m bench.serve.latency.report JOB` (add `--attempt N` for a retry).
