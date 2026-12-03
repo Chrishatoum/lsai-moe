@@ -1,0 +1,5 @@
+point,rep,gpus,workload,cache,kind,model,lever,rate,n,mode,batch,attempt,in,out,status,out_tok_s_gpu,failed_reqs,p50_ttft_ms,p90_ttft_ms,p99_ttft_ms,p50_tpot_ms,p90_tpot_ms,p99_tpot_ms,p50_itl_ms,p90_itl_ms,p99_itl_ms,completed
+0,1,4,distinct,0,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,inf,16,smoke,4091751,0,1024,32,ok,140,0.0,184.28,209.59,210.02,8.4,10.46,12.66,8.44,9.27,9.5,16.0
+1,1,4,distinct,1,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,prefix",inf,16,smoke,4091751,0,1024,32,ok,142,0.0,180.55,199.24,199.53,8.39,10.53,12.68,8.43,9.1,9.82,16.0
+2,1,4,shared,0,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,inf,16,smoke,4091751,0,1024,32,ok,143,0.0,177.53,201.38,201.92,8.38,10.43,12.69,8.47,9.0,9.51,16.0
+3,1,4,shared,1,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,prefix",inf,16,smoke,4091751,0,1024,32,ok,181,0.0,88.62,100.6,108.92,8.33,8.99,10.5,8.35,8.65,10.82,16.0
