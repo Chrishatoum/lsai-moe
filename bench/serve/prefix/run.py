@@ -65,20 +65,23 @@ def run(temp):
     model, mode = os.environ["MODEL"], os.environ["MODE"]
     index = int(os.environ["SLURM_ARRAY_TASK_ID"])
     workload, cache = POINTS[index]
+    job = os.environ["SLURM_ARRAY_JOB_ID"]
+    attempt = os.environ.get("SLURM_RESTART_COUNT", "0")
+    run_case(temp, model, mode, workload, cache, 4, index, job, attempt, f"prefix-{job}_{index}-a{attempt}")
+
+
+def run_case(temp, model, mode, workload, cache, tp, index, job, attempt, stem):
     smoke = mode == "smoke"
     count = 16 if smoke else 512
     out = 32 if smoke else 512
     warm_count = 4 if smoke else 256
     root = Path("results/logs")
-    job = os.environ["SLURM_ARRAY_JOB_ID"]
-    attempt = os.environ.get("SLURM_RESTART_COUNT", "0")
-    stem = f"prefix-{job}_{index}-a{attempt}"
     for rep in range(1, (1 if smoke else REPEATS) + 1):
         # A fresh server prevents cached requests from leaking between repeats.
         warm, measured = prompts(model, Path(os.environ["TEXT"]), temp, workload, count, warm_count, rep)
         label = f"{stem}-r{rep}"
         with (root / (label + ".server")).open("w") as log:
-            command = ["vllm", "serve", model, "--tensor-parallel-size", "4",
+            command = ["vllm", "serve", model, "--tensor-parallel-size", str(tp),
                        "--max-model-len", str(1024 + out + 128),
                        "--enable-prefix-caching" if cache else "--no-enable-prefix-caching"]
             server = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -99,7 +102,7 @@ def run(temp):
                 args = base + ["--dataset-path", str(measured), "--num-prompts", str(count),
                                "--request-rate", "inf", "--max-concurrency", str(8 if smoke else 256)]
                 meta = dict(kind="serve", model=model, lever="cudagraph,prefix" if cache else "cudagraph",
-                            gpus=4, workload=workload, cache=int(cache), rate="inf", rep=rep, n=count,
+                            gpus=tp, workload=workload, cache=int(cache), rate="inf", rep=rep, n=count,
                             mode=mode, point=index, batch=job, attempt=attempt, **{"in": 1024, "out": out})
                 with (root / (label + ".out")).open("w") as result:
                     print("SMOKE" if smoke else "BENCH", *(f"{k}={v}" for k, v in meta.items()),

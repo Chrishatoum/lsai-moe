@@ -131,3 +131,20 @@ tokens/s. A passing highest tested rate leaves the upper bound open. Per-repeat
 latencies, achieved throughput, and pass flags are in `results/latency-JOB-a0.csv`.
 The job prints its selection to `results/logs/latency-JOB.log`. Regenerate it
 with `python3 -m bench.serve.latency.report JOB` (add `--attempt N` for a retry).
+
+### GPUs per model copy (TP1/2/4)
+
+From the project root, with the prefix experiment's corpus and EDF, run
+`mkdir -p results/logs` and `sbatch bench/serve/tp/run.sbatch`. Set `VLLM_ENV`
+at submission if using a named EDF. One four-GPU node allocation runs Qwen and
+Mixtral serially. Each job step requests the active GPU count of its single vLLM copy.
+TP1 and TP2 use exactly the prefix benchmark's full distinct/cache-off control:
+two seeds, 256 warmups, and 512 requests of 1,024 input / 512 output tokens at
+concurrency 256. TP4 uses the corresponding raw control logs (Qwen 4091735,
+Mixtral 4091842, point 0). Keep those four .out files under `results/logs/`.
+
+The job prints mean generated tokens/s per copy and per active GPU and writes
+`results/tp-JOB-a0.csv` with both repeats. To regenerate, use
+`python3 -m bench.serve.tp.report JOB`. If a configuration fails, the other
+configurations still run. Check its .log and .server files for the cause before
+attributing a missing measurement to model fit.
