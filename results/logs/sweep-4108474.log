@@ -1,0 +1,23 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,attnflashinfer cudagraph,attntriton_attn] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+19:01:02 start cudagraph: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+19:02:53 server up=1 after 111s
+19:02:53 cudagraph conc=32 rep=1 -> results/logs/serve-4108474_0.out
+19:03:18 cudagraph conc=32 rep=2 -> results/logs/serve-4108474_1.out
+19:03:40 cudagraph conc=256 rep=1 -> results/logs/serve-4108474_2.out
+19:04:20 cudagraph conc=256 rep=2 -> results/logs/serve-4108474_3.out
+19:04:53 start cudagraph,attnflashinfer: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --attention-backend flashinfer --no-enable-prefix-caching
+19:08:19 server up=1 after 206s
+19:08:19 cudagraph,attnflashinfer conc=32 rep=1 -> results/logs/serve-4108474_4.out
+19:08:46 cudagraph,attnflashinfer conc=32 rep=2 -> results/logs/serve-4108474_5.out
+19:09:08 cudagraph,attnflashinfer conc=256 rep=1 -> results/logs/serve-4108474_6.out
+19:09:50 cudagraph,attnflashinfer conc=256 rep=2 -> results/logs/serve-4108474_7.out
+19:10:23 start cudagraph,attntriton_attn: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --attention-backend triton_attn --no-enable-prefix-caching
+19:13:44 server up=1 after 201s
+19:13:44 cudagraph,attntriton_attn conc=32 rep=1 -> results/logs/serve-4108474_8.out
+19:14:11 cudagraph,attntriton_attn conc=32 rep=2 -> results/logs/serve-4108474_9.out
+19:14:32 cudagraph,attntriton_attn conc=256 rep=1 -> results/logs/serve-4108474_10.out
+19:15:14 cudagraph,attntriton_attn conc=256 rep=2 -> results/logs/serve-4108474_11.out
+19:15:48 done, 12 result files
