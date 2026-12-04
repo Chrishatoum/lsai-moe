@@ -179,7 +179,7 @@ The loss after 15 steps is the same as with the normal exchange (8.73 against 8.
 - Group-limited routing (each token uses experts on one node only) helps much more here than in the normal exchange, where it gave nothing: it cuts cross-node data to 12 MB.
 - FP8 for the cross-node stage adds 0–6% on top (forward and backward).
 
-Queued (4 Dec): g4, g8 and g16 on 2, 4 and 8 nodes, and FP8 on 4 and 8 nodes.
+Queued (4 Dec): g4, g8 and g16 on 2, 4 and 8 nodes, alone and with group-limited routing; FP8 on 4 and 8 nodes; the `big` model on 4 and 8 nodes; together with comm overlap and with fusion; the exchange-only benchmark on 8 nodes.
 
 ## Serving
 
