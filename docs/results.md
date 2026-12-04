@@ -23,7 +23,7 @@ All training numbers are tokens/s per GPU: hidden size 2048, 16 layers, sequence
 | done | g1 runs *(Darius)* | g1 trains on 1 and 2 nodes; jobs no longer pick up the host's conda Python |
 | done | Training tricks one at a time *(Darius)* | 113 runs, 110 finished, 3 crashed |
 | in progress | Tricks combined *(Darius)* | measured on 2 nodes only |
-| in progress | Two-stage token exchange prototype *(Darius)* | `proto/hier_a2a`, code only, no measurements yet |
+| in progress | Two-stage token exchange *(Darius)* | `proto/hier_a2a`: g16 on 2 and 4 nodes 1.7–1.9× faster than grouped GEMM alone; g4, g8 and 8 nodes queued |
 | to do | Serving tricks one at a time | only the baseline exists; `serve.sbatch` now stops if the server crashes *(Darius)* |
 | to do | Headline run | `big` model defined (~40B parameters) *(Darius)*; only a 4-layer test on one node: 34,570 tokens/s per GPU at 264 TFLOP/s |
 | to do | Report | `report.md` |
@@ -152,17 +152,46 @@ Fusion on top of overlap does not add up: slightly better for g4 and g16, worse 
 
 Overlap without delayed weight gradients (`overlap_a2a_nodw`) was tried twice: g8 on 2 nodes 15,496 (+23%), g4 on 4 nodes 13,976 (−6%, where normal overlap gave +16%).
 
+## Two-stage token exchange *(Darius)*
+
+The normal exchange sends a separate copy of a token over the network for every expert it goes to. With g16 a token goes to 16 experts, and on 4 nodes several of them usually sit on the same remote node, so the same token crosses the slow network several times. The two-stage exchange (`proto/hier_a2a`) sends each token at most once to each remote node over Slingshot; that node then copies it to its own GPUs over NVLink, which is about 6× faster. Results travel back the same way, summed inside the node before crossing the network. It replaces Megatron's token dispatcher at run time; the Megatron checkout is not changed.
+
+Correctness: on a small test the outputs and gradients match the normal exchange to rounding error (relative 1e-7 in FP32).
+
+**Inside Megatron**, g16 with grouped GEMM, same settings as the sweep (one run each, 29 Nov):
+
+| Nodes | grouped GEMM | + comm overlap (best stock trick) | two-stage exchange | vs grouped GEMM |
+|---|---|---|---|---|
+| 2 | 7,645 | 8,634 | 13,267 | 1.74× |
+| 4 | 4,720 | 5,766 | 9,128 | 1.93× |
+
+The loss after 15 steps is the same as with the normal exchange (8.73 against 8.72). On 2 nodes g16 now reaches 75% of its 1-node speed, against 51% with comm overlap and fusion.
+
+**Exchange alone** (`bench_hier.py`, one MoE layer, 4,096 tokens per GPU, forward and backward), speed-up over the normal exchange:
+
+| Model | 2 nodes | 4 nodes | 2 nodes, group-limited | 4 nodes, group-limited |
+|---|---|---|---|---|
+| g4 | 1.11× | 1.04× | 1.37× | 1.68× |
+| g8 | 1.71× | 1.50× | 2.20× | 2.77× |
+| g16 | 2.57× | 2.29× | 3.32× | 4.45× |
+
+- The gain grows with granularity: the more experts per token, the more duplicate copies there are to remove. For g16 on 4 nodes the data each GPU sends across nodes drops from 192 MB to 48 MB.
+- Group-limited routing (each token uses experts on one node only) helps much more here than in the normal exchange, where it gave nothing: it cuts cross-node data to 12 MB.
+- FP8 for the cross-node stage adds 0–6% on top (forward and backward).
+
+Queued (4 Dec): g4, g8 and g16 on 2, 4 and 8 nodes, and FP8 on 4 and 8 nodes.
+
 ## Serving
 
 Qwen3-30B-A3B, 1 node, TP=4, no optimisations, 512 requests at once (1024 tokens in, 512 out): 1,922 output tokens/s per GPU, median time to first token 3.3 s, median time per following token 50 ms. No serving tricks measured yet.
 
 ## Next steps
 
-1. Fix or work around the overlap crash; it blocks g4 on 8 nodes.
-2. Combined tricks on 4 and 8 nodes, with repeated runs for the noisy cases.
-3. Measure the two-stage token exchange (`proto/hier_a2a/run_bench.sbatch`) against the normal all-to-all.
-4. Serving tricks one at a time: `cudagraph`, `ep`, `fp8kv`, FP8 checkpoint; Mixtral for comparison.
-5. Headline run with the full `big` model.
-6. `report.md`.
+Queued on 4 Dec *(Darius)*: the full `big` model on 4 and 8 nodes with each trick, combined tricks on 4 and 8 nodes, repeats of the noisy 4- and 8-node runs, and the two-stage exchange on 8 nodes.
+
+1. Pick the headline trick set from those results; try the two-stage exchange on `big`.
+2. Fix or work around the overlap crash; it blocks g4 on 8 nodes.
+3. Serving: see `docs/serving.md`.
+4. `report.md`.
 
 Raw logs are in `results/logs`, all 171 training runs in `results/train.csv`, serving in `results/serve.csv`.
