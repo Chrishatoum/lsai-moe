@@ -56,3 +56,11 @@ prefix-4091735_2-a0-r1,serve,Qwen/Qwen3-30B-A3B,cudagraph,4,1024,512,512,inf,ok,
 prefix-4091735_2-a0-r2,serve,Qwen/Qwen3-30B-A3B,cudagraph,4,1024,512,512,inf,ok,3923,0.0,597.14,2338.81,2774.97,14.69,15.04,15.37,11.52,12.11,74.38,256,2,text,shared,0,full,2,4091735,0
 prefix-4091735_3-a0-r1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",4,1024,512,512,inf,ok,5055,0.0,662.64,987.42,1094.58,11.32,11.65,11.82,10.77,11.38,30.6,256,1,text,shared,1,full,3,4091735,0
 prefix-4091735_3-a0-r2,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",4,1024,512,512,inf,ok,5046,0.0,714.72,1073.84,1188.88,11.26,11.59,11.73,10.71,11.33,24.97,256,2,text,shared,1,full,3,4091735,0
+prefix-4091842_0-a0-r1,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,1024,512,512,inf,ok,2283,0.0,826.77,4695.63,5681.88,24.85,26.25,27.97,16.66,17.31,165.11,256,1,text,distinct,0,full,0,4091842,0
+prefix-4091842_0-a0-r2,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,1024,512,512,inf,ok,2381,0.0,824.94,4691.9,5625.37,24.87,25.05,25.93,16.69,17.3,164.92,256,2,text,distinct,0,full,0,4091842,0
+prefix-4091842_1-a0-r1,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,prefix",4,1024,512,512,inf,ok,2376,0.0,825.63,4713.94,5677.28,24.89,25.06,25.84,16.72,17.34,165.35,256,1,text,distinct,1,full,1,4091842,0
+prefix-4091842_1-a0-r2,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,prefix",4,1024,512,512,inf,ok,2382,0.0,664.01,4547.08,5526.95,25.04,25.15,25.8,16.69,17.25,165.28,256,2,text,distinct,1,full,1,4091842,0
+prefix-4091842_2-a0-r1,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,1024,512,512,inf,ok,2381,0.0,665.73,4718.76,5650.79,25.03,25.16,25.84,16.67,17.3,165.62,256,1,text,shared,0,full,2,4091842,0
+prefix-4091842_2-a0-r2,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,1024,512,512,inf,ok,2380,0.0,827.59,4709.25,5645.14,24.86,25.04,25.93,16.66,17.29,165.11,256,2,text,shared,0,full,2,4091842,0
+prefix-4091842_3-a0-r1,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,prefix",4,1024,512,512,inf,ok,3216,0.0,1589.54,2253.76,2418.71,16.96,17.76,20.02,15.86,16.46,23.54,256,1,text,shared,1,full,3,4091842,0
+prefix-4091842_3-a0-r2,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,prefix",4,1024,512,512,inf,ok,3384,0.0,997.22,1543.91,1709.36,16.97,17.83,18.16,15.85,16.47,26.7,256,2,text,shared,1,full,3,4091842,0
