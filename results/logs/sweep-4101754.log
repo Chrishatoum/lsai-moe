@@ -1,0 +1,5 @@
+sweep model=openai/gpt-oss-120b levers=[cudagraph] concs=[8] waves=2 reps=1 in=1024 out=64 data=random tag=SMOKE
+00:31:27 start cudagraph: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1216 --port 8000 --no-enable-prefix-caching
+00:36:28 server up=1 after 301s
+00:36:28 cudagraph conc=8 rep=1 -> results/logs/serve-4101754_0.out
+00:36:56 done, 1 result files
