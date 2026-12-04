@@ -87,7 +87,7 @@ def tp_ep():
 LEVERS = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,ep", "EP, BF16 weights"), ("cudagraph,ep,fp8w", "EP + FP8 weights"),
           ("cudagraph,ep,int4w", "EP + INT4 weights"), ("cudagraph,chunk2048", "prefill budget 2,048"), ("cudagraph,chunk32768", "prefill budget 32,768")]
 
-def levers(name, job, rows, title):
+def levers(name, job, rows, title, sub="Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts"):
     W, rh, y0, x00, pw, lo, hi, n = 860, 30, 132, 190, 290, -40, 10, len(rows)
     b = legend([("faster", BLUE), ("slower", RED), ("within ±3%, the run-to-run noise", GREY)])
     for p, c in enumerate((32, 256)):
@@ -114,7 +114,7 @@ def levers(name, job, rows, title):
     H = y0 + n * rh + 52
     b += text(24, H - 12, "Change in generated tokens/s per GPU against TP + CUDA graphs in the same job ({:,.0f} and {:,.0f}). Mean of 2 repeats.".format(
         mean(job, "cudagraph", 32), mean(job, "cudagraph", 256)), size=11.5)
-    save(name, W, H, title, "Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", b)
+    save(name, W, H, title, sub, b)
 
 def best():
     jobs = {Q: "4101746", M: "4101748"}
@@ -123,6 +123,16 @@ def best():
          [("unoptimised (eager)", GREY), ("optimised", BLUE)],
          groups(jobs, "baseline", "cudagraph,fp8kv,chunk32768", lambda a, b: "%.1f×" % (b / a)),
          "Generated tokens/s per GPU, mean of 2 repeats, both servers in the same job. 1,024 tokens in, 512 out.")
+
+def peak():
+    job, g = "4108481", []
+    for c in (256, 512):
+        a, b = mean(job, "cudagraph", c), mean(job, "cudagraph,fp8kv", c)
+        g.append(((NAME[Q], "%d requests at once" % c), [a, b], "%+.0f%%" % (100 * (b / a - 1))))
+    bars("serve_peak", "Qwen3-30B-A3B peaks at 4,484 tokens/s per GPU: FP8 KV cache, 512 requests at once",
+         "TP=4 with CUDA graphs, with and without the FP8 KV cache, real-text prompts",
+         [("CUDA graphs", BLUE), ("CUDA graphs + FP8 KV cache", ORANGE)], g,
+         "Generated tokens/s per GPU, mean of 3 repeats. The FP8 KV cache is ahead in every repeat at both loads.")
 
 def batching():
     W, H, top, bot, pw = 860, 416, 116, 340, 330
@@ -153,7 +163,10 @@ def batching():
     save("serve_batching", W, H, "More requests at once stop paying off between 256 and 512",
          "Throughput and time per token as the number of concurrent requests doubles", b)
 
-cudagraph(); tp_ep(); batching(); best()
+cudagraph(); tp_ep(); batching(); best(); peak()
 levers("serve_levers", "4088844", LEVERS, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load")
 levers("serve_levers_mixtral", "4092024", [LEVERS[0]] + LEVERS[4:], "Mixtral-8x7B: no setting beats the reference by more than the noise")
-print("wrote %s/serve_{cudagraph,tp_ep,levers,levers_mixtral,batching,best}.svg" % OUT)
+levers("serve_attn", "4108474", [("cudagraph,attnflashinfer", "FlashInfer"), ("cudagraph,attntriton_attn", "Triton")],
+       "Qwen3-30B-A3B: the default attention kernel (FlashAttention) is the fastest",
+       "Other attention kernels against the default, TP=4 with CUDA graphs, real-text prompts")
+print("wrote %s/serve_{cudagraph,tp_ep,levers,levers_mixtral,batching,best,peak,attn}.svg" % OUT)
