@@ -1,0 +1,22 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[baseline cudagraph cudagraph,fp8kv,chunk32768] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+09:32:46 start baseline: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching
+09:34:21 server up=1 after 95s
+09:34:21 baseline conc=32 rep=1 -> results/logs/serve-4101748_0.out
+09:35:35 baseline conc=32 rep=2 -> results/logs/serve-4101748_1.out
+09:36:26 baseline conc=256 rep=1 -> results/logs/serve-4101748_2.out
+09:37:53 baseline conc=256 rep=2 -> results/logs/serve-4101748_3.out
+09:38:49 start cudagraph: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+09:40:35 server up=1 after 106s
+09:40:35 cudagraph conc=32 rep=1 -> results/logs/serve-4101748_4.out
+09:41:05 cudagraph conc=32 rep=2 -> results/logs/serve-4101748_5.out
+09:41:30 cudagraph conc=256 rep=1 -> results/logs/serve-4101748_6.out
+09:42:26 cudagraph conc=256 rep=2 -> results/logs/serve-4101748_7.out
+09:43:12 start cudagraph,fp8kv,chunk32768: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --max-num-batched-tokens 32768 --no-enable-prefix-caching
+09:45:32 server up=1 after 140s
+09:45:32 cudagraph,fp8kv,chunk32768 conc=32 rep=1 -> results/logs/serve-4101748_8.out
+09:46:05 cudagraph,fp8kv,chunk32768 conc=32 rep=2 -> results/logs/serve-4101748_9.out
+09:46:31 cudagraph,fp8kv,chunk32768 conc=256 rep=1 -> results/logs/serve-4101748_10.out
+09:47:25 cudagraph,fp8kv,chunk32768 conc=256 rep=2 -> results/logs/serve-4101748_11.out
+09:48:08 done, 12 result files
