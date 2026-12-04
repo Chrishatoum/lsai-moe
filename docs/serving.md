@@ -1,6 +1,6 @@
 # Serving results so far
 
-LSAIE Track A · serving status · 3 Dec 2026 · deadline 20 Dec
+LSAIE Track A · serving status · 4 Dec 2026 · deadline 20 Dec
 
 Serving work by Theo unless marked otherwise. The charts are drawn from `results/serve.csv` by `python3 bench/plot_serve.py`. Training results are in `docs/results.md`.
 
@@ -13,17 +13,19 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | Status | Item | Notes |
 |---|---|---|
 | done | Sweep harness | `bench/serve/sweep.sh`: several settings per job, warm-up, repeats, failed points kept as rows |
-| done | CUDA graphs | 1.5× to 5.8× |
+| done | CUDA graphs | 1.5× to 5.8× on random-token prompts, 1.5× to 7.5× on real text |
 | done | TP against EP | EP is 6–17% slower on one node, on both models |
 | done | Real-text prompts | chunks of War and Peace cut with each model's tokenizer; conclusions unchanged |
 | done | Precision, Qwen3 | FP8 KV cache +4%; FP8 and INT4 weights only load with EP |
 | done | Chunked prefill, Qwen3 | default budget is right; a smaller one costs 37% |
 | done | Batching, both models | throughput stops growing between 256 and 512 requests at once |
-| in progress | Precision and chunked prefill, Mixtral | job 4092024 queued |
-| to do | Unoptimised number on real-text prompts | so far only measured on random-token prompts |
-| to do | Best combination | FP8 KV cache with the larger prefill budget; FP8 weights with FP8 KV cache |
+| done | Precision and chunked prefill, Mixtral | FP8 KV cache +3%, inside the noise; default prefill budget is right |
+| done | Unoptimised number on real-text prompts | Qwen3 1,160, Mixtral 1,561 at 256 requests at once |
+| done | Best combination | Qwen3 4,030 (3.5× unoptimised), Mixtral 2,446 (1.6×); the larger prefill budget adds nothing to the FP8 KV cache |
+| in progress | Larger model (`openai/gpt-oss-120b`) | smoke job 4101754: loads with TP=4, 16 of 16 requests served; full run not done |
+| in progress | Attention backends | lever written on `feat/serve-attn`, not run yet |
 | to do | Rerun Qwen3 at 512 requests at once | the two repeats differ by 15% |
-| to do | Attention backends, larger model (`openai/gpt-oss-120b`) | not started |
+| to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
 ## CUDA graphs
@@ -41,6 +43,7 @@ The unoptimised server runs every layer as separate Python calls ("eager"). With
 
 - The unoptimised Qwen3 server takes 45 ms per token whether it serves 32 or 256 requests, so it is limited by software overhead, not by the GPUs.
 - The gain is larger for Qwen3, which has more layers (48 against 32) and many small experts.
+- On real-text prompts, measured later in jobs 4101746 and 4101748, the gain is 7.5× and 3.4× for Qwen3 and 3.4× and 1.5× for Mixtral (see Unoptimised and best numbers).
 - Every later comparison is made on top of CUDA graphs.
 
 ## TP against EP
@@ -74,7 +77,9 @@ Change in tokens/s per GPU when EP replaces TP:
 
 This rules out one group of experts being busier throughout. It cannot show a load that moves between GPUs from one 15–30 ms step to the next.
 
-## Precision, Qwen3-30B-A3B
+## Precision
+
+### Qwen3-30B-A3B
 
 Each setting on its own against TP with CUDA graphs in the same job (1,170 tokens/s per GPU at 32 requests at once, 3,894 at 256). Real-text prompts.
 
@@ -94,11 +99,25 @@ Each setting on its own against TP with CUDA graphs in the same job (1,170 token
 - **INT4 weights are not faster than FP8** at either load. They only save memory.
 - Output quality of the quantised checkpoints was not measured.
 
-Mixtral-8x7B: no released FP8 or INT4 checkpoint was found. FP8 KV cache: TBD (job 4092024).
+### Mixtral-8x7B
 
-## Chunked prefill, Qwen3-30B-A3B
+No released FP8 or INT4 checkpoint was found, so only the FP8 KV cache is tested. Reference in the same job: 726 tokens/s per GPU at 32 requests at once, 2,352 at 256.
 
-vLLM reads new prompts in chunks, at most a fixed number of prompt tokens per step, so that requests already generating are not stalled. The default budget in our setup is 8,192 tokens. Same job and reference as above; the bars are in the chart above.
+![Change in tokens/s per GPU for each serving setting on Mixtral-8x7B](img/serve_levers_mixtral.svg)
+
+| Setting | 32 at once | vs reference | 256 at once | vs reference |
+|---|---|---|---|---|
+| Reference (TP, BF16) | 726 | – | 2,352 | – |
+| FP8 KV cache | 674 | −7% | 2,418 | +3% |
+
+- **The FP8 KV cache gains 3% at 256 requests at once**, in both repeats (+3.1% and +2.6%). That is at the edge of the run-to-run noise, and smaller than on Qwen3 (+4%).
+- The −7% at 32 comes from one slow repeat (611 and 736 against 720 and 731), so it is not a reliable loss.
+
+## Chunked prefill
+
+vLLM reads new prompts in chunks, at most a fixed number of prompt tokens per step, so that requests already generating are not stalled. The default budget in our setup is 8,192 tokens. Same jobs and references as in Precision; the bars are in the two charts above.
+
+Qwen3-30B-A3B:
 
 | Budget | 32 at once | 256 at once | Time to first token, p99 | Median time per token | Longest gap between tokens, p99 |
 |---|---|---|---|---|---|
@@ -113,7 +132,18 @@ Latency columns are at 256 requests at once.
 - The 32-requests point for 32,768 is noisy: the two repeats gave 973 and 1,152.
 - The default is a sensible setting for 1,024-token prompts.
 
-Mixtral-8x7B: TBD (job 4092024).
+Mixtral-8x7B:
+
+| Budget | 32 at once | 256 at once | Time to first token, p99 | Median time per token | Longest gap between tokens, p99 |
+|---|---|---|---|---|---|
+| 2,048 | 661 (−9%) | 2,224 (−5%) | 7.0 s | 26 ms | 55 ms |
+| 8,192 (default) | 726 | 2,352 | 5.6 s | 26 ms | 168 ms |
+| 32,768 | 662 (−9%) | 2,362 (+0%) | 5.4 s | 22 ms | 62 ms |
+
+- **Same conclusion as for Qwen3: the default is right.** A smaller budget loses 5% at 256 requests at once (37% on Qwen3); a larger one changes nothing there.
+- The larger budget costs 9% at 32 requests at once in both repeats (664 and 659), and the median wait for the first token at 256 rises from 0.7 s to 2.5 s.
+- Both non-default budgets cut the longest gaps between tokens from 168 ms to about 60 ms.
+- The 32-requests point for 2,048 is noisy: the two repeats gave 600 and 722.
 
 ## Batching
 
@@ -139,12 +169,23 @@ One server per model, TP=4 with CUDA graphs, real-text prompts, from 32 to 1,024
 
 ## Unoptimised and best numbers
 
-| Model | Unoptimised | Best so far | Setting |
-|---|---|---|---|
-| Qwen3-30B-A3B | 1,341 (random-token prompts) | 4,068 | TP=4, CUDA graphs, FP8 KV cache, 256 requests at once |
-| Mixtral-8x7B | 1,588 (random-token prompts) | 2,369 | TP=4, CUDA graphs, 256 requests at once |
+The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the combination CUDA graphs + FP8 KV cache + prefill budget 32,768, all three in one job per model (4101746 for Qwen3, 4101748 for Mixtral). Real-text prompts.
 
-Unoptimised on real-text prompts: TBD. Best combination of settings: TBD.
+![Generated tokens/s per GPU without optimisations and with the best combination](img/serve_best.svg)
+
+| Model | Requests at once | Unoptimised | CUDA graphs | Combination | Combination vs unoptimised | Combination vs CUDA graphs |
+|---|---|---|---|---|---|---|
+| Qwen3-30B-A3B | 32 | 158 | 1,174 | 1,156 | 7.3× | −1% |
+| Qwen3-30B-A3B | 256 | 1,160 | 3,886 | 4,030 | 3.5× | +4% |
+| Mixtral-8x7B | 32 | 214 | 726 | 669 | 3.1× | −8% |
+| Mixtral-8x7B | 256 | 1,561 | 2,368 | 2,446 | 1.6× | +3% |
+
+- **Best throughput: 4,030 tokens/s per GPU for Qwen3 and 2,446 for Mixtral**, both at 256 requests at once, 3.5× and 1.6× the unoptimised server.
+- **CUDA graphs carry almost all of it.** The other two settings together add 3–4% at 256 requests at once; at 32 they add nothing on Qwen3 and cost 8% on Mixtral.
+- **The settings do not add up.** On Qwen3 the FP8 KV cache alone gave +4.5% (4,068, job 4088844) and with the larger budget +3.7%. On Mixtral it gave +2.8% alone and +3.3% combined. The differences are inside the noise.
+- **The larger budget costs latency for no throughput**: the median wait for the first token at 256 rises from 0.5 s to 1.4 s on Qwen3 and from 0.8 s to 2.4 s on Mixtral. The setting we recommend is CUDA graphs + FP8 KV cache with the default budget.
+- The unoptimised numbers on real text are slightly below those on random-token prompts (1,160 against 1,341 for Qwen3, 1,561 against 1,588 for Mixtral, different jobs).
+- FP8 weights with the FP8 KV cache (EP) were not run.
 
 ## Dead ends kept in the logs
 
@@ -155,9 +196,9 @@ Unoptimised on real-text prompts: TBD. Best combination of settings: TBD.
 
 ## Next steps
 
-1. Mixtral precision and chunked prefill (job 4092024), then the TBD rows above.
-2. Rerun Qwen3 at 512 requests at once.
-3. Attention backends on both models; smoke test of `openai/gpt-oss-120b`.
+1. Full run of `openai/gpt-oss-120b` with the same settings as the other two models (unoptimised, CUDA graphs, EP, FP8 KV cache).
+2. Attention backends on Qwen3 and Mixtral (`feat/serve-attn`): smoke test, then one job per model.
+3. Rerun Qwen3 at 512 requests at once.
 4. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
 5. Serving section of `report.md`.
 

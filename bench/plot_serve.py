@@ -87,18 +87,18 @@ def tp_ep():
 LEVERS = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,ep", "EP, BF16 weights"), ("cudagraph,ep,fp8w", "EP + FP8 weights"),
           ("cudagraph,ep,int4w", "EP + INT4 weights"), ("cudagraph,chunk2048", "prefill budget 2,048"), ("cudagraph,chunk32768", "prefill budget 32,768")]
 
-def levers():
-    job, W, rh, y0, x00, pw, lo, hi = "4088844", 860, 30, 132, 190, 290, -40, 10
+def levers(name, job, rows, title):
+    W, rh, y0, x00, pw, lo, hi, n = 860, 30, 132, 190, 290, -40, 10, len(rows)
     b = legend([("faster", BLUE), ("slower", RED), ("within ±3%, the run-to-run noise", GREY)])
     for p, c in enumerate((32, 256)):
         x0 = x00 + p * (pw + 50)
         xs = lambda d: x0 + pw * (d - lo) / float(hi - lo)
         b += text(x0, y0 - 22, "%d requests at once" % c, fill=INK, size=13, weight=600)
         for t in range(lo, hi + 1, 10):
-            b += '<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s"/>' % (xs(t), xs(t), y0 - 8, y0 + 6 * rh, AXIS if t == 0 else GRID)
-            b += text(xs(t), y0 + 6 * rh + 16, ("%+d%%" % t).replace("-", "−") if t else "0", "middle", size=11)
+            b += '<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s"/>' % (xs(t), xs(t), y0 - 8, y0 + n * rh, AXIS if t == 0 else GRID)
+            b += text(xs(t), y0 + n * rh + 16, ("%+d%%" % t).replace("-", "−") if t else "0", "middle", size=11)
         ref = mean(job, "cudagraph", c)
-        for j, (lv, label) in enumerate(LEVERS):
+        for j, (lv, label) in enumerate(rows):
             y, d = y0 + j * rh, 100 * (mean(job, lv, c) / ref - 1)
             if p == 0:
                 b += text(x00 - 16, y + 16, label, "end", fill=INK)
@@ -111,10 +111,18 @@ def levers():
                 b += '<path d="M%.1f %d h-%.1f a%.1f %.1f 0 0 0 -%.1f %.1f v%.1f a%.1f %.1f 0 0 0 %.1f %.1f h%.1f Z" fill="%s"/>' % (
                     xs(0), y + 4, w - r, r, r, r, r, 16 - 2 * r, r, r, r, r, w - r, col)
             b += text(xs(d) + (6 if d > 0 else -6), y + 16, ("%+.0f%%" % d).replace("-", "−"), "start" if d > 0 else "end", fill=INK, size=11.5, weight=600)
-    H = y0 + 6 * rh + 52
-    b += text(24, H - 12, "Change in generated tokens/s per GPU against TP + CUDA graphs in the same job (1,170 and 3,894). Mean of 2 repeats.", size=11.5)
-    save("serve_levers", W, H, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load",
-         "Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", b)
+    H = y0 + n * rh + 52
+    b += text(24, H - 12, "Change in generated tokens/s per GPU against TP + CUDA graphs in the same job ({:,.0f} and {:,.0f}). Mean of 2 repeats.".format(
+        mean(job, "cudagraph", 32), mean(job, "cudagraph", 256)), size=11.5)
+    save(name, W, H, title, "Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", b)
+
+def best():
+    jobs = {Q: "4101746", M: "4101748"}
+    bars("serve_best", "Optimised serving is 1.6× to 7.3× the unoptimised server",
+         "Unoptimised server against CUDA graphs + FP8 KV cache + prefill budget 32,768, TP=4, real-text prompts",
+         [("unoptimised (eager)", GREY), ("optimised", BLUE)],
+         groups(jobs, "baseline", "cudagraph,fp8kv,chunk32768", lambda a, b: "%.1f×" % (b / a)),
+         "Generated tokens/s per GPU, mean of 2 repeats, both servers in the same job. 1,024 tokens in, 512 out.")
 
 def batching():
     W, H, top, bot, pw = 860, 416, 116, 340, 330
@@ -145,5 +153,7 @@ def batching():
     save("serve_batching", W, H, "More requests at once stop paying off between 256 and 512",
          "Throughput and time per token as the number of concurrent requests doubles", b)
 
-cudagraph(); tp_ep(); levers(); batching()
-print("wrote %s/serve_{cudagraph,tp_ep,levers,batching}.svg" % OUT)
+cudagraph(); tp_ep(); batching(); best()
+levers("serve_levers", "4088844", LEVERS, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load")
+levers("serve_levers_mixtral", "4092024", [LEVERS[0]] + LEVERS[4:], "Mixtral-8x7B: no setting beats the reference by more than the noise")
+print("wrote %s/serve_{cudagraph,tp_ep,levers,levers_mixtral,batching,best}.svg" % OUT)
