@@ -35,6 +35,7 @@ for LEVER in $LEVERS; do
       fp8w) CKPT=$FP8W ;;
       int4w) CKPT=$INT4W ;;
       chunk*) FLAGS+=(--max-num-batched-tokens ${l#chunk}) ;;
+      attn*) FLAGS+=(--attention-backend ${l#attn}) ;;
     esac
   done
   [ $EAGER = 1 ] && FLAGS+=(--enforce-eager)

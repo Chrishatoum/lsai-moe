@@ -1,10 +1,10 @@
 # Serving results so far
 
-LSAIE Track A · serving status · 4 Dec 2026 · deadline 20 Dec
+LSAIE Track A · serving status · 5 Dec 2026 · deadline 20 Dec
 
 Serving work by Theo unless marked otherwise. The charts are drawn from `results/serve.csv` by `python3 bench/plot_serve.py`. Training results are in `docs/results.md`.
 
-**Question:** how fast can one Clariden node (4 GPUs) serve a released MoE model, and which optimisations help? We compare a fine-grained model (Qwen3-30B-A3B: 128 experts of width 768, 8 active per token) with a coarse one (Mixtral-8x7B: 8 experts of width 14,336, 2 active per token).
+**Question:** how fast can one Clariden node (4 GPUs) serve a released MoE model, and which optimisations help? We compare a fine-grained model (Qwen3-30B-A3B: 128 experts of width 768, 8 active per token) with a coarse one (Mixtral-8x7B: 8 experts of width 14,336, 2 active per token), and add a larger fine-grained one (gpt-oss-120b: 128 experts, 4 active per token, 4-bit weights).
 
 All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1): 1,024 tokens in, 512 out, all 4 GPUs serving one copy of the model. A fixed number of requests is kept in flight ("requests at once"); that many requests warm the server up, then twice that many are measured. Every point is the mean of 2 repeats with different prompts unless stated.
 
@@ -22,9 +22,10 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | done | Precision and chunked prefill, Mixtral | FP8 KV cache +3%, inside the noise; default prefill budget is right |
 | done | Unoptimised number on real-text prompts | Qwen3 1,160, Mixtral 1,561 at 256 requests at once |
 | done | Best combination | Qwen3 4,030 (3.5× unoptimised), Mixtral 2,446 (1.6×); the larger prefill budget adds nothing to the FP8 KV cache |
-| in progress | Larger model (`openai/gpt-oss-120b`) | smoke job 4101754: loads with TP=4, 16 of 16 requests served; full run not done |
-| in progress | Attention backends | lever written on `feat/serve-attn`, not run yet |
-| to do | Rerun Qwen3 at 512 requests at once | the two repeats differ by 15% |
+| done | Attention backends, both models | the default (FlashAttention) is the fastest or level; nothing to gain |
+| done | Peak throughput, both models | Qwen3 4,484 and Mixtral 2,843, with the FP8 KV cache at 512 requests at once, 3 repeats |
+| done | Larger model (`openai/gpt-oss-120b`) | runs with TP=4; 3,752 at 1,024 requests at once; CUDA graphs 2.5×; EP and FP8 KV cache do not help; its numbers are noisier than the other models' |
+| to do | gpt-oss-120b with more repeats | repeats differ by up to 30%, so the EP and FP8 KV cache results are not firm |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
@@ -147,7 +148,7 @@ Mixtral-8x7B:
 
 ## Batching
 
-One server per model, TP=4 with CUDA graphs, real-text prompts, from 32 to 1,024 requests at once.
+One server per model, TP=4 with CUDA graphs, real-text prompts, from 32 to 1,024 requests at once. The gpt-oss-120b numbers are in its own section below.
 
 ![Tokens/s per GPU and median time per token against the number of requests at once](img/serve_batching.svg)
 
@@ -161,11 +162,113 @@ One server per model, TP=4 with CUDA graphs, real-text prompts, from 32 to 1,024
 | 1,024 | 3,410 | 68 ms | 11.9 s | 2,820 | 75 ms | 23.9 s |
 
 - **256 requests at once is the operating point we use**: each doubling up to 256 adds 34–66% throughput; from 256 to 512 it adds 8% (Qwen3) or 18% (Mixtral) and doubles the waiting time.
-- The Qwen3 number at 512 is not reliable: the repeats gave 4,498 and 3,866. All other points agree within 3%.
+- The Qwen3 number at 512 is not reliable: the repeats gave 4,498 and 3,866. All other points agree within 3%. It was measured again with 3 repeats, see Peak throughput.
 - At 1,024 Qwen3 loses 18% against 512 while Mixtral stays level. Not explained.
 - At 1,024 a few requests failed in the first repeat with dropped connections (8 of 2,048 for Qwen3, 22 of 2,048 for Mixtral). The server logs show no error.
 - From 512 requests at once the prompts are reused within a run (758 prompts for Qwen3, 838 for Mixtral); prefix caching is off, so a repeated prompt costs the same.
 - Qwen3 is 55–64% faster than Mixtral up to 256 requests at once. The models differ in more than expert size, so this is not a pure granularity comparison.
+
+## Peak throughput
+
+256 and 512 requests at once, with and without the FP8 KV cache, 3 repeats each, both servers in one job (4108481). This repeats the noisy 512 point above and tests the best setting at the load where throughput peaks.
+
+![Tokens/s per GPU at 256 and 512 requests at once, with and without the FP8 KV cache](img/serve_peak.svg)
+
+Qwen3-30B-A3B:
+
+| Requests at once | CUDA graphs | + FP8 KV cache | Gain | Median time per token | Time to first token, median | Time to first token, p99 |
+|---|---|---|---|---|---|---|
+| 256 | 3,888 | 4,051 | +4% | 15 ms | 0.4 s | 2.7 s |
+| 512 | 4,293 | 4,484 | +4% | 24 ms | 2.3 s | 5.4 s |
+
+Latency columns are with the FP8 KV cache.
+
+- **4,484 tokens/s per GPU is the highest Qwen3 number we have**: TP=4, CUDA graphs, FP8 KV cache, 512 requests at once.
+- **The FP8 KV cache gain is now confirmed**: +4% at both loads, ahead in all 6 paired repeats. At 256 it has now gained in three separate jobs (+4.5%, +3.7% together with the larger prefill budget, +4.2%).
+- **Going from 256 to 512 requests at once adds 10%** and costs latency: the median wait for the first token goes from 0.4 s to 2.3 s and the time per token from 15 ms to 24 ms.
+- The 512 point is still the noisiest: its three repeats span 9% without the FP8 KV cache (4,093 to 4,479) and 6% with it. At 256 they span 3%.
+
+Mixtral-8x7B (job 4108485):
+
+| Requests at once | CUDA graphs | + FP8 KV cache | Gain | Median time per token | Time to first token, median | Time to first token, p99 |
+|---|---|---|---|---|---|---|
+| 256 | 2,353 | 2,424 | +3% | 25 ms | 0.8 s | 5.6 s |
+| 512 | 2,769 | 2,843 | +3% | 42 ms | 1.3 s | 11.4 s |
+
+- **2,843 tokens/s per GPU is the highest Mixtral number**, with the same setting as Qwen3's best.
+- **The +3% is real**: ahead in all 6 paired repeats, and the repeats agree within 2%. Earlier it was inside the noise.
+- 512 requests at once adds 18% over 256 and doubles the p99 wait for the first token.
+
+## Attention backends
+
+vLLM can compute attention with different kernels. The default it picks here is FlashAttention; the container also offers FlashInfer and a Triton kernel. Each is compared with the default in the same job (4108474), TP=4 with CUDA graphs, real-text prompts. The server logs confirm which kernel each server used.
+
+![Change in tokens/s per GPU for each attention kernel on Qwen3-30B-A3B](img/serve_attn.svg)
+
+Qwen3-30B-A3B:
+
+| Kernel | 32 at once | vs default | 256 at once | vs default | Median time per token at 256 |
+|---|---|---|---|---|---|
+| FlashAttention (default) | 1,164 | – | 3,886 | – | 15 ms |
+| FlashInfer | 1,102 | −5% | 3,865 | −1% | 15 ms |
+| Triton | 1,144 | −2% | 3,696 | −5% | 16 ms |
+
+- **The default is the fastest, so there is nothing to gain here.**
+- FlashInfer is 5% slower at 32 requests at once in both repeats (1,104 and 1,101 against 1,164 and 1,163) and level at 256.
+- Triton is level at 32 and 5% slower at 256 in both repeats.
+- Servers with a non-default kernel took about 200 s to start against 110 s.
+
+Mixtral-8x7B (job 4108475):
+
+![Change in tokens/s per GPU for each attention kernel on Mixtral-8x7B](img/serve_attn_mixtral.svg)
+
+| Kernel | 32 at once | vs default | 256 at once | vs default | Median time per token at 256 |
+|---|---|---|---|---|---|
+| FlashAttention (default) | 714 | – | 2,385 | – | 25 ms |
+| FlashInfer | 650 | −9% | 2,364 | −1% | 25 ms |
+| Triton | 662 | −7% | 2,358 | −1% | 25 ms |
+
+- **No kernel beats the default on Mixtral either.** At 256 requests at once all three are within 1%.
+- The losses at 32 come from a slow first repeat (581 and 601 against 718 and 724 in the second), see the note on first repeats below. The second repeats are within 2% of the default.
+
+gpt-oss-120b offers only FlashAttention and Triton in this container; not tested.
+
+## Larger model: gpt-oss-120b
+
+`openai/gpt-oss-120b` has about 117 billion parameters, four times Qwen3, and ships with 4-bit (MXFP4) weights. Like Qwen3 it is fine-grained: 128 experts, 4 active per token. It loads with TP=4, so it does not hit the slicing problem of Qwen3's quantised checkpoints. Real-text prompts, jobs 4107379 (settings) and 4108483 (batching), no failed requests.
+
+![Tokens/s per GPU for gpt-oss-120b without optimisations and with CUDA graphs](img/serve_gptoss.svg)
+
+| Setting | 32 at once | 256 at once | vs CUDA graphs at 256 | Repeats at 256 |
+|---|---|---|---|---|
+| Unoptimised | 151 | 1,052 | – | 1,011 and 1,092 |
+| CUDA graphs | 978 | 2,656 | – | 2,750 and 2,561 |
+| CUDA graphs + EP | 671 | 2,307 | −13% | 2,081 and 2,533 |
+| CUDA graphs + FP8 KV cache | 545 | 2,510 | −5% | 2,548 and 2,473 |
+
+Batching, TP=4 with CUDA graphs (also in the batching chart above):
+
+| Requests at once | Tokens/s per GPU | Median time per token | Time to first token, p99 |
+|---|---|---|---|
+| 32 | 591 | 7 ms | 6.6 s |
+| 64 | 948 | 13 ms | 3.9 s |
+| 128 | 1,659 | 16 ms | 3.5 s |
+| 256 | 2,570 | 21 ms | 4.6 s |
+| 512 | 3,652 | 32 ms | 6.2 s |
+| 1,024 | 3,752 | 56 ms | 13.6 s |
+
+- **Peak: 3,752 tokens/s per GPU at 1,024 requests at once**, 84% of Qwen3's best with a model four times the size, and above Mixtral's best (2,843).
+- **Throughput follows the parameters used per token, not the model size.** Per token, Qwen3 uses about 3 billion parameters, gpt-oss-120b about 5 billion and Mixtral about 13 billion; their best numbers are 4,484, 3,752 and 2,843.
+- **CUDA graphs give 2.5× at 256 requests at once**, close to Qwen3's 3.4× and above Mixtral's 1.5×.
+- **gpt-oss-120b keeps gaining up to 512 requests at once** (+42% over 256, against +10% for Qwen3 and +18% for Mixtral), then levels off (+3% at 1,024).
+- **EP and the FP8 KV cache do not help, but neither loss is firm.** This model's repeats differ far more than the other two: the reference at 256 ranges from 2,514 to 2,750 over four runs, and one EP repeat (2,533) lies inside that range.
+- **The numbers at 32 requests at once are not usable.** The same setting gave 803 and 1,152 in one job and 573 and 609 in the other.
+
+### First repeats are slower
+
+Across all real-text jobs the first repeat at 32 requests at once is the slower one in 27 of 37 pairs: by 6% on average for Mixtral, 5% for gpt-oss-120b and 2% for Qwen3, and up to 30% in the worst case. At 256 the first repeat is slower in 5 of 41 pairs. It is the first benchmark after a server starts, and it warms up with only 32 requests.
+
+For gpt-oss-120b the server logs give a likely cause: vLLM warns that it is still compiling GPU kernels during the first benchmark ("Triton kernel JIT compilation during inference ... causes a latency spike"), five times per server against once for Qwen3 and Mixtral. We have not shown that this accounts for the whole difference. Conclusions in this document rest on the 256 and 512 points.
 
 ## Unoptimised and best numbers
 
@@ -180,7 +283,16 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 | Mixtral-8x7B | 32 | 214 | 726 | 669 | 3.1× | −8% |
 | Mixtral-8x7B | 256 | 1,561 | 2,368 | 2,446 | 1.6× | +3% |
 
-- **Best throughput: 4,030 tokens/s per GPU for Qwen3 and 2,446 for Mixtral**, both at 256 requests at once, 3.5× and 1.6× the unoptimised server.
+- **At 256 requests at once the combination reaches 4,030 tokens/s per GPU for Qwen3 and 2,446 for Mixtral**, 3.5× and 1.6× the unoptimised server.
+- **The highest numbers overall**, each model at its best load (see Peak throughput and Larger model):
+
+| Model | Best tokens/s per GPU | Setting | Unoptimised at 256 |
+|---|---|---|---|
+| Qwen3-30B-A3B | 4,484 | CUDA graphs + FP8 KV cache, 512 requests at once | 1,160 |
+| gpt-oss-120b | 3,752 | CUDA graphs, 1,024 requests at once | 1,052 |
+| Mixtral-8x7B | 2,843 | CUDA graphs + FP8 KV cache, 512 requests at once | 1,561 |
+
+  The unoptimised server was not measured above 256 requests at once, so these are not same-load ratios.
 - **CUDA graphs carry almost all of it.** The other two settings together add 3–4% at 256 requests at once; at 32 they add nothing on Qwen3 and cost 8% on Mixtral.
 - **The settings do not add up.** On Qwen3 the FP8 KV cache alone gave +4.5% (4,068, job 4088844) and with the larger budget +3.7%. On Mixtral it gave +2.8% alone and +3.3% combined. The differences are inside the noise.
 - **The larger budget costs latency for no throughput**: the median wait for the first token at 256 rises from 0.5 s to 1.4 s on Qwen3 and from 0.8 s to 2.4 s on Mixtral. The setting we recommend is CUDA graphs + FP8 KV cache with the default budget.
@@ -196,9 +308,9 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 ## Next steps
 
-1. Full run of `openai/gpt-oss-120b` with the same settings as the other two models (unoptimised, CUDA graphs, EP, FP8 KV cache).
-2. Attention backends on Qwen3 and Mixtral (`feat/serve-attn`): smoke test, then one job per model.
-3. Rerun Qwen3 at 512 requests at once.
+1. gpt-oss-120b again with 3 repeats and a longer warm-up, at 256 and 512 requests at once, to settle EP and the FP8 KV cache for this model.
+2. Unoptimised server at 512 requests at once, to state the peaks as same-load ratios.
+3. Why EP is slower: vLLM can log how evenly the expert load is spread and can rebalance experts between GPUs (`--enable-eplb`); not tried yet.
 4. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
 5. Serving section of `report.md`.
 

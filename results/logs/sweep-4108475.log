@@ -1,0 +1,22 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,attnflashinfer cudagraph,attntriton_attn] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+01:50:06 start cudagraph: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+01:54:02 server up=1 after 236s
+01:54:03 cudagraph conc=32 rep=1 -> results/logs/serve-4108475_0.out
+01:54:46 cudagraph conc=32 rep=2 -> results/logs/serve-4108475_1.out
+01:55:13 cudagraph conc=256 rep=1 -> results/logs/serve-4108475_2.out
+01:56:08 cudagraph conc=256 rep=2 -> results/logs/serve-4108475_3.out
+01:56:51 start cudagraph,attnflashinfer: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --attention-backend flashinfer --no-enable-prefix-caching
+02:00:32 server up=1 after 221s
+02:00:32 cudagraph,attnflashinfer conc=32 rep=1 -> results/logs/serve-4108475_4.out
+02:01:11 cudagraph,attnflashinfer conc=32 rep=2 -> results/logs/serve-4108475_5.out
+02:01:35 cudagraph,attnflashinfer conc=256 rep=1 -> results/logs/serve-4108475_6.out
+02:02:33 cudagraph,attnflashinfer conc=256 rep=2 -> results/logs/serve-4108475_7.out
+02:03:20 start cudagraph,attntriton_attn: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --attention-backend triton_attn --no-enable-prefix-caching
+02:06:16 server up=1 after 176s
+02:06:16 cudagraph,attntriton_attn conc=32 rep=1 -> results/logs/serve-4108475_8.out
+02:06:51 cudagraph,attntriton_attn conc=32 rep=2 -> results/logs/serve-4108475_9.out
+02:07:25 cudagraph,attntriton_attn conc=256 rep=1 -> results/logs/serve-4108475_10.out
+02:08:21 cudagraph,attntriton_attn conc=256 rep=2 -> results/logs/serve-4108475_11.out
+02:09:04 done, 12 result files
