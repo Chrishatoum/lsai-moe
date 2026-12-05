@@ -21,7 +21,7 @@ def serve(h, text):
     out = grab(r"Output token throughput \(tok/s\)")
     if not out:
         return {**h, "status": "failed"}
-    r = {**h, "status": "ok", "out_tok_s_gpu": round(out / int(h["gpus"]))}
+    r = {**h, "status": "ok", "out_tok_s_gpu": round(out / int(h["gpus"])), "failed_reqs": grab("Failed requests")}
     for m in ["TTFT", "TPOT", "ITL"]:
         for p in [50, 90, 99]:
             r["p%d_%s_ms" % (p, m.lower())] = grab(r"P%d %s \(ms\)" % (p, m))

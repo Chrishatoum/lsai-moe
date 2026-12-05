@@ -1,0 +1,26 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline ep cudagraph cudagraph,ep] concs=[32 256] waves=2 reps=2 in=1024 out=512 tag=BENCH
+19:48:08 start baseline: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching
+19:49:44 server up=1 after 96s
+19:49:44 baseline conc=32 rep=1 -> results/logs/serve-4083785_0.out
+19:51:07 baseline conc=32 rep=2 -> results/logs/serve-4083785_1.out
+19:52:06 baseline conc=256 rep=1 -> results/logs/serve-4083785_2.out
+19:53:41 baseline conc=256 rep=2 -> results/logs/serve-4083785_3.out
+19:54:46 start ep: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --enforce-eager --no-enable-prefix-caching
+19:55:57 server up=1 after 71s
+19:55:57 ep conc=32 rep=1 -> results/logs/serve-4083785_4.out
+19:57:27 ep conc=32 rep=2 -> results/logs/serve-4083785_5.out
+19:58:30 ep conc=256 rep=1 -> results/logs/serve-4083785_6.out
+20:00:14 ep conc=256 rep=2 -> results/logs/serve-4083785_7.out
+20:01:26 start cudagraph: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+20:04:07 server up=1 after 161s
+20:04:07 cudagraph conc=32 rep=1 -> results/logs/serve-4083785_8.out
+20:04:33 cudagraph conc=32 rep=2 -> results/logs/serve-4083785_9.out
+20:04:54 cudagraph conc=256 rep=1 -> results/logs/serve-4083785_10.out
+20:05:37 cudagraph conc=256 rep=2 -> results/logs/serve-4083785_11.out
+20:06:12 start cudagraph,ep: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --no-enable-prefix-caching
+20:08:47 server up=1 after 155s
+20:08:47 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4083785_12.out
+20:09:13 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4083785_13.out
+20:09:34 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4083785_14.out
+20:10:20 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4083785_15.out
+20:10:57 done, 16 result files

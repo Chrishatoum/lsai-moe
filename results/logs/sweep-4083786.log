@@ -1,0 +1,26 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[baseline ep cudagraph cudagraph,ep] concs=[32 256] waves=2 reps=2 in=1024 out=512 tag=BENCH
+20:11:32 start baseline: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching
+20:16:49 server up=1 after 317s
+20:16:49 baseline conc=32 rep=1 -> results/logs/serve-4083786_0.out
+20:17:48 baseline conc=32 rep=2 -> results/logs/serve-4083786_1.out
+20:18:31 baseline conc=256 rep=1 -> results/logs/serve-4083786_2.out
+20:19:50 baseline conc=256 rep=2 -> results/logs/serve-4083786_3.out
+20:20:48 start ep: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --enforce-eager --no-enable-prefix-caching
+20:22:54 server up=1 after 126s
+20:22:54 ep conc=32 rep=1 -> results/logs/serve-4083786_4.out
+20:23:54 ep conc=32 rep=2 -> results/logs/serve-4083786_5.out
+20:24:36 ep conc=256 rep=1 -> results/logs/serve-4083786_6.out
+20:26:02 ep conc=256 rep=2 -> results/logs/serve-4083786_7.out
+20:27:06 start cudagraph: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+20:29:36 server up=1 after 150s
+20:29:36 cudagraph conc=32 rep=1 -> results/logs/serve-4083786_8.out
+20:30:08 cudagraph conc=32 rep=2 -> results/logs/serve-4083786_9.out
+20:30:32 cudagraph conc=256 rep=1 -> results/logs/serve-4083786_10.out
+20:31:29 cudagraph conc=256 rep=2 -> results/logs/serve-4083786_11.out
+20:32:12 start cudagraph,ep: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --no-enable-prefix-caching
+20:35:13 server up=1 after 181s
+20:35:13 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4083786_12.out
+20:35:49 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4083786_13.out
+20:36:15 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4083786_14.out
+20:37:25 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4083786_15.out
+20:38:16 done, 16 result files

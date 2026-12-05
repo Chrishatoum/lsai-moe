@@ -1,0 +1,8 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline ep] concs=[8] waves=2 reps=1 in=1024 out=64 tag=SMOKE
+19:28:54 start baseline: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1216 --port 8000 --enforce-eager --no-enable-prefix-caching
+19:31:43 server up=1 after 169s
+19:31:43 baseline conc=8 rep=1 -> results/logs/serve-4083726_0.out
+19:32:10 start ep: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1216 --port 8000 --enable-expert-parallel --enforce-eager --no-enable-prefix-caching
+19:33:30 server up=1 after 80s
+19:33:30 ep conc=8 rep=1 -> results/logs/serve-4083726_1.out
+19:34:00 done, 2 result files
