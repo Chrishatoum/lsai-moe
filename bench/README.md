@@ -80,6 +80,9 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | int4w | released INT4 weights (`RedHatAI/Qwen3-30B-A3B-quantized.w4a16`) |
 | chunk`N` | chunked-prefill budget `--max-num-batched-tokens N` (vLLM default here: 8192) |
 | attn`NAME` | attention kernel `--attention-backend NAME`: `attnflashinfer`, `attntriton_attn` (vLLM default here: `flash_attn`) |
+| rr | with `ep`: experts dealt out to GPUs round-robin instead of in contiguous blocks |
+| ebal | with `ep`: log how evenly the expert load is spread (`balancedness` = mean GPU load / busiest GPU load, every 50 steps in the server log), experts never moved |
+| eplb | with `ep`: expert load balancing, experts moved between GPUs every `EPLB_STEPS` steps (default 500), balancedness logged |
 
 Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
 

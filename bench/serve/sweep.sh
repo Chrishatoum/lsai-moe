@@ -20,6 +20,7 @@ if [ $DATA = text ]; then
   DSET=(--dataset-name custom --dataset-path $PROMPTS --custom-output-len $OUT --skip-chat-template)
 fi
 
+BAL=(--enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50)
 MAXC=$(echo $CONCS | tr ' ' '\n' | sort -n | tail -1)
 
 for LEVER in $LEVERS; do
@@ -36,6 +37,9 @@ for LEVER in $LEVERS; do
       int4w) CKPT=$INT4W ;;
       chunk*) FLAGS+=(--max-num-batched-tokens ${l#chunk}) ;;
       attn*) FLAGS+=(--attention-backend ${l#attn}) ;;
+      rr) FLAGS+=(--expert-placement-strategy round_robin) ;;
+      ebal) FLAGS+=("${BAL[@]}" --eplb-config.step_interval 1000000000) ;;  # log only, never move experts
+      eplb) FLAGS+=("${BAL[@]}" --eplb-config.window_size $EPLB_STEPS --eplb-config.step_interval $EPLB_STEPS) ;;
     esac
   done
   [ $EAGER = 1 ] && FLAGS+=(--enforce-eager)

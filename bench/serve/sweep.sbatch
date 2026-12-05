@@ -21,7 +21,7 @@ case $SMODEL in
 esac
 for l in ${LEVERS//,/ }; do
   case $l in
-    baseline|cudagraph|ep|fp8kv|prefix|chunk[0-9]*|attn[a-z]*) ;;
+    baseline|cudagraph|ep|fp8kv|prefix|chunk[0-9]*|attn[a-z]*|rr|ebal|eplb) ;;
     fp8w) [ -n "$FP8W" ] || { echo "no FP8 checkpoint known for $SMODEL, set FP8W"; exit 1; } ;;
     int4w) [ -n "$INT4W" ] || { echo "no INT4 checkpoint known for $SMODEL, set INT4W"; exit 1; } ;;
     *) echo "unknown lever $l"; exit 1 ;;
@@ -38,5 +38,5 @@ echo "sweep model=$SMODEL levers=[$LEVERS] concs=[$CONCS] waves=$WAVES reps=$REP
 
 srun --environment=vllm /usr/bin/env REPO="$PWD" JOB=$SLURM_JOB_ID TAG=$TAG SMODEL="$SMODEL" LEVERS="$LEVERS" GPUS=$GPUS \
   IN=$IN OUT=$OUT CONCS="$CONCS" WAVES=$WAVES REPS=$REPS DATA=$DATA TEXT=$TEXT FP8W=$FP8W INT4W=$INT4W \
-  START_TIMEOUT=${START_TIMEOUT:-1500} BENCH_TIMEOUT=${BENCH_TIMEOUT:-600} \
+  EPLB_STEPS=${EPLB_STEPS:-500} START_TIMEOUT=${START_TIMEOUT:-1500} BENCH_TIMEOUT=${BENCH_TIMEOUT:-600} \
   bash bench/serve/sweep.sh
