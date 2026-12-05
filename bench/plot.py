@@ -1,4 +1,5 @@
-import csv, os
+import csv, glob, os, re, statistics as st
+from pathlib import Path
 
 # Training-optimisation charts for docs/results.md, drawn as plain SVG (no dependencies).
 OUT = "docs/img"
@@ -8,10 +9,34 @@ RAMP = dict(zip(MODELS, ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"])
 NODES = [1, 2, 4, 8]
 GG = "grouped_gemm"
 
-D = {}  # (lever, model, nodes) -> tokens/s/GPU of the latest finished run
+D = {}    # (lever, model, nodes) -> tokens/s/GPU of latest finished 16-layer run
+BIG = {}  # (source, lever, nodes) -> (tok_s_gpu, tflops_gpu) of latest finished 24-layer big run
 for r in csv.DictReader(open("results/train.csv")):
-    if r["status"] == "ok" and r["layers"] == "16":
+    if r["status"] != "ok":
+        continue
+    if r["layers"] == "16":
         D[r["lever"], r["model"], int(r["nodes"])] = int(r["tok_s_gpu"])
+    elif r["model"] == "big" and r["layers"] == "24":
+        BIG["flat", r["lever"], int(r["nodes"])] = (int(r["tok_s_gpu"]), float(r["tflops_gpu"]))
+
+H = {}  # (mode, lever, model, nodes) -> (tok_s_gpu, tflops_gpu) from proto/hier_a2a/meg-*.out
+for f in sorted(glob.glob("proto/hier_a2a/meg-*.out")):
+    txt = Path(f).read_text(errors="ignore")
+    m = re.search(r"^HIER_MEGATRON (.*)$", txt, re.M)
+    if not m:
+        continue
+    h = dict(kv.split("=", 1) for kv in m.group(1).split())
+    ms = [float(x) for x in re.findall(r"elapsed time per iteration \(ms\): ([\d.]+)", txt)]
+    tf = [float(x) for x in re.findall(r"throughput per GPU \(TFLOP/s/GPU\): ([\d.]+)", txt)]
+    if len(ms) < 15 or "gbs" not in h:
+        continue
+    it = st.mean(ms[-5:]) / 1000
+    tok = round(int(h["gbs"]) * int(h["seq"]) / it / int(h["gpus"]))
+    tfl = round(st.mean(tf[-5:]), 1) if tf else 0.0
+    if h.get("layers") == "24" and h["model"] == "big":
+        BIG[h["mode"], h["lever"], int(h["nodes"])] = (tok, tfl)
+    elif h.get("layers") == "16":
+        H[h["mode"], h["lever"], h["model"], int(h["nodes"])] = (tok, tfl)
 
 def text(x, y, s, anchor="start", fill=INK2, size=12, weight=400):
     return '<text x="%.1f" y="%.1f" text-anchor="%s" fill="%s" font-size="%s" font-weight="%s">%s</text>' % (x, y, anchor, fill, size, weight, s)
@@ -126,5 +151,108 @@ def bars():
     save("combined", W, H, "On 2 nodes the tricks recover most of g4, half of g16",
          "Grouped GEMM alone, with comm overlap, and with fusion and comm overlap", b)
 
-lines(); heat(); bars()
-print("wrote %s/{grouped_gemm,levers,combined}.svg" % OUT)
+def hier():
+    W, HH, top, bot, ymax, pw, gap = 860, 412, 118, 344, 25000, 244, 24
+    S = [
+        ("flat", "flat grouped GEMM", "#257de0"),
+        ("stock", "best stock (overlap+fusion)", "#f47230"),
+        ("hier", "two-stage (hier_bf16)", "#00b894"),
+        ("hier_gl", "two-stage + grouplimit", "#7a5cd6"),
+    ]
+    ys = lambda v: bot - (bot - top) * v / ymax
+    b, x = "", 24
+    for _, label, c in S:
+        b += '<rect x="%d" y="66" width="12" height="12" rx="2" fill="%s"/>' % (x, c) + text(x + 18, 76, label)
+        x += 18 + len(label) * 6.5 + 18
+    b += '<line x1="%d" x2="%d" y1="72" y2="72" stroke="%s" stroke-width="1.5" stroke-dasharray="4 3"/>' % (x, x + 16, INK2)
+    b += text(x + 22, 76, "1-node gg", size=11.5)
+    for p, n in enumerate([2, 4, 8]):
+        x0 = 56 + p * (pw + gap)
+        b += text(x0, top - 16, "%d nodes (EP=%d)" % (n, n * 4), fill=INK, size=13, weight=600)
+        b += yaxis(x0, x0 + pw, top, bot, ymax, 5000, p == 0)
+        band = pw / 3.0
+        for i, m in enumerate(["g4", "g8", "g16"]):
+            cx = x0 + band * (i + 0.5)
+            ref = D[GG, m, 1]
+            b += '<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1.5" stroke-dasharray="4 3"/>' % (
+                cx - 32, cx + 32, ys(ref), ys(ref), INK2)
+            v_flat = D.get((GG, m, n))
+            cands = [v for v in (D.get((GG + ",overlap_a2a", m, n)), D.get((GG + ",fusion,overlap_a2a", m, n))) if v]
+            v_stock = max(cands) if cands else None
+            v_hier = H.get(("hier_bf16", GG, m, n), (None,))[0]
+            v_hgl = H.get(("hier_bf16", GG + ",grouplimit", m, n), (None,))[0]
+            vals = [v_flat, v_stock, v_hier, v_hgl]
+            for k, v in enumerate(vals):
+                if v is None:
+                    continue
+                bx, by = cx - 29 + k * 15, ys(v)
+                b += '<path d="M%.1f %d V%.1f a3 3 0 0 1 3 -3 h7 a3 3 0 0 1 3 3 V%d Z" fill="%s"/>' % (bx, bot, by + 3, bot, S[k][2])
+            if v_flat and v_hgl:
+                sp = v_hgl / float(v_flat)
+                lbl = "%.2f×" % sp if sp >= 1.05 else "%.2f×" % sp
+                top_v = max(v for v in vals if v)
+                b += text(cx, ys(top_v) - 7, lbl, "middle", fill=INK if sp >= 1.1 else INK2, size=11, weight=600 if sp >= 1.1 else 400)
+            b += text(cx, bot + 20, m, "middle", fill=INK)
+    b += text(24, HH - 16, "Tokens/s per GPU (16-layer, grouped GEMM). Labels: two-stage + grouplimit vs flat gg; g4 8n overlap crashes.", size=11.5)
+    save("hier_a2a", W, HH, "Two-stage token exchange recovers 72% of 1-node speed on 8 nodes",
+         "Flat grouped GEMM vs best stock levers vs hierarchical NVLink+Slingshot exchange", b)
+
+def big_chart():
+    def label_for(src, lv):
+        short = lv.replace("grouped_gemm", "gg").replace("overlap_a2a_nodw", "ov_nodw").replace("overlap_a2a", "overlap").replace(",", " + ")
+        return short if src == "flat" else "%s + %s" % (src, short)
+
+    def color_for(src, lv):
+        if src == "hier_fp8": return "#5b3fd6"
+        if src == "hier_bf16": return "#7a5cd6" if "grouplimit" in lv else "#00b894"
+        if lv == "baseline": return "#b9b9b9"
+        if "overlap" in lv: return "#f47230"
+        return "#257de0"
+
+    sections = []
+    for n in [4, 8]:
+        items = [(src, lv, v[0], v[1]) for (src, lv, nn), v in BIG.items() if nn == n]
+        items.sort(key=lambda t: t[2])
+        if items:
+            sections.append((n, items))
+    if not sections:
+        return
+    max_tok = max(t[2] for _, items in sections for t in items)
+    xmax = int(((max_tok * 1.15) // 1000 + 1) * 1000)
+    step = 1000 if xmax <= 6000 else 2000
+    x0, x1, rh, gap = 256, 754, 24, 6
+    xs = lambda v: x0 + (x1 - x0) * v / xmax
+    b, y = "", 76
+    leg = [("baseline", "#b9b9b9"), ("stock lever", "#257de0"), ("stock combined (overlap)", "#f47230"),
+           ("hier_bf16", "#00b894"), ("hier + grouplimit / fp8", "#7a5cd6")]
+    lx = 24
+    for lbl, c in leg:
+        b += '<rect x="%d" y="%d" width="12" height="12" rx="2" fill="%s"/>' % (lx, y - 6, c) + text(lx + 18, y + 4, lbl, size=11.5)
+        lx += 18 + len(lbl) * 6.4 + 16
+    y = 114
+    for si, (n, items) in enumerate(sections):
+        if si:
+            y += 28
+        b += text(24, y, "%d nodes (EP=%d)" % (n, n * 4), fill=INK, size=13, weight=600)
+        y += 14
+        top_y = y
+        bot_y = y + len(items) * (rh + gap) - gap
+        for t in range(0, xmax + 1, step):
+            gx = xs(t)
+            b += '<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s"/>' % (gx, gx, top_y, bot_y, AXIS if t == 0 else GRID)
+        for src, lv, tok, tfl in items:
+            bw = max(4.0, xs(tok) - x0)
+            b += text(x0 - 10, y + rh / 2 + 4, label_for(src, lv), "end", fill=INK, size=11.5)
+            b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="3" fill="%s"/>' % (x0, y, bw, rh, color_for(src, lv))
+            b += text(x0 + bw + 8, y + rh / 2 + 4, "{:,} ({:.0f} TF)".format(tok, tfl), "start", fill=INK2, size=11.5)
+            y += rh + gap
+        for t in range(0, xmax + 1, step):
+            b += text(xs(t), bot_y + 16, "{:,}".format(t), "middle", size=11)
+        y = bot_y + 20
+    Htot = y + 36
+    b += text(24, Htot - 14, "Tokens/s per GPU (and TFLOP/s/GPU) for 40.5B big (24 layers, h=4096, 64 experts, top-8, d=2048). Runs that OOMed are omitted.", size=11.5)
+    save("big", 860, Htot, "40.5B headline model (big): two-stage exchange leads on 4 nodes",
+         "Training speed per GPU on 4 and 8 Clariden nodes", b)
+
+lines(); heat(); bars(); hier(); big_chart()
+print("wrote %s/{grouped_gemm,levers,combined,hier_a2a,big}.svg" % OUT)

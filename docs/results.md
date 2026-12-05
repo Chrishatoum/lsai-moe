@@ -165,6 +165,8 @@ Correctness: outputs and gradients match the normal exchange to rounding error (
 
 **Inside Megatron**, `grouped_gemm`, same settings as the sweep (5 Dec runs; losses at step 15 match flat runs at 8.71–8.75):
 
+![Flat grouped GEMM vs best stock levers vs two-stage hierarchical exchange on 2, 4 and 8 nodes](img/hier_a2a.svg)
+
 | Nodes | Model | Flat `gg` | `hier_bf16` | `hier_fp8` | `hier_bf16 + grouplimit` | Best vs flat `gg` | Share of 1-node |
 |---|---|---|---|---|---|---|---|
 | 2 | g4 | 19,021 | 16,890 (0.89×) | – | 17,827 (0.94×) | 0.94× | 76% |
@@ -194,6 +196,8 @@ On 8 nodes for g16, `Hier-BF16` cuts Slingshot traffic 2.22× unrestricted (15.9
 ## Headline model (`big`, 40.5B params) *(Darius)*
 
 Hidden 4096, 24 layers, 64 experts, top-8, expert width 2048 (~40.5B total, ~6.4B active). Earlier 4-layer 1-node smoke test: 34,570 tok/s/GPU at 264 TFLOP/s. Full 24-layer runs on 4 and 8 nodes (5 Dec):
+
+![Training speed per GPU for the 40.5B big model on 4 and 8 nodes](img/big.svg)
 
 | Nodes | Config | tok/s/GPU | TFLOP/s/GPU | vs `gg` (or `gg,distopt` on 4n) | Notes |
 |---|---|---|---|---|---|
