@@ -81,7 +81,7 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | chunk`N` | chunked-prefill budget `--max-num-batched-tokens N` (vLLM default here: 8192) |
 | attn`NAME` | attention kernel `--attention-backend NAME`: `attnflashinfer`, `attntriton_attn` (vLLM default here: `flash_attn`) |
 | rr | with `ep`: experts dealt out to GPUs round-robin instead of in contiguous blocks |
-| ebal | with `ep`: log how evenly the expert load is spread (`balancedness` = mean GPU load / busiest GPU load, every 50 steps in the server log), experts never moved |
+| ebal | with `ep`: log vLLM's `balancedness` every 50 steps in the server log, experts never moved. As coded in 0.27.1 it is each GPU's mean load over the MoE layers divided by its load in its busiest layer, summed over GPUs: 1.0 only if every layer splits the tokens the same way |
 | eplb | with `ep`: expert load balancing, experts moved between GPUs every `EPLB_STEPS` steps (default 500), balancedness logged |
 
 Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
