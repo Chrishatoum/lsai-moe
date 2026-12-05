@@ -80,8 +80,14 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | int4w | released INT4 weights (`RedHatAI/Qwen3-30B-A3B-quantized.w4a16`) |
 | chunk`N` | chunked-prefill budget `--max-num-batched-tokens N` (vLLM default here: 8192) |
 | attn`NAME` | attention kernel `--attention-backend NAME`: `attnflashinfer`, `attntriton_attn` (vLLM default here: `flash_attn`) |
-| rr | with `ep`: experts dealt out to GPUs round-robin instead of in contiguous blocks |
+| rr | with `ep`: `--expert-placement-strategy round_robin`. In vLLM 0.27.1 it falls back to contiguous blocks for models without expert groups (all three of ours), so it measures plain EP; use `placerr` |
 | ebal | with `ep`: log vLLM's `balancedness` every 50 steps in the server log, experts never moved. As coded in 0.27.1 it is each GPU's mean load over the MoE layers divided by its load in its busiest layer, summed over GPUs: 1.0 only if every layer splits the tokens the same way |
+| cg`N` | CUDA graphs captured up to batch `N` (`--max-cudagraph-capture-size`; default 512, larger batches run without graphs) |
+| dp | one engine per GPU (`--data-parallel-size 4 --tensor-parallel-size 1`) behind one port; with `ep` the experts are spread over the GPUs and tokens are exchanged in every MoE layer |
+| pbal | with `ep,ebal`: our plugin logs per-layer balancedness (`EPLB[fixed]` lines) and dumps per-layer, per-expert load to `results/logs/load-<job>_<lever>.jsonl` |
+| place`NAME` | with `ep`: experts placed on GPUs from `results/placement/<model>-NAME.json` by our plugin (`placerr`: true round-robin; `placegreedy`: balanced on measured load) |
+| fp8tp | FP8 weights under TP=4 through our plugin (block scales refined from 128 to 64, backported from vLLM main), with `--moe-backend triton` |
+| uniform | router replaced by uniform random experts (`VLLM_MOE_ROUTING_SIMULATION_STRATEGY`): perfectly balanced routing, throughput only, output is garbage |
 | eplb | with `ep`: expert load balancing, experts moved between GPUs every `EPLB_STEPS` steps (default 500), balancedness logged |
 
 Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
@@ -94,6 +100,14 @@ DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph cudagraph,attnflas
 ```
 
 TP vs EP: with `ep` on one engine vLLM keeps attention tensor-parallel and gives each GPU whole experts (Qwen3-30B-A3B: 32 of 128, width 768; Mixtral-8x7B: 2 of 8, width 14336) instead of a quarter-width slice of every expert. Tokens are already on every GPU, so there is no all-to-all; the cost of EP is uneven load when routing is skewed.
+
+Levers `pbal`, `place<NAME>` and `fp8tp` patch vLLM at run time through a plugin in `bench/serve/overlay/` (put on `PYTHONPATH`, enabled per lever with `MOE_PATCHES`); nothing in the container is changed. A lever whose patch does not report `MOE_PATCH applied` in the server log is recorded as failed. Greedy maps come from a load dump:
+
+```bash
+DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B cudagraph,ep,ebal,pbal 00:20:00
+python3 bench/serve/make_placement.py results/logs/load-<job>_cudagraph+ep+ebal+pbal.jsonl --out results/placement/Qwen3-30B-A3B
+DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph cudagraph,ep cudagraph,ep,placerr cudagraph,ep,placegreedy cudagraph,ep,eplb" 00:40:00
+```
 
 Serving results are written up in `docs/serving.md`; `python3 bench/plot_serve.py` redraws its charts in `docs/img/` from `results/serve.csv`.
 

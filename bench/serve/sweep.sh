@@ -24,8 +24,8 @@ BAL=(--enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balance
 MAXC=$(echo $CONCS | tr ' ' '\n' | sort -n | tail -1)
 
 for LEVER in $LEVERS; do
-  FLAGS=(--tensor-parallel-size $GPUS --max-model-len $((IN + OUT + 128)) --port $PORT)
-  EAGER=1; PREFIX=0; CKPT=$SMODEL
+  FLAGS=(--max-model-len $((IN + OUT + 128)) --port $PORT)
+  EAGER=1; PREFIX=0; CKPT=$SMODEL; TP=$GPUS; DP=1; SENV=(); PATCHES=
   for l in ${LEVER//,/ }; do
     case $l in
       baseline) ;;
@@ -38,22 +38,33 @@ for LEVER in $LEVERS; do
       chunk*) FLAGS+=(--max-num-batched-tokens ${l#chunk}) ;;
       attn*) FLAGS+=(--attention-backend ${l#attn}) ;;
       rr) FLAGS+=(--expert-placement-strategy round_robin) ;;
+      cg[0-9]*) FLAGS+=(--max-cudagraph-capture-size ${l#cg}) ;;
+      dp) DP=$GPUS; TP=1 ;;  # one engine per GPU; with ep the experts are shared through an all-to-all
+      uniform) SENV+=(VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random) ;;  # router replaced by uniform random experts
+      pbal) PATCHES+=,bal; SENV+=(MOE_LOAD_DUMP=results/logs/load-${JOB}_${LEVER//,/+}.jsonl) ;;
+      place*) PATCHES+=,place; SENV+=(MOE_EXPERT_MAP=results/placement/${SMODEL##*/}-${l#place}.json) ;;
+      fp8tp) PATCHES+=,fp8tp; CKPT=$FP8W; FLAGS+=(--moe-backend triton) ;;
       ebal) FLAGS+=("${BAL[@]}" --eplb-config.step_interval 1000000000) ;;  # log only, never move experts
       eplb) FLAGS+=("${BAL[@]}" --eplb-config.window_size $EPLB_STEPS --eplb-config.step_interval $EPLB_STEPS) ;;
     esac
   done
+  FLAGS+=(--tensor-parallel-size $TP); [ $DP -gt 1 ] && FLAGS+=(--data-parallel-size $DP)
   [ $EAGER = 1 ] && FLAGS+=(--enforce-eager)
   [ $PREFIX = 0 ] && FLAGS+=(--no-enable-prefix-caching)
   [ $CKPT != $SMODEL ] && FLAGS+=(--served-model-name $SMODEL)  # same name, prompts and client for every checkpoint
   [ $MAXC -gt 256 ] && FLAGS+=(--max-num-seqs $MAXC)
+  [ -n "$PATCHES" ] && SENV+=(PYTHONPATH=$REPO/bench/serve/overlay${PYTHONPATH:+:$PYTHONPATH} MOE_PATCHES=${PATCHES#,})  # our vLLM plugin
 
   slog=results/logs/vllm-server-${JOB}_${LEVER//,/+}.log
-  echo "$(date +%T) start $LEVER: vllm serve $CKPT ${FLAGS[*]}"
-  vllm serve "$CKPT" "${FLAGS[@]}" > "$slog" 2>&1 &
+  echo "$(date +%T) start $LEVER: ${SENV[*]} vllm serve $CKPT ${FLAGS[*]}"
+  env "${SENV[@]}" vllm serve "$CKPT" "${FLAGS[@]}" > "$slog" 2>&1 &
   PID=$!; SECONDS=0; UP=0
   while kill -0 $PID 2> /dev/null && [ $SECONDS -lt $START_TIMEOUT ]; do
     curl -sf localhost:$PORT/health > /dev/null && { UP=1; break; }
     sleep 5
+  done
+  for p in ${PATCHES//,/ }; do  # the patched code must be the code that runs
+    grep -q "MOE_PATCH applied: $p " "$slog" || { echo "patch $p not active"; UP=0; }
   done
   echo "$(date +%T) server up=$UP after ${SECONDS}s"
 
