@@ -72,6 +72,10 @@ for LEVER in $LEVERS; do
     out=results/logs/serve-${JOB}_$i.out; i=$((i + 1))
     { header - 0 0; echo "server did not start, see $slog"; tail -n 40 "$slog"; } > "$out"
   else
+    # same greedy completion for every setting: patched servers must give the same text as unpatched ones
+    curl -s -m 120 localhost:$PORT/v1/completions -H "Content-Type: application/json" \
+      -d "{\"model\": \"$SMODEL\", \"prompt\": \"The history of the Roman Empire\", \"max_tokens\": 64, \"temperature\": 0}" \
+      > results/logs/text-${JOB}_${LEVER//,/+}.json
     nvidia-smi --query-gpu=timestamp,index,utilization.gpu,power.draw,memory.used --format=csv,noheader,nounits -l 1 \
       > results/logs/gpu-${JOB}_${LEVER//,/+}.csv 2> /dev/null &
     SMI=$!

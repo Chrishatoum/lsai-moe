@@ -5,6 +5,7 @@ import math
 
 log = logging.getLogger("vllm.moe_patches")
 MIN_BLOCK = 32
+_logged = []  # log the refinement once per process, not once per layer
 
 
 def refine(block: list[int], per_partition: int, hidden: int, tp_size: int) -> tuple[list[int], tuple[int, int]] | None:
@@ -32,10 +33,12 @@ def apply_method(fp8_mod) -> None:
                         "start the server with --moe-backend triton"
                     )
                 self.weight_block_size, self.weight_scale_refine = r
-                log.warning(
-                    "MOE_PATCH fp8tp: %d per TP shard, block scales refined to %s (x%s)",
-                    intermediate_size_per_partition, self.weight_block_size, self.weight_scale_refine,
-                )
+                if not _logged:
+                    _logged.append(1)
+                    log.warning(
+                        "MOE_PATCH fp8tp: %d per TP shard, block scales refined to %s (x%s)",
+                        intermediate_size_per_partition, self.weight_block_size, self.weight_scale_refine,
+                    )
         return orig_create(
             self, layer, num_experts, hidden_size, intermediate_size_per_partition, params_dtype, **kw
         )
