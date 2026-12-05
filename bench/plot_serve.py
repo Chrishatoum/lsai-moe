@@ -135,6 +135,16 @@ def peak():
          [("CUDA graphs", BLUE), ("CUDA graphs + FP8 KV cache", ORANGE)], g,
          "Generated tokens/s per GPU, mean of 3 repeats. The FP8 KV cache is ahead in every repeat, on both models at both loads.")
 
+def peak_ratio():
+    g = []
+    for m, base, top in ((Q, "4113255", "4108481"), (M, "4113256", "4108485")):
+        a, b = mean(base, "baseline", 512), mean(top, "cudagraph,fp8kv", 512)
+        g.append(((NAME[m], "512 requests at once"), [a, b], "%.1f×" % (b / a)))
+    bars("serve_peak_ratio", "At the peak load the best setting is 1.9× the unoptimised server for Qwen3, 1.2× for Mixtral",
+         "Unoptimised server (eager, TP=4) against CUDA graphs + FP8 KV cache, both at 512 requests at once, real-text prompts",
+         [("unoptimised (eager)", GREY), ("CUDA graphs + FP8 KV cache", BLUE)], g,
+         "Generated tokens/s per GPU. Unoptimised: mean of 2 repeats (jobs 4113255, 4113256); best: mean of 3 (4108481, 4108485).")
+
 def gptoss():
     job, g = "4107379", []
     for c in (32, 256):
@@ -174,7 +184,7 @@ def batching():
     save("serve_batching", W, H, "Throughput levels off by 512 requests at once on all three models",
          "Throughput and time per token as the number of concurrent requests doubles", b)
 
-cudagraph(); tp_ep(); batching(); best(); peak(); gptoss()
+cudagraph(); tp_ep(); batching(); best(); peak(); peak_ratio(); gptoss()
 levers("serve_levers", "4088844", LEVERS, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load")
 levers("serve_levers_mixtral", "4092024", [LEVERS[0]] + LEVERS[4:], "Mixtral-8x7B: no setting beats the reference by more than the noise")
 levers("serve_attn", "4108474", [("cudagraph,attnflashinfer", "FlashInfer"), ("cudagraph,attntriton_attn", "Triton")],

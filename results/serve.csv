@@ -228,3 +228,7 @@ serve-4108485_6,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,fp8kv",4,1024,512,5
 serve-4108485_7,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,fp8kv",4,1024,512,512,inf,ok,2402,0.0,691.91,4793.84,5767.12,24.63,24.78,25.66,16.05,16.56,167.97,256,2,text,mistralai/Mixtral-8x7B-v0.1
 serve-4108485_8,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,fp8kv",4,1024,512,512,inf,ok,2421,0.0,837.91,4689.92,5693.97,24.42,24.67,25.33,16.06,16.58,167.89,256,3,text,mistralai/Mixtral-8x7B-v0.1
 serve-4108485_9,serve,mistralai/Mixtral-8x7B-v0.1,"cudagraph,fp8kv",4,1024,512,1024,inf,ok,2860,0.0,1399.96,9102.83,11178.7,41.44,41.68,43.32,24.25,55.51,174.42,512,1,text,mistralai/Mixtral-8x7B-v0.1
+serve-4113255_0,serve,Qwen/Qwen3-30B-A3B,baseline,4,1024,512,1024,inf,ok,2390,0.0,466.35,4721.31,5735.3,49.49,50.09,50.12,45.5,56.91,84.48,512,1,text,Qwen/Qwen3-30B-A3B
+serve-4113255_1,serve,Qwen/Qwen3-30B-A3B,baseline,4,1024,512,1024,inf,ok,2431,0.0,519.74,4619.24,5579.72,48.42,48.94,49.33,44.62,51.26,85.44,512,2,text,Qwen/Qwen3-30B-A3B
+serve-4113256_0,serve,mistralai/Mixtral-8x7B-v0.1,baseline,4,1024,512,1024,inf,ok,2378,14.0,1572.59,9580.99,11480.95,48.65,48.95,49.96,32.65,34.39,174.55,512,1,text,mistralai/Mixtral-8x7B-v0.1
+serve-4113256_1,serve,mistralai/Mixtral-8x7B-v0.1,baseline,4,1024,512,1024,inf,ok,2349,0.0,1232.46,9477.11,11542.83,48.15,48.51,50.53,32.34,72.29,174.68,512,2,text,mistralai/Mixtral-8x7B-v0.1

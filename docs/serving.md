@@ -24,6 +24,7 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | done | Best combination | Qwen3 4,030 (3.5× unoptimised), Mixtral 2,446 (1.6×); the larger prefill budget adds nothing to the FP8 KV cache |
 | done | Attention backends, both models | the default (FlashAttention) is the fastest or level; nothing to gain |
 | done | Peak throughput, both models | Qwen3 4,484 and Mixtral 2,843, with the FP8 KV cache at 512 requests at once, 3 repeats |
+| done | Unoptimised server at 512 requests at once | Qwen3 2,410, Mixtral 2,364: the peaks are 1.9× and 1.2× the unoptimised server at the same load |
 | done | Larger model (`openai/gpt-oss-120b`) | runs with TP=4; 3,752 at 1,024 requests at once; CUDA graphs 2.5×; EP and FP8 KV cache do not help; its numbers are noisier than the other models' |
 | to do | gpt-oss-120b with more repeats | repeats differ by up to 30%, so the EP and FP8 KV cache results are not firm |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
@@ -268,7 +269,7 @@ Batching, TP=4 with CUDA graphs (also in the batching chart above):
 
 Across all real-text jobs the first repeat at 32 requests at once is the slower one in 27 of 37 pairs: by 6% on average for Mixtral, 5% for gpt-oss-120b and 2% for Qwen3, and up to 30% in the worst case. At 256 the first repeat is slower in 5 of 41 pairs. It is the first benchmark after a server starts, and it warms up with only 32 requests.
 
-For gpt-oss-120b the server logs give a likely cause: vLLM warns that it is still compiling GPU kernels during the first benchmark ("Triton kernel JIT compilation during inference ... causes a latency spike"), five times per server against once for Qwen3 and Mixtral. We have not shown that this accounts for the whole difference. Conclusions in this document rest on the 256 and 512 points.
+The cause is not kernel compilation: the compile warnings in the server logs are stamped during the warm-up wave, before measurement starts. Aligning the per-GPU power logs with the benchmark shows the slow repeats losing 1.3 to 3 s to a stall with all four GPUs idle, right after the warm-up wave; the server log is silent during it. For gpt-oss-120b such stalls are not limited to the first repeat: all four GPUs are idle for 16–41% of the measured time at every load except 512 requests at once, which is why its numbers are noisy. Conclusions in this document rest on the 256 and 512 points.
 
 ## Unoptimised and best numbers
 
@@ -286,13 +287,17 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 - **At 256 requests at once the combination reaches 4,030 tokens/s per GPU for Qwen3 and 2,446 for Mixtral**, 3.5× and 1.6× the unoptimised server.
 - **The highest numbers overall**, each model at its best load (see Peak throughput and Larger model):
 
-| Model | Best tokens/s per GPU | Setting | Unoptimised at 256 |
-|---|---|---|---|
-| Qwen3-30B-A3B | 4,484 | CUDA graphs + FP8 KV cache, 512 requests at once | 1,160 |
-| gpt-oss-120b | 3,752 | CUDA graphs, 1,024 requests at once | 1,052 |
-| Mixtral-8x7B | 2,843 | CUDA graphs + FP8 KV cache, 512 requests at once | 1,561 |
+| Model | Best tokens/s per GPU | Setting | Unoptimised at the same load | Gain |
+|---|---|---|---|---|
+| Qwen3-30B-A3B | 4,484 | CUDA graphs + FP8 KV cache, 512 requests at once | 2,410 | 1.9× |
+| gpt-oss-120b | 3,752 | CUDA graphs, 1,024 requests at once | not measured (1,052 at 256) | – |
+| Mixtral-8x7B | 2,843 | CUDA graphs + FP8 KV cache, 512 requests at once | 2,364 | 1.2× |
 
-  The unoptimised server was not measured above 256 requests at once, so these are not same-load ratios.
+![Unoptimised server against the best setting, both at 512 requests at once](img/serve_peak_ratio.svg)
+
+- **At the peak load the optimisations are worth much less than at 256.** The unoptimised server also gains from the extra requests: from 1,160 to 2,410 for Qwen3 (2.1×) and from 1,561 to 2,364 for Mixtral (1.5×), while the optimised one gains 11% and 17% (4,051 to 4,484 and 2,424 to 2,843, job 4108481 and 4108485). So the gain falls from 3.5× to 1.9× for Qwen3 and from 1.6× to 1.2× for Mixtral. Unoptimised Mixtral at 512 is as fast as Mixtral with CUDA graphs at 256 (2,368). CUDA graphs remove a fixed cost per step, and with more requests per step that cost is spread over more tokens.
+- The unoptimised numbers at 512 come from jobs 4113255 and 4113256 (2 repeats each: 2,390 and 2,431 for Qwen3, 2,378 and 2,349 for Mixtral); the best ones from 4108481 and 4108485 (3 repeats). Different jobs on different nodes, so a few percent either way is noise.
+- In the first Mixtral repeat 14 of 1,024 requests failed with "Server disconnected" at the client; the server log shows no error. The throughput counts only completed requests, so it is about 1% low. Earlier runs at 512 and 1,024 requests at once had no failures.
 - **CUDA graphs carry almost all of it.** The other two settings together add 3–4% at 256 requests at once; at 32 they add nothing on Qwen3 and cost 8% on Mixtral.
 - **The settings do not add up.** On Qwen3 the FP8 KV cache alone gave +4.5% (4,068, job 4088844) and with the larger budget +3.7%. On Mixtral it gave +2.8% alone and +3.3% combined. The differences are inside the noise.
 - **The larger budget costs latency for no throughput**: the median wait for the first token at 256 rises from 0.5 s to 1.4 s on Qwen3 and from 0.8 s to 2.4 s on Mixtral. The setting we recommend is CUDA graphs + FP8 KV cache with the default budget.
@@ -309,9 +314,8 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 ## Next steps
 
 1. gpt-oss-120b again with 3 repeats and a longer warm-up, at 256 and 512 requests at once, to settle EP and the FP8 KV cache for this model.
-2. Unoptimised server at 512 requests at once, to state the peaks as same-load ratios.
-3. Why EP is slower: vLLM can log how evenly the expert load is spread and can rebalance experts between GPUs (`--enable-eplb`); not tried yet.
-4. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
-5. Serving section of `report.md`.
+2. Why EP is slower: vLLM can log how evenly the expert load is spread and can rebalance experts between GPUs (`--enable-eplb`); not tried yet.
+3. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
+4. Serving section of `report.md`.
 
 Raw logs are in `results/logs` (`serve-<job>_<i>.out` per point, `vllm-server-<job>_<setting>.log`, `gpu-<job>_<setting>.csv`), all serving runs in `results/serve.csv`.
