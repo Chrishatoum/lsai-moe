@@ -1,0 +1,47 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,ep cudagraph,fp8kv cudagraph,ep,fp8w cudagraph,ep,int4w cudagraph,chunk2048 cudagraph,chunk32768] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+16:32:30 start cudagraph: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+16:34:10 server up=1 after 100s
+16:34:10 cudagraph conc=32 rep=1 -> results/logs/serve-4088844_0.out
+16:34:35 cudagraph conc=32 rep=2 -> results/logs/serve-4088844_1.out
+16:34:56 cudagraph conc=256 rep=1 -> results/logs/serve-4088844_2.out
+16:35:36 cudagraph conc=256 rep=2 -> results/logs/serve-4088844_3.out
+16:36:09 start cudagraph,ep: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --no-enable-prefix-caching
+16:37:30 server up=1 after 81s
+16:37:30 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4088844_4.out
+16:37:54 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4088844_5.out
+16:38:15 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4088844_6.out
+16:38:58 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4088844_7.out
+16:39:32 start cudagraph,fp8kv: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --no-enable-prefix-caching
+16:42:33 server up=1 after 181s
+16:42:33 cudagraph,fp8kv conc=32 rep=1 -> results/logs/serve-4088844_8.out
+16:42:57 cudagraph,fp8kv conc=32 rep=2 -> results/logs/serve-4088844_9.out
+16:43:19 cudagraph,fp8kv conc=256 rep=1 -> results/logs/serve-4088844_10.out
+16:43:58 cudagraph,fp8kv conc=256 rep=2 -> results/logs/serve-4088844_11.out
+16:44:30 start cudagraph,ep,fp8w: vllm serve Qwen/Qwen3-30B-A3B-FP8 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --no-enable-prefix-caching --served-model-name Qwen/Qwen3-30B-A3B
+16:47:11 server up=1 after 161s
+16:47:11 cudagraph,ep,fp8w conc=32 rep=1 -> results/logs/serve-4088844_12.out
+16:47:34 cudagraph,ep,fp8w conc=32 rep=2 -> results/logs/serve-4088844_13.out
+16:47:55 cudagraph,ep,fp8w conc=256 rep=1 -> results/logs/serve-4088844_14.out
+16:48:35 cudagraph,ep,fp8w conc=256 rep=2 -> results/logs/serve-4088844_15.out
+16:49:08 start cudagraph,ep,int4w: vllm serve RedHatAI/Qwen3-30B-A3B-quantized.w4a16 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --no-enable-prefix-caching --served-model-name Qwen/Qwen3-30B-A3B
+16:52:04 server up=1 after 176s
+16:52:04 cudagraph,ep,int4w conc=32 rep=1 -> results/logs/serve-4088844_16.out
+16:52:27 cudagraph,ep,int4w conc=32 rep=2 -> results/logs/serve-4088844_17.out
+16:52:48 cudagraph,ep,int4w conc=256 rep=1 -> results/logs/serve-4088844_18.out
+16:53:31 cudagraph,ep,int4w conc=256 rep=2 -> results/logs/serve-4088844_19.out
+16:54:06 start cudagraph,chunk2048: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-batched-tokens 2048 --no-enable-prefix-caching
+16:57:12 server up=1 after 186s
+16:57:12 cudagraph,chunk2048 conc=32 rep=1 -> results/logs/serve-4088844_20.out
+16:57:40 cudagraph,chunk2048 conc=32 rep=2 -> results/logs/serve-4088844_21.out
+16:58:02 cudagraph,chunk2048 conc=256 rep=1 -> results/logs/serve-4088844_22.out
+16:58:56 cudagraph,chunk2048 conc=256 rep=2 -> results/logs/serve-4088844_23.out
+16:59:39 start cudagraph,chunk32768: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-batched-tokens 32768 --no-enable-prefix-caching
+17:02:30 server up=1 after 171s
+17:02:30 cudagraph,chunk32768 conc=32 rep=1 -> results/logs/serve-4088844_24.out
+17:02:56 cudagraph,chunk32768 conc=32 rep=2 -> results/logs/serve-4088844_25.out
+17:03:17 cudagraph,chunk32768 conc=256 rep=1 -> results/logs/serve-4088844_26.out
+17:03:57 cudagraph,chunk32768 conc=256 rep=2 -> results/logs/serve-4088844_27.out
+17:04:30 done, 28 result files

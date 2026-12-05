@@ -72,7 +72,25 @@ One allocation, one server start per lever set, then closed-loop load at each co
 DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph cudagraph,ep" 00:25:00
 ```
 
+Extra sweep levers, each meant to be combined with `cudagraph`:
+
+| LEVER | What it tests |
+|---|---|
+| fp8w | released FP8 weights (Qwen3-30B-A3B: `Qwen/Qwen3-30B-A3B-FP8`), served under the base model's name |
+| int4w | released INT4 weights (`RedHatAI/Qwen3-30B-A3B-quantized.w4a16`) |
+| chunk`N` | chunked-prefill budget `--max-num-batched-tokens N` (vLLM default here: 8192) |
+
+Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
+
+```bash
+L="cudagraph cudagraph,fp8kv cudagraph,fp8w cudagraph,int4w cudagraph,chunk2048 cudagraph,chunk32768"
+DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "$L" 00:45:00
+DATA=text CONCS="32 64 128 256 512 1024" bench/submit.sh sweep Qwen/Qwen3-30B-A3B cudagraph 00:25:00
+```
+
 TP vs EP: with `ep` on one engine vLLM keeps attention tensor-parallel and gives each GPU whole experts (Qwen3-30B-A3B: 32 of 128, width 768; Mixtral-8x7B: 2 of 8, width 14336) instead of a quarter-width slice of every expert. Tokens are already on every GPU, so there is no all-to-all; the cost of EP is uneven load when routing is skewed.
+
+Serving results are written up in `docs/serving.md`; `python3 bench/plot_serve.py` redraws its charts in `docs/img/` from `results/serve.csv`.
 
 ## Network
 

@@ -15,8 +15,17 @@ DATA=${DATA:-random}; TEXT=$SQ/data/war_and_peace.txt  # DATA=text: real-text pr
 # SMOKE: tiny workload, header SMOKE instead of BENCH so parse.py skips it
 [ -n "$SMOKE" ] && { OUT=64; CONCS=8; REPS=1; TAG=SMOKE; }
 
+# released quantised checkpoints for the fp8w and int4w levers
+case $SMODEL in
+  Qwen/Qwen3-30B-A3B) FP8W=${FP8W:-Qwen/Qwen3-30B-A3B-FP8}; INT4W=${INT4W:-RedHatAI/Qwen3-30B-A3B-quantized.w4a16} ;;
+esac
 for l in ${LEVERS//,/ }; do
-  case $l in baseline|cudagraph|ep|fp8kv|prefix) ;; *) echo "unknown lever $l"; exit 1 ;; esac
+  case $l in
+    baseline|cudagraph|ep|fp8kv|prefix|chunk[0-9]*) ;;
+    fp8w) [ -n "$FP8W" ] || { echo "no FP8 checkpoint known for $SMODEL, set FP8W"; exit 1; } ;;
+    int4w) [ -n "$INT4W" ] || { echo "no INT4 checkpoint known for $SMODEL, set INT4W"; exit 1; } ;;
+    *) echo "unknown lever $l"; exit 1 ;;
+  esac
 done
 if [ $DATA = text ] && [ ! -s $TEXT ]; then
   mkdir -p $SQ/data
@@ -28,6 +37,6 @@ fi
 echo "sweep model=$SMODEL levers=[$LEVERS] concs=[$CONCS] waves=$WAVES reps=$REPS in=$IN out=$OUT data=$DATA tag=$TAG"
 
 srun --environment=vllm /usr/bin/env REPO="$PWD" JOB=$SLURM_JOB_ID TAG=$TAG SMODEL="$SMODEL" LEVERS="$LEVERS" GPUS=$GPUS \
-  IN=$IN OUT=$OUT CONCS="$CONCS" WAVES=$WAVES REPS=$REPS DATA=$DATA TEXT=$TEXT \
+  IN=$IN OUT=$OUT CONCS="$CONCS" WAVES=$WAVES REPS=$REPS DATA=$DATA TEXT=$TEXT FP8W=$FP8W INT4W=$INT4W \
   START_TIMEOUT=${START_TIMEOUT:-1500} BENCH_TIMEOUT=${BENCH_TIMEOUT:-600} \
   bash bench/serve/sweep.sh
