@@ -220,7 +220,7 @@ def big_chart():
     max_tok = max(t[2] for _, items in sections for t in items)
     xmax = int(((max_tok * 1.15) // 1000 + 1) * 1000)
     step = 1000 if xmax <= 6000 else 2000
-    x0, x1, rh, gap = 256, 754, 24, 6
+    x0, x1, rh, gap = 292, 760, 24, 6
     xs = lambda v: x0 + (x1 - x0) * v / xmax
     b, y = "", 76
     leg = [("baseline", "#b9b9b9"), ("stock lever", "#257de0"), ("stock combined (overlap)", "#f47230"),

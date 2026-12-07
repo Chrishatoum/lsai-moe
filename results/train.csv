@@ -206,3 +206,4 @@ train-4109190,train,g16,"grouped_gemm,overlap_a2a",8,32,32,4096,128,16,ok,3.8648
 train-4109235,train,g4,grouped_gemm,2,8,8,4096,32,16,ok,0.8614,19021,146.0
 train-4109236,train,g8,grouped_gemm,2,8,8,4096,32,16,ok,1.2933,12669,97.0
 train-4109237,train,g16,grouped_gemm,2,8,8,4096,32,16,ok,2.1505,7619,58.2
+train-4114341,train,big,baseline,4,16,16,4096,64,24,failed,,,
