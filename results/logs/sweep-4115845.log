@@ -1,0 +1,9 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,cg1024 cudagraph,cg1024,fp8kv] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+20:11:01 cudagraph already done
+20:11:01 cudagraph,cg1024 already done
+20:11:01 start cudagraph,cg1024,fp8kv:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --max-cudagraph-capture-size 1024 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+20:13:01 server up=1 after 120s
+20:13:02 cudagraph,cg1024,fp8kv conc=1024 rep=3 -> results/logs/serve-4115845_cudagraph+cg1024+fp8kv_c1024_r3.out
+20:15:42 done, 1 points run

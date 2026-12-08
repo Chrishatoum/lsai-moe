@@ -1,0 +1,49 @@
+BENCH kind=serve model=Qwen/Qwen3-30B-A3B lever=cudagraph gpus=4 in=1024 out=512 n=512 rate=inf conc=256 rep=2 data=text ckpt=Qwen/Qwen3-30B-A3B
+W1208 15:20:03.590000 87565 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:20:03.591000 87565 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:20:03.591000 87565 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x4003246f63e0>, trust_remote_code=False, seed=2, num_prompts=512, dataset_name='custom', no_stream=False, dataset_path='/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl', no_oversample=False, skip_chat_template=True, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=512, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=256, model='Qwen/Qwen3-30B-A3B', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=False, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-04d526a4-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False)
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 256
+  0%|          | 0/512 [00:00<?, ?it/s]  0%|          | 1/512 [00:07<1:02:49,  7.38s/it]  0%|          | 2/512 [00:08<31:09,  3.67s/it]    5%|▌         | 28/512 [00:08<01:19,  6.08it/s] 13%|█▎        | 68/512 [00:08<00:24, 18.12it/s] 17%|█▋        | 88/512 [00:08<00:16, 25.37it/s] 21%|██        | 106/512 [00:08<00:12, 33.10it/s] 24%|██▍       | 122/512 [00:09<00:09, 40.88it/s] 27%|██▋       | 137/512 [00:09<00:07, 48.69it/s] 29%|██▉       | 150/512 [00:09<00:06, 54.89it/s] 32%|███▏      | 163/512 [00:09<00:05, 60.97it/s] 35%|███▍      | 179/512 [00:09<00:04, 70.82it/s] 38%|███▊      | 194/512 [00:09<00:04, 77.95it/s] 41%|████      | 210/512 [00:09<00:03, 85.75it/s] 44%|████▍     | 225/512 [00:10<00:03, 89.91it/s] 47%|████▋     | 241/512 [00:10<00:02, 95.08it/s] 50%|█████     | 257/512 [00:15<00:27,  9.22it/s] 52%|█████▏    | 265/512 [00:16<00:28,  8.78it/s] 64%|██████▍   | 330/512 [00:16<00:06, 26.35it/s] 81%|████████▏ | 416/512 [00:16<00:01, 57.67it/s]100%|██████████| 512/512 [00:16<00:00, 30.19it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     512       
+Failed requests:                         0         
+Maximum request concurrency:             256       
+Benchmark duration (s):                  16.96     
+Total input tokens:                      524288    
+Total generated tokens:                  262144    
+Request throughput (req/s):              30.19     
+Output token throughput (tok/s):         15457.71  
+Peak output token throughput (tok/s):    22657.00  
+Peak concurrent requests:                366.00    
+Total token throughput (tok/s):          46373.14  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1130.24   
+Median TTFT (ms):                        734.80    
+P50 TTFT (ms):                           734.80    
+P90 TTFT (ms):                           2336.75   
+P99 TTFT (ms):                           2776.94   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          14.23     
+Median TPOT (ms):                        14.77     
+P50 TPOT (ms):                           14.77     
+P90 TPOT (ms):                           15.24     
+P99 TPOT (ms):                           15.60     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           14.23     
+Median ITL (ms):                         11.75     
+P50 ITL (ms):                            11.75     
+P90 ITL (ms):                            12.30     
+P99 ITL (ms):                            73.84     
+==================================================
+bench exit 0
+===============================
+bench exit 0

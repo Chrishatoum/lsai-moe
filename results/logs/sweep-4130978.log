@@ -1,0 +1,17 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph,ep cudagraph,ep,ebal,pbal cudagraph,ep,uniform] concs=[256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+06:37:05 start cudagraph,ep:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+06:38:46 server up=1 after 101s
+06:38:46 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4130978_0.out
+06:39:30 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4130978_1.out
+06:40:04 start cudagraph,ep,ebal,pbal: MOE_LOAD_DUMP=results/logs/load-4130978_cudagraph+ep+ebal+pbal.jsonl PYTHONPATH=/users/course_00674/a16/bench/serve/overlay MOE_PATCHES=bal vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.step_interval 1000000000 --tensor-parallel-size 4 --no-enable-prefix-caching
+06:41:50 server up=1 after 106s
+06:41:50 cudagraph,ep,ebal,pbal conc=256 rep=1 -> results/logs/serve-4130978_2.out
+06:42:33 cudagraph,ep,ebal,pbal conc=256 rep=2 -> results/logs/serve-4130978_3.out
+06:43:07 start cudagraph,ep,uniform: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+06:46:03 server up=1 after 176s
+06:46:03 cudagraph,ep,uniform conc=256 rep=1 -> results/logs/serve-4130978_4.out
+06:46:51 cudagraph,ep,uniform conc=256 rep=2 -> results/logs/serve-4130978_5.out
+06:47:27 done, 6 result files
