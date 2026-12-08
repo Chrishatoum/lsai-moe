@@ -21,8 +21,8 @@ srun --environment=pytorch \
     export PYTHONPATH=$MEGATRON:\${PYTHONPATH:-}
     export MEGATRON=$MEGATRON
     export TIKTOKEN_CACHE_DIR=/capstor/store/cscs/ethz/lsaiews26/tiktoken
-    python -c 'import pyarrow, tiktoken' 2>/dev/null || pip install --quiet --target /tmp/pydeps pyarrow tiktoken
-    [ -d /tmp/pydeps ] && export PYTHONPATH=/tmp/pydeps:\$PYTHONPATH
+    python -c 'import tiktoken' 2>/dev/null || pip install --quiet --no-deps --target /tmp/pydeps tiktoken regex
+    [ -d /tmp/pydeps ] && export PYTHONPATH=\$PYTHONPATH:/tmp/pydeps
     python exp/iso_wallclock/prep_fineweb.py \
       --train-tokens ${TRAIN_TOKENS:-6000000000} \
       --valid-tokens ${VALID_TOKENS:-50000000} \
