@@ -1,0 +1,98 @@
+W1208 18:07:20.359000 77215 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 18:07:20.360000 77215 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 18:07:20.360000 77215 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:345] 
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:345]        █     █     █▄   ▄█
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:345]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.27.1+93523f72.dev
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:345]   █▄█▀ █     █     █     █  model   mistralai/Mixtral-8x7B-v0.1
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:345]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:345] 
+(APIServer pid=77215) INFO 12-08 18:07:29 [api_utils.py:273] non-default args: {'model_tag': 'mistralai/Mixtral-8x7B-v0.1', 'model': 'mistralai/Mixtral-8x7B-v0.1', 'max_model_len': 1664, 'enable_prefix_caching': False}
+(APIServer pid=77215) WARNING 12-08 18:07:29 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_VERSION
+(APIServer pid=77215) WARNING 12-08 18:07:29 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_ENV
+(APIServer pid=77215) WARNING 12-08 18:07:29 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+(APIServer pid=77215) WARNING 12-08 18:07:29 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_IMG
+(APIServer pid=77215) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=77215) INFO 12-08 18:07:30 [model.py:645] Resolved architecture: MixtralForCausalLM
+(APIServer pid=77215) INFO 12-08 18:07:30 [model.py:1883] Using max model len 1664
+(APIServer pid=77215) INFO 12-08 18:07:30 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=77215) INFO 12-08 18:07:30 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+W1208 18:07:34.521000 77544 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 18:07:34.522000 77544 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 18:07:34.522000 77544 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 132, in _main
+  File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/__init__.py", line 14, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/vllm/config/__init__.py", line 23, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/vllm/config/model.py", line 25, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/vllm/config/quantization.py", line 10, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/__init__.py", line 7, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/base_config.py", line 11, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/transformers/__init__.py", line 30, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/transformers/dependency_versions_check.py", line 16, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/__init__.py", line 22, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/auto_docstring.py", line 33, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 38, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/import_utils.py", line 47, in <module>
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 947, in packages_distributions
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 959, in _top_level_inferred
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 500, in files
+  File "/usr/lib/python3.12/importlib/metadata/_functools.py", line 102, in wrapper
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 498, in skip_missing_files
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 498, in <lambda>
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/pygments/styles/__pycache__/__init__.cpython-312.pyc'
+Exception ignored in atexit callback: <function dump_compile_times at 0x40014af4b6a0>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 925, in dump_compile_times
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 911, in compile_times
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 249, in tabulate
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/tabulate/__init__.py'
+(APIServer pid=77215) INFO 12-08 18:07:37 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=77215) Traceback (most recent call last):
+(APIServer pid=77215)   File "/usr/local/bin/vllm", line 6, in <module>
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/main.py", line 97, in main
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 152, in cmd
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=77215)   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+(APIServer pid=77215)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=77215)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 764, in run_server
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 778, in run_server_worker
+(APIServer pid=77215)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 132, in build_async_engine_client
+(APIServer pid=77215)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 168, in build_async_engine_client_from_engine_args
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 220, in from_vllm_config
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 149, in __init__
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 139, in make_async_mp_client
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 987, in __init__
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 609, in __init__
+(APIServer pid=77215)   File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 1194, in launch_core_engines
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 1253, in wait_for_engine_startup
+(APIServer pid=77215) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+(APIServer pid=77215) Exception ignored in atexit callback: <function dump_compile_times at 0x4001609bb1a0>
+(APIServer pid=77215) Traceback (most recent call last):
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 925, in dump_compile_times
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 911, in compile_times
+(APIServer pid=77215)   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 249, in tabulate
+(APIServer pid=77215)   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+(APIServer pid=77215)   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+(APIServer pid=77215)   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+(APIServer pid=77215)   File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+(APIServer pid=77215)   File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+(APIServer pid=77215)   File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+(APIServer pid=77215) OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/tabulate/__init__.py'

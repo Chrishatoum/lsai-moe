@@ -1,0 +1,7 @@
+qwen TP1: 5511.0 output tok/s/copy, 5511.0 tok/s/GPU
+qwen TP2: 10432.3 output tok/s/copy, 5216.1 tok/s/GPU
+qwen TP4: 15610.6 output tok/s/copy, 3902.6 tok/s/GPU
+mixtral TP1: 0/2 valid repeats; inspect the case and server logs.
+mixtral TP2: 5249.7 output tok/s/copy, 2624.9 tok/s/GPU
+mixtral TP4: 9329.8 output tok/s/copy, 2332.4 tok/s/GPU
+results/tp-4106640-a0.csv
