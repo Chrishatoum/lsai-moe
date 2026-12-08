@@ -12,6 +12,7 @@ for l in ${LEVER//,/ }; do
     fp8) LEVER_ARGS+=(--fp8-format e4m3 --fp8-recipe blockwise --moe-router-padding-for-fp8) ;;
     distopt) LEVER_ARGS+=(--use-distributed-optimizer --overlap-grad-reduce --overlap-param-gather) ;;
     recompute) LEVER_ARGS+=(--recompute-granularity selective) ;;
+    recompute_moe) LEVER_ARGS+=(--recompute-granularity selective --recompute-modules core_attn moe_act layernorm) ;;
     deepep) LEVER_ARGS+=(--moe-token-dispatcher-type flex --moe-enable-deepep) ;;
     grouplimit) LEVER_ARGS+=(--moe-router-num-groups ${NGROUPS:-$SLURM_NNODES} --moe-router-group-topk ${GTOPK:-1}) ;;
     *) echo "unknown lever $l"; exit 1 ;;

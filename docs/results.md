@@ -1,6 +1,6 @@
 # Results so far
 
-LSAIE Track A · team status · 7 Dec 2026 · deadline 20 Dec
+LSAIE Track A · team status · 8 Dec 2026 · deadline 20 Dec
 
 Same content as `docs/results.html` (markdown is newer as of 4–5 Dec). Items marked *(Darius)* were done by Darius. The charts are drawn from `results/train.csv` by `python3 bench/plot.py` (latest finished run per config).
 
@@ -25,7 +25,7 @@ All training numbers are tokens/s per GPU: hidden size 2048, 16 layers, sequence
 | done | Tricks combined *(Darius)* | `grouped_gemm,fusion,overlap_a2a` on 2, 4 and 8 nodes |
 | done | Two-stage token exchange *(Darius)* | `proto/hier_a2a`: g4/g8/g16 on 2, 4 and 8 nodes (unrestricted, group-limited, FP8) and `big`; up to **3.05×** on g16 8 nodes |
 | to do | Serving tricks one at a time | only the baseline exists; `serve.sbatch` now stops if the server crashes *(Darius)* |
-| in progress | Headline run *(Darius)* | `big` (40.5B, 24 layers): **5,772 tok/s/GPU (241.6 TFLOP/s, 1.98×)** on 4 nodes (`hier_fp8 + gg,distopt,grouplimit`); 8n `big` + `gptoss120b` (~116B) queued |
+| done | Headline run *(Darius)* | `big` (40.5B, 24 layers): **5,772 tok/s/GPU (241.6 TF, 1.98×)** on 4 nodes and **5,454 tok/s/GPU (228.3 TF, 2.34×)** on 8 nodes (`hier_fp8 + gg,distopt,grouplimit`); `gptoss120b` (~116B) in progress |
 | to do | Report | `report.md` |
 
 ## Network
@@ -213,14 +213,19 @@ Hidden 4096, 24 layers, 64 experts, top-8, expert width 2048 (~40.5B total, ~6.4
 | 8 | `grouped_gemm` | 2,340 | 98.0 | – | |
 | 8 | `grouped_gemm,fusion` | 2,384 | 99.8 | +2% | |
 | 8 | `grouped_gemm,fp8` | 2,333 | 97.7 | 0% | |
+| 8 | `grouped_gemm,grouplimit` | 2,402 | 100.5 | +3% | 52.4 GB peak; flat `grouplimit` alone does almost nothing |
 | 8 | `grouped_gemm,distopt` | 2,448 | 102.5 | +5% | |
 | 8 | `grouped_gemm,recompute` | 2,290 | 95.9 | −2% | |
+| 8 | `grouped_gemm,distopt,overlap_a2a_nodw` | 2,631 | 110.1 | +12% | 67.2 GB peak |
+| 8 | `gg,fusion,overlap_nodw,distopt,fp8` | 2,692 | 112.7 | +15% | best stock 8n (+16% vs baseline) |
 | 8 | `hier_bf16` + `grouped_gemm` | 2,552 | 106.8 | +9% | 52.5 GB peak |
-| 8 | **`gg,fusion,overlap_nodw,distopt,fp8`** | **2,692** | **112.7** | **+16%** | best stock 8n (`hier+grouplimit` queued) |
+| 8 | `hier_bf16` + `gg,distopt,grouplimit` | 5,194 | 217.4 | +122% (2.22×) | 45.3 GB peak |
+| 8 | `hier_bf16` + `gg,fusion,distopt,grouplimit` | 5,274 | 220.8 | +125% (2.25×) | 45.3 GB peak |
+| 8 | **`hier_fp8` + `gg,distopt,grouplimit`** | **5,454** | **228.3** | **+133% (2.33×)** | **best 8n (2.34× vs baseline)**; 45.3 GB peak |
 | 8 | `gg,overlap_a2a` (+ `fusion` / + `fp8`, no `distopt`) | crash (3 runs) | – | – | OOM (~258 MiB on 95 GiB GH200) |
 
 - On 4 nodes, `baseline` without `distopt` OOMs; with `distopt`, `hier_bf16` lifts throughput +33% (3,878 tok/s/GPU), and adding `grouplimit` + `hier_fp8` nearly **doubles** throughput to **5,772 tok/s/GPU (241.6 TFLOP/s, 1.98×)** at 56.7 GB peak memory (same loss ~8.28 at step 15). `fusion` adds ~0% on top (5,688 vs 5,698).
-- On 8 nodes, `overlap_a2a` without `distopt` OOMs on the 95 GiB GH200; adding `distopt` + `overlap_a2a_nodw` fits and reaches **2,692 tok/s/GPU (+16% over baseline)**. 8-node `hier + grouplimit` runs (plus `gptoss120b` ~116B) are queued.
+- On 8 nodes, `grouplimit` alone on the flat dispatcher gives only +3% (2,402), and the best stock combination (`gg,fusion,overlap_nodw,distopt,fp8`) reaches 2,692 (+16% over baseline). Pairing two-stage deduplication with `grouplimit` + FP8 dispatch jumps to **5,454 tok/s/GPU (228.3 TFLOP/s, 2.34× over baseline, 2.03× over best stock)** at 45.3 GB peak memory — retaining **94.5% scaling efficiency** going from 4 nodes (16 GPUs) to 8 nodes (32 GPUs).
 
 ## Serving
 
@@ -232,4 +237,4 @@ Qwen3-30B-A3B, 1 node, TP=4, no optimisations, 512 requests at once (1024 tokens
 2. Serving: see `docs/serving.md`.
 3. Write `report.md` and merge `training-levers` into `main`.
 
-Raw logs are in `results/logs` (208 training runs in `results/train.csv`, 1 serving run in `results/serve.csv`) and `proto/hier_a2a` (30 Megatron runs + 6 standalone exchange benchmarks).
+Raw logs are in `results/logs` (210 training runs in `results/train.csv`, 1 serving run in `results/serve.csv`) and `proto/hier_a2a` (33 Megatron runs + 6 standalone exchange benchmarks).

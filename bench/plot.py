@@ -251,7 +251,7 @@ def big_chart():
         y = bot_y + 20
     Htot = y + 36
     b += text(24, Htot - 14, "Tokens/s per GPU (and TFLOP/s/GPU) for 40.5B big (24 layers, h=4096, 64 experts, top-8, d=2048). Runs that OOMed are omitted.", size=11.5)
-    save("big", 860, Htot, "40.5B headline model (big): two-stage exchange leads on 4 nodes",
+    save("big", 860, Htot, "40.5B headline model (big): two-stage exchange hits 2.0× (4n) and 2.3× (8n)",
          "Training speed per GPU on 4 and 8 Clariden nodes", b)
 
 lines(); heat(); bars(); hier(); big_chart()

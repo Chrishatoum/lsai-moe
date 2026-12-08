@@ -33,6 +33,7 @@ ARGS=(
 
 export MASTER_ADDR=$(scontrol show hostnames $SLURM_NODELIST | head -n1) MASTER_PORT=29523
 export CUDA_DEVICE_MAX_CONNECTIONS=$CDMC
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 if [ "$HIER_MODE" = "flat" ]; then
   ENTRY="$MEGATRON/pretrain_gpt.py"
