@@ -25,7 +25,7 @@ All training numbers are tokens/s per GPU: hidden size 2048, 16 layers, sequence
 | done | Tricks combined *(Darius)* | `grouped_gemm,fusion,overlap_a2a` on 2, 4 and 8 nodes |
 | done | Two-stage token exchange *(Darius)* | `proto/hier_a2a`: g4/g8/g16 on 2, 4 and 8 nodes (unrestricted, group-limited, FP8) and `big`; up to **3.05×** on g16 8 nodes |
 | to do | Serving tricks one at a time | only the baseline exists; `serve.sbatch` now stops if the server crashes *(Darius)* |
-| done | Headline run *(Darius)* | `big` (40.5B, 24 layers): **5,772 tok/s/GPU (241.6 TF, 1.98×)** on 4 nodes and **5,454 tok/s/GPU (228.3 TF, 2.34×)** on 8 nodes (`hier_fp8 + gg,distopt,grouplimit`); `gptoss120b` (~116B) in progress |
+| done | Headline runs *(Darius)* | `big` (40.5B): **5,772 tok/s/GPU (241.6 TF, 1.98×)** on 4n and **5,569 tok/s/GPU (233.2 TF, 2.39×)** on 8n; `gptoss120b` (115.8B): **5,169 tok/s/GPU (162.4 TF, 1.59×)** on 8n |
 | to do | Report | `report.md` |
 
 ## Network
@@ -221,11 +221,33 @@ Hidden 4096, 24 layers, 64 experts, top-8, expert width 2048 (~40.5B total, ~6.4
 | 8 | `hier_bf16` + `grouped_gemm` | 2,552 | 106.8 | +9% | 52.5 GB peak |
 | 8 | `hier_bf16` + `gg,distopt,grouplimit` | 5,194 | 217.4 | +122% (2.22×) | 45.3 GB peak |
 | 8 | `hier_bf16` + `gg,fusion,distopt,grouplimit` | 5,274 | 220.8 | +125% (2.25×) | 45.3 GB peak |
-| 8 | **`hier_fp8` + `gg,distopt,grouplimit`** | **5,454** | **228.3** | **+133% (2.33×)** | **best 8n (2.34× vs baseline)**; 45.3 GB peak |
+| 8 | `hier_fp8` + `gg,distopt,grouplimit` | 5,454 | 228.3 | +133% (2.33×) | 45.3 GB peak |
+| 8 | **`hier_fp8` + `gg,fusion,distopt,grouplimit`** | **5,569** | **233.2** | **+138% (2.38×)** | **best 8n (2.39× vs baseline)**; 45.3 GB peak |
 | 8 | `gg,overlap_a2a` (+ `fusion` / + `fp8`, no `distopt`) | crash (3 runs) | – | – | OOM (~258 MiB on 95 GiB GH200) |
 
 - On 4 nodes, `baseline` without `distopt` OOMs; with `distopt`, `hier_bf16` lifts throughput +33% (3,878 tok/s/GPU), and adding `grouplimit` + `hier_fp8` nearly **doubles** throughput to **5,772 tok/s/GPU (241.6 TFLOP/s, 1.98×)** at 56.7 GB peak memory (same loss ~8.28 at step 15). `fusion` adds ~0% on top (5,688 vs 5,698).
-- On 8 nodes, `grouplimit` alone on the flat dispatcher gives only +3% (2,402), and the best stock combination (`gg,fusion,overlap_nodw,distopt,fp8`) reaches 2,692 (+16% over baseline). Pairing two-stage deduplication with `grouplimit` + FP8 dispatch jumps to **5,454 tok/s/GPU (228.3 TFLOP/s, 2.34× over baseline, 2.03× over best stock)** at 45.3 GB peak memory — retaining **94.5% scaling efficiency** going from 4 nodes (16 GPUs) to 8 nodes (32 GPUs).
+- On 8 nodes, `grouplimit` alone on the flat dispatcher gives only +3% (2,402), and the best stock combination (`gg,fusion,overlap_nodw,distopt,fp8`) reaches 2,692 (+16% over baseline). Pairing two-stage deduplication with `grouplimit`, `fusion`, and FP8 dispatch jumps to **5,569 tok/s/GPU (233.2 TFLOP/s, 2.39× over baseline, 2.07× over best stock)** at 45.3 GB peak memory — retaining **96.5% weak-scaling efficiency** going from 4 nodes (16 GPUs) to 8 nodes (32 GPUs).
+
+## 115.8B `gpt-oss-120b` geometry (`gptoss120b`) *(Darius)*
+
+Matches the serving model's architecture in Megatron BF16: 36 layers, hidden 2880, 64 Q / 8 KV heads (`kv_channels=64`), 128 experts, top-4, expert width 2880 (**115.80B total parameters**, ~5.1B active, `vocab_size=32000`), run on **8 Clariden nodes (32× GH200, EP=32)**.
+
+![Training speed per GPU for 115.8B gptoss120b on 8 nodes](img/gptoss120b.svg)
+
+| Config (8 nodes, EP=32; all fitting runs use `distopt,recompute_moe`) | tok/s/GPU | TFLOP/s/GPU | vs flat `gg` | Peak mem | Loss (iter 15) |
+|---|---:|---:|---:|---:|---:|
+| `distopt,recompute` (no `grouped_gemm`) | crash | – | – | OOM | – |
+| `gg,distopt,recompute_moe,overlap_a2a_nodw` | crash | – | – | OOM (87.5 GiB) | – |
+| `gg,distopt,recompute_moe` | 3,246 | 101.9 | 1.00× | 67.5 GB | 8.558 |
+| `gg,distopt,recompute_moe,grouplimit` | 3,405 | 107.0 | 1.05× | 67.5 GB | 8.557 |
+| `gg,fusion,distopt,recompute_moe` | 3,406 | 107.1 | 1.05× | 67.6 GB | 8.556 |
+| `hier_bf16` + `gg,distopt,recompute_moe` | 3,234 | 101.6 | 1.00× | 67.4 GB | 8.556 |
+| `hier_bf16` + `gg,fusion,distopt,recompute_moe,grouplimit` | 5,000 | 157.1 | 1.54× | 67.4 GB | 8.558 |
+| `hier_fp8` + `gg,distopt,recompute_moe,grouplimit` | 5,162 | 162.1 | 1.59× | 67.4 GB | 8.574 |
+| **`hier_bf16` + `gg,distopt,recompute_moe,grouplimit`** | **5,169** | **162.4** | **1.59×** | **67.4 GB** | **8.556** |
+
+- **Fitting 115.8B on 32× GH200 (95 GiB):** with standard selective recompute (`core_attn` only), `gptoss120b` completed iteration 1 at 69.3 GB allocated / 82.7 GB reserved and OOM'd by ~90 MiB on iteration 2. Adding `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` and `recompute_moe` (`--recompute-modules core_attn moe_act layernorm`, which requires `--moe-grouped-gemm` and does **not** repeat MoE all-to-all) brings peak allocated memory down to **67.4 GB** across all fitting runs.
+- **Throughput:** because `k=4` on 8 nodes rarely routes multiple experts per token to the same remote node, unrestricted `hier_bf16` is neutral (1.00×, matching `g4`), and flat `grouplimit` adds only +5%. Combining two-stage deduplication with `grouplimit` jumps to **5,169 tok/s/GPU (162.4 TFLOP/s, 1.59×)** with identical convergence (`8.556` vs `8.558`).
 
 ## Serving
 
@@ -237,4 +259,4 @@ Qwen3-30B-A3B, 1 node, TP=4, no optimisations, 512 requests at once (1024 tokens
 2. Serving: see `docs/serving.md`.
 3. Write `report.md` and merge `training-levers` into `main`.
 
-Raw logs are in `results/logs` (210 training runs in `results/train.csv`, 1 serving run in `results/serve.csv`) and `proto/hier_a2a` (33 Megatron runs + 6 standalone exchange benchmarks).
+Raw logs are in `results/logs` (215 training runs in `results/train.csv`, 1 serving run in `results/serve.csv`) and `proto/hier_a2a` (38 Megatron runs + 6 standalone exchange benchmarks).

@@ -209,3 +209,8 @@ train-4109237,train,g16,grouped_gemm,2,8,8,4096,32,16,ok,2.1505,7619,58.2
 train-4114341,train,big,baseline,4,16,16,4096,64,24,failed,,,
 train-4114342,train,big,"grouped_gemm,grouplimit",8,32,32,4096,128,24,ok,6.822,2402,100.5
 train-4114343,train,big,"grouped_gemm,distopt,overlap_a2a_nodw",8,32,32,4096,128,24,ok,6.2278,2631,110.1
+train-4134970,train,gptoss120b,"grouped_gemm,distopt,recompute_moe",8,32,32,4096,128,36,ok,5.0481,3246,101.9
+train-4134971,train,gptoss120b,"grouped_gemm,fusion,distopt,recompute_moe",8,32,32,4096,128,36,ok,4.8108,3406,107.1
+train-4134972,train,gptoss120b,"grouped_gemm,distopt,recompute_moe,overlap_a2a_nodw",8,32,32,4096,128,36,failed,,,
+train-4136019,train,gptoss120b,"distopt,recompute",8,32,32,4096,128,36,failed,,,
+train-4136020,train,gptoss120b,"grouped_gemm,distopt,recompute_moe,grouplimit",8,32,32,4096,128,36,ok,4.8122,3405,107.0

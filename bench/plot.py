@@ -9,8 +9,9 @@ RAMP = dict(zip(MODELS, ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"])
 NODES = [1, 2, 4, 8]
 GG = "grouped_gemm"
 
-D = {}    # (lever, model, nodes) -> tokens/s/GPU of latest finished 16-layer run
-BIG = {}  # (source, lever, nodes) -> (tok_s_gpu, tflops_gpu) of latest finished 24-layer big run
+D = {}     # (lever, model, nodes) -> tokens/s/GPU of latest finished 16-layer run
+BIG = {}   # (source, lever, nodes) -> (tok_s_gpu, tflops_gpu) of latest finished 24-layer big run
+GPTOSS = {}  # (source, lever, nodes) -> (tok_s_gpu, tflops_gpu) of latest finished 36-layer gptoss120b run
 for r in csv.DictReader(open("results/train.csv")):
     if r["status"] != "ok":
         continue
@@ -18,6 +19,8 @@ for r in csv.DictReader(open("results/train.csv")):
         D[r["lever"], r["model"], int(r["nodes"])] = int(r["tok_s_gpu"])
     elif r["model"] == "big" and r["layers"] == "24":
         BIG["flat", r["lever"], int(r["nodes"])] = (int(r["tok_s_gpu"]), float(r["tflops_gpu"]))
+    elif r["model"] == "gptoss120b" and r["layers"] == "36":
+        GPTOSS["flat", r["lever"], int(r["nodes"])] = (int(r["tok_s_gpu"]), float(r["tflops_gpu"]))
 
 H = {}  # (mode, lever, model, nodes) -> (tok_s_gpu, tflops_gpu) from proto/hier_a2a/meg-*.out
 for f in sorted(glob.glob("proto/hier_a2a/meg-*.out")):
@@ -35,6 +38,8 @@ for f in sorted(glob.glob("proto/hier_a2a/meg-*.out")):
     tfl = round(st.mean(tf[-5:]), 1) if tf else 0.0
     if h.get("layers") == "24" and h["model"] == "big":
         BIG[h["mode"], h["lever"], int(h["nodes"])] = (tok, tfl)
+    elif h.get("layers") == "36" and h["model"] == "gptoss120b":
+        GPTOSS[h["mode"], h["lever"], int(h["nodes"])] = (tok, tfl)
     elif h.get("layers") == "16":
         H[h["mode"], h["lever"], h["model"], int(h["nodes"])] = (tok, tfl)
 
@@ -251,8 +256,56 @@ def big_chart():
         y = bot_y + 20
     Htot = y + 36
     b += text(24, Htot - 14, "Tokens/s per GPU (and TFLOP/s/GPU) for 40.5B big (24 layers, h=4096, 64 experts, top-8, d=2048). Runs that OOMed are omitted.", size=11.5)
-    save("big", 860, Htot, "40.5B headline model (big): two-stage exchange hits 2.0× (4n) and 2.3× (8n)",
+    save("big", 860, Htot, "40.5B headline model (big): two-stage exchange hits 2.0× (4n) and 2.4× (8n)",
          "Training speed per GPU on 4 and 8 Clariden nodes", b)
 
-lines(); heat(); bars(); hier(); big_chart()
-print("wrote %s/{grouped_gemm,levers,combined,hier_a2a,big}.svg" % OUT)
+def gptoss_chart():
+    items = [(src, lv, v[0], v[1]) for (src, lv, nn), v in GPTOSS.items() if nn == 8]
+    if not items:
+        return
+    items.sort(key=lambda t: t[2])
+    def label_for(src, lv):
+        # All fitting gptoss120b runs share distopt + recompute_moe; strip them from the bar label for clarity
+        parts = [p for p in lv.split(",") if p not in ("distopt", "recompute_moe")]
+        short = " + ".join(p.replace("grouped_gemm", "gg") for p in parts)
+        return short if src == "flat" else "%s + %s" % (src, short)
+
+    def color_for(src, lv):
+        if src == "hier_fp8": return "#5b3fd6"
+        if src == "hier_bf16": return "#7a5cd6" if "grouplimit" in lv else "#00b894"
+        return "#257de0"
+
+    max_tok = max(t[2] for t in items)
+    xmax = int(((max_tok * 1.15) // 1000 + 1) * 1000)
+    step = 1000
+    x0, x1, rh, gap = 276, 756, 26, 7
+    xs = lambda v: x0 + (x1 - x0) * v / xmax
+    b, y = "", 76
+    leg = [("stock (flat a2a)", "#257de0"), ("two-stage (hier_bf16)", "#00b894"), ("two-stage + grouplimit (BF16 / FP8)", "#7a5cd6")]
+    lx = 24
+    for lbl, c in leg:
+        b += '<rect x="%d" y="%d" width="12" height="12" rx="2" fill="%s"/>' % (lx, y - 6, c) + text(lx + 18, y + 4, lbl, size=11.5)
+        lx += 18 + len(lbl) * 6.5 + 18
+    y = 114
+    b += text(24, y, "8 nodes (32× GH200, EP=32) — all runs use distopt + recompute_moe (67.4 GB peak)", fill=INK, size=12.5, weight=600)
+    y += 16
+    top_y = y
+    bot_y = y + len(items) * (rh + gap) - gap
+    for t in range(0, xmax + 1, step):
+        gx = xs(t)
+        b += '<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s"/>' % (gx, gx, top_y, bot_y, AXIS if t == 0 else GRID)
+    for src, lv, tok, tfl in items:
+        bw = max(4.0, xs(tok) - x0)
+        b += text(x0 - 10, y + rh / 2 + 4, label_for(src, lv), "end", fill=INK, size=11.5)
+        b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="3" fill="%s"/>' % (x0, y, bw, rh, color_for(src, lv))
+        b += text(x0 + bw + 8, y + rh / 2 + 4, "{:,} ({:.0f} TF)".format(tok, tfl), "start", fill=INK2, size=11.5)
+        y += rh + gap
+    for t in range(0, xmax + 1, step):
+        b += text(xs(t), bot_y + 16, "{:,}".format(t), "middle", size=11)
+    Htot = bot_y + 56
+    b += text(24, Htot - 14, "Tokens/s per GPU for 115.8B gptoss120b (36L, h=2880, 128E top-4, d=2880). Non-gg baseline and overlap_nodw OOMed on 95 GiB.", size=11.5)
+    save("gptoss120b", 860, Htot, "115.8B gpt-oss-120b geometry on 8 nodes: 5,169 tok/s/GPU (1.59×)",
+         "Training speed per GPU across stock Megatron and two-stage hierarchical exchange", b)
+
+lines(); heat(); bars(); hier(); big_chart(); gptoss_chart()
+print("wrote %s/{grouped_gemm,levers,combined,hier_a2a,big,gptoss120b}.svg" % OUT)
