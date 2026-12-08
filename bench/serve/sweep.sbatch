@@ -4,6 +4,9 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
 #SBATCH --time=01:00:00
+#SBATCH --partition=preemptable
+#SBATCH --requeue
+#SBATCH --open-mode=append
 #SBATCH --output=results/logs/sweep-%j.log
 # Several serving lever sets back to back in one allocation (one queue slot, one model download).
 # bench/submit.sh sweep HF_MODEL ["LEVER LEVER ..."] [TIME]; SMOKE=1 for a short check on the debug partition.

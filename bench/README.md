@@ -64,7 +64,7 @@ bench/submit.sh sweep Qwen/Qwen3-30B-A3B "" 00:45:00                  # baseline
 bench/submit.sh sweep mistralai/Mixtral-8x7B-v0.1 "" 01:20:00
 ```
 
-One allocation, one server start per lever set, then closed-loop load at each concurrency (`CONCS`, default `32 256`): `conc` requests warm up, then `WAVES`×`conc` requests are measured (default 2), repeated `REPS` times (default 2) with a different prompt seed. The same seeds are used for every lever set, so runs pair up. Each point is its own `results/logs/serve-<job>_<i>.out`; a lever set whose server fails to start is recorded as failed and the job continues.
+One allocation, one server start per lever set, then closed-loop load at each concurrency (`CONCS`, default `32 256`): `conc` requests warm up, then `WAVES`×`conc` requests are measured (default 2), repeated `REPS` times (default 2) with a different prompt seed. The same seeds are used for every lever set, so runs pair up. Each point is its own `results/logs/serve-<job>_<setting>_c<conc>_r<rep>.out`; a lever set whose server fails to start is recorded as failed and the job continues. Jobs go to the `preemptable` partition with `--requeue`: a preempted job restarts and skips the points it already finished.
 
 `DATA=text` replaces the random-token prompts with `IN`-token chunks of War and Peace (downloaded once to scratch, cut by `bench/serve/prompts.py` with the model's tokenizer), since random tokens may not route to experts like real text. Each lever set also writes `results/logs/gpu-<job>_<lever>.csv` (timestamp, GPU, utilisation %, power W, memory MiB, once a second).
 

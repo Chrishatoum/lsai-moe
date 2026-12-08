@@ -1,9 +1,10 @@
 #!/bin/bash
 # Runs inside the vLLM container, started by sweep.sbatch.
 # One server start per lever set, then every concurrency x repeat against it.
-# Each benchmark writes its own results/logs/serve-<job>_<i>.out, so a crash or timeout loses one point only.
+# Each point writes results/logs/serve-<job>_<setting>_c<conc>_r<rep>.out; a requeued (preempted) job skips finished points.
 cd "$REPO"
 PORT=8000; i=0
+done_() { grep -q '^bench exit 0' "$1" 2> /dev/null; }
 
 header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA ckpt=$CKPT"; }
 
@@ -54,6 +55,9 @@ for LEVER in $LEVERS; do
   [ $CKPT != $SMODEL ] && FLAGS+=(--served-model-name $SMODEL)  # same name, prompts and client for every checkpoint
   [ $MAXC -gt 256 ] && FLAGS+=(--max-num-seqs $MAXC)
   [ -n "$PATCHES" ] && SENV+=(PYTHONPATH=$REPO/bench/serve/overlay${PYTHONPATH:+:$PYTHONPATH} MOE_PATCHES=${PATCHES#,})  # our vLLM plugin
+  base=results/logs/serve-${JOB}_${LEVER//,/+}; todo=0
+  for C in $CONCS; do for R in $(seq $REPS); do done_ ${base}_c${C}_r$R.out || todo=1; done; done
+  [ $todo = 0 ] && { echo "$(date +%T) $LEVER already done"; continue; }
 
   slog=results/logs/vllm-server-${JOB}_${LEVER//,/+}.log
   echo "$(date +%T) start $LEVER: ${SENV[*]} vllm serve $CKPT ${FLAGS[*]}"
@@ -69,20 +73,23 @@ for LEVER in $LEVERS; do
   echo "$(date +%T) server up=$UP after ${SECONDS}s"
 
   if [ $UP = 0 ]; then
-    out=results/logs/serve-${JOB}_$i.out; i=$((i + 1))
+    out=${base}_fail.out
     { header - 0 0; echo "server did not start, see $slog"; tail -n 40 "$slog"; } > "$out"
   else
+    [ -s ${base}_fail.out ] && : > ${base}_fail.out  # an earlier attempt failed, this one is up
     # same greedy completion for every setting: patched servers must give the same text as unpatched ones
     curl -s -m 120 localhost:$PORT/v1/completions -H "Content-Type: application/json" \
       -d "{\"model\": \"$SMODEL\", \"prompt\": \"The history of the Roman Empire\", \"max_tokens\": 64, \"temperature\": 0}" \
       > results/logs/text-${JOB}_${LEVER//,/+}.json
     nvidia-smi --query-gpu=timestamp,index,utilization.gpu,power.draw,memory.used --format=csv,noheader,nounits -l 1 \
       > results/logs/gpu-${JOB}_${LEVER//,/+}.csv 2> /dev/null &
-    SMI=$!
+    SMI=$!; FRESH=1
     for C in $CONCS; do
       for R in $(seq $REPS); do
-        out=results/logs/serve-${JOB}_$i.out; i=$((i + 1))
-        N=$((C * WAVES)); W=0; [ $R = 1 ] && W=$C
+        out=${base}_c${C}_r$R.out
+        done_ $out && continue
+        N=$((C * WAVES)); i=$((i + 1))
+        W=0; [ $R = 1 -o $FRESH = 1 ] && W=$C; FRESH=0  # warm up also on the first point after a requeue
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R
@@ -105,4 +112,4 @@ for LEVER in $LEVERS; do
     sleep 2
   done
 done
-echo "$(date +%T) done, $i result files"
+echo "$(date +%T) done, $i points run"
