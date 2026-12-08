@@ -148,3 +148,17 @@ The job prints mean generated tokens/s per copy and per active GPU and writes
 `python3 -m bench.serve.tp.report JOB`. If a configuration fails, the other
 configurations still run. Check its .log and .server files for the cause before
 attributing a missing measurement to model fit.
+
+### Speculative decoding with EAGLE-3
+
+Submit `sbatch bench/serve/spec/run.sbatch qwen` and
+`sbatch bench/serve/spec/run.sbatch gptoss` from the project root with
+`results/logs/` present. Each model gets a TP4 job using the existing real-text
+corpus, CUDA graphs, greedy sampling and prefix caching off. Both arms allow
+512 scheduled sequences. The speculative arm uses its released RedHatAI EAGLE-3
+head and five draft tokens. Concurrency is 8, 32, 128, 256 and 512, with two
+matched seeds per point, 1,024 input tokens and 512 output tokens. The summary
+`results/spec-JOBID-a0.csv` reports generated tokens/s/GPU, the throughput ratio
+and mean per-run median time per output token. A ratio above one favours EAGLE-3.
+The first measured load without a gain is a grid point; inspect both repeats
+in the raw client logs for near-ties. Server logs record startup failures.

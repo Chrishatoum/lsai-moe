@@ -13,20 +13,28 @@ if [ $DATA = text ]; then
   PROMPTS=${TEXT%.txt}-${SMODEL##*/}-$IN.jsonl
   python3 bench/serve/prompts.py $TEXT "$SMODEL" $IN $PROMPTS || exit 1
   # the custom dataset loader needs pandas, which the container lacks
-  LIB=${TEXT%/*}/pylib
+  LIB=${BENCH_LIB:-${TEXT%/*}/pylib}
   [ -d $LIB/pandas ] || python3 -m pip install -q --no-deps --target $LIB "pandas<3" python-dateutil pytz tzdata six
   BPATH=$LIB${PYTHONPATH:+:$PYTHONPATH}
   PYTHONPATH=$BPATH python3 -c "import pandas; pandas.read_json('$PROMPTS', lines=True)['prompt']" || exit 1
   DSET=(--dataset-name custom --dataset-path $PROMPTS --custom-output-len $OUT --skip-chat-template)
 fi
 
+CLIENT_FLAGS=()
+if [ -n "${SPEC_HEAD:-}" ]; then
+  CLIENT_FLAGS+=(--temperature 0)
+  SPEC_JSON=$(python3 -c 'import json,sys; print(json.dumps(dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=5)))' "$SPEC_HEAD") || exit 1
+fi
+
 for LEVER in $LEVERS; do
   FLAGS=(--tensor-parallel-size $GPUS --max-model-len $((IN + OUT + 128)) --port $PORT)
+  [ -z "${SPEC_HEAD:-}" ] || FLAGS+=(--max-num-seqs 512)
   EAGER=1; PREFIX=0
   for l in ${LEVER//,/ }; do
     case $l in
       baseline) ;;
       cudagraph) EAGER=0 ;;
+      spec) FLAGS+=(--speculative-config "${SPEC_JSON:?missing EAGLE-3 head}") ;;
       ep) FLAGS+=(--enable-expert-parallel) ;;
       fp8kv) FLAGS+=(--kv-cache-dtype fp8) ;;
       prefix) PREFIX=1 ;;
@@ -60,7 +68,7 @@ for LEVER in $LEVERS; do
         {
           header $C $N $R
           PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
-            --num-prompts $N --request-rate inf \
+            "${CLIENT_FLAGS[@]}" --num-prompts $N --request-rate inf \
             --max-concurrency $C --num-warmups $W --seed $R \
             --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos
           echo "bench exit $?"
