@@ -26,11 +26,13 @@ _ENC = None
 EOD_ID = 50256
 
 
-def _init_worker(cache_dir: str):
+def _init_encoding(cache_dir: str):
     global _ENC
     if cache_dir:
         os.environ["TIKTOKEN_CACHE_DIR"] = cache_dir
-    _ENC = tiktoken.get_encoding("r50k_base")
+    _ENC = tiktoken.get_encoding("gpt2")
+    assert _ENC.eot_token == EOD_ID
+    print(f"[prep] loaded tiktoken 'gpt2' from {cache_dir} (n_vocab={_ENC.n_vocab}, eot={_ENC.eot_token})", flush=True)
 
 
 def _encode_batch(texts):
@@ -44,7 +46,7 @@ def _encode_batch(texts):
     return out
 
 
-def build_split(parquet_files, out_prefix: Path, max_tokens: int, workers: int, cache_dir: str):
+def build_split(parquet_files, out_prefix: Path, max_tokens: int, workers: int):
     out_prefix.parent.mkdir(parents=True, exist_ok=True)
     bin_path = str(out_prefix) + ".bin"
     idx_path = str(out_prefix) + ".idx"
@@ -54,7 +56,7 @@ def build_split(parquet_files, out_prefix: Path, max_tokens: int, workers: int, 
     total_tokens = 0
     total_docs = 0
 
-    with mp.Pool(workers, initializer=_init_worker, initargs=(cache_dir,)) as pool:
+    with mp.Pool(workers) as pool:
         for pf in parquet_files:
             if total_tokens >= max_tokens:
                 break
@@ -114,9 +116,10 @@ def main():
     train_shards = [s for s in shards if os.path.basename(s).startswith("000_")]
     valid_shards = [s for s in shards if os.path.basename(s).startswith("001_")][:2]
 
+    _init_encoding(args.tiktoken_cache)
     out = Path(args.out_dir)
-    build_split(valid_shards, out / "valid_text_document", args.valid_tokens, args.workers, args.tiktoken_cache)
-    build_split(train_shards, out / "train_text_document", args.train_tokens, args.workers, args.tiktoken_cache)
+    build_split(valid_shards, out / "valid_text_document", args.valid_tokens, args.workers)
+    build_split(train_shards, out / "train_text_document", args.train_tokens, args.workers)
 
 
 if __name__ == "__main__":
