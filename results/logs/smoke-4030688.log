@@ -1,0 +1,18 @@
+19:42:09 g8 grouped_gemm
+19:43:31 exit 0
+19:43:31 g1 baseline
+19:44:40 exit 0
+19:44:40 g1 grouped_gemm
+19:45:45 exit 0
+19:45:45 g8 grouped_gemm,fusion
+19:47:31 exit 0
+19:47:31 g8 grouped_gemm,fp8
+19:48:46 exit 0
+19:48:46 g8 grouped_gemm,overlap_a2a
+19:50:01 exit 0
+19:50:01 g8 grouped_gemm,distopt
+19:51:13 exit 0
+19:51:13 g8 grouped_gemm,recompute
+19:52:27 exit 0
+19:52:27 big grouped_gemm,distopt 4
+19:53:34 exit 0

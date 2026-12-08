@@ -1,0 +1,19 @@
+BENCH kind=train model=g1 lever=baseline nodes=1 gpus=4 ep=4 seq=4096 gbs=16 layers=16
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/iopsstor/scratch/cscs/course_00628/Megatron-LM/pretrain_gpt.py", line 7, in <module>
+    import torch
+  File "/iopsstor/scratch/cscs/course_00628/Megatron-LM/pretrain_gpt.py", line 7, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+ModuleNotFoundError: No module named 'torch'
+  File "/iopsstor/scratch/cscs/course_00628/Megatron-LM/pretrain_gpt.py", line 7, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+Traceback (most recent call last):
+  File "/iopsstor/scratch/cscs/course_00628/Megatron-LM/pretrain_gpt.py", line 7, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+srun: error: nid007565: tasks 0-3: Exited with exit code 1
+srun: Terminating StepId=4029037.0

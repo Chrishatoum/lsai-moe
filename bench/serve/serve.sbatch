@@ -30,8 +30,9 @@ echo "BENCH kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$
 
 srun --environment=vllm bash -c "
   vllm serve $SMODEL ${FLAGS[*]} --port 8000 > results/logs/vllm-server-$SLURM_JOB_ID.log 2>&1 &
-  until curl -sf localhost:8000/health >/dev/null; do sleep 10; done
+  PID=\$!
+  until curl -sf localhost:8000/health >/dev/null; do kill -0 \$PID 2>/dev/null || exit 1; sleep 10; done
   vllm bench serve --model $SMODEL --port 8000 --dataset-name random \
     --random-input-len $IN --random-output-len $OUT --num-prompts $N --request-rate $RATE \
     --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos
-  kill %1"
+  kill \$PID"

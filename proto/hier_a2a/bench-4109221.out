@@ -1,0 +1,3144 @@
+HIER_A2A_BENCH nodes=8 gpus=32 nodelist=nid[006615,006644,006646,006649,006659,006664,006668,006671]
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+
+# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<
+
+    Traceback (most recent call last):
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/exception_handler.py", line 30, in __call__
+        return func(*args, **kwargs)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/cli/main.py", line 80, in main_sourced
+        result = activator.execute()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 237, in execute
+        response = getattr(self, self.command)()
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 189, in activate
+        builder_result = self.build_activate(self.env_name_or_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 355, in build_activate
+        return self._build_activate_stack(env_name_or_prefix, False)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 439, in _build_activate_stack
+        deactivate_scripts = self._get_deactivate_scripts(old_conda_prefix)
+      File "/users/course_00628/miniforge3/lib/python3.14/site-packages/conda/activate.py", line 805, in _get_deactivate_scripts
+        for entry in os.scandir(join(prefix, "etc", "conda", "deactivate.d"))
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<frozen posixpath>", line 77, in join
+    TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+`$ /users/course_00628/miniforge3/bin/conda shell.posix activate base`
+
+  environment variables:
+                 CIO_TEST=<not set>
+                CONDA_EXE=/users/course_00628/miniforge3/bin/conda
+    CONDA_PROMPT_MODIFIER=(base)
+         CONDA_PYTHON_EXE=/users/course_00628/miniforge3/bin/python
+               CONDA_ROOT=/users/course_00628/miniforge3
+              CONDA_SHLVL=1
+          CUDA_CACHE_PATH=/dev/shm/course_00628/cuda_cache
+           CURL_CA_BUNDLE=<not set>
+          LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-
+                          packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tenso
+                          rrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nv
+                          idia/lib64
+               LD_PRELOAD=<not set>
+             LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+                  MANPATH=/usr/local/man:/usr/local/share/man:/usr/share/man
+               MODULEPATH=/usr/share/lmod/modulefiles
+                     PATH=/users/course_00628/.local/bin:/usr/local/lib/python3.12/dist-packages
+                          /torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/loc
+                          al/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
+                          n:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin:/users/cour
+                          se_00628/ngc-cli
+         PYTHONIOENCODING=utf-8
+       REQUESTS_CA_BUNDLE=<not set>
+            SSL_CERT_FILE=<not set>
+                 XNLSPATH=/usr/X11R6/lib/X11/nls
+        _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+__LMOD_REF_COUNT_MODULEPATH=/usr/share/lmod/modulefiles:1
+
+     active environment : None
+            shell level : 1
+       user config file : /users/course_00628/.condarc
+ populated config files : /users/course_00628/miniforge3/.condarc
+          conda version : 26.7.2
+    conda-build version : not installed
+         python version : 3.14.7.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=neoverse_v2
+                          __conda=26.7.2=0
+                          __cuda=13.2=0
+                          __glibc=2.39=0
+                          __linux=6.4.0=0
+                          __unix=0=0
+       base environment : /users/course_00628/miniforge3  (writable)
+      conda av data dir : /users/course_00628/miniforge3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-aarch64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /users/course_00628/miniforge3/pkgs
+                          /users/course_00628/.conda/pkgs
+          notices cache : /users/course_00628/.cache/conda/notices
+       envs directories : /users/course_00628/miniforge3/envs
+                          /users/course_00628/.conda/envs
+    temporary directory : /tmp
+               platform : linux-aarch64
+             user-agent : conda/26.7.2 requests/2.34.2 CPython/3.14.7 Linux/6.4.0-150600.23.143-64kb ubuntu/24.04.2 glibc/2.39 solver/libmamba conda-libmamba-solver/26.7.0 libmambapy/2.9.0
+                UID:GID : 2281:1498
+             netrc file : None
+           offline mode : False
+
+
+An unexpected error has occurred. Conda has prepared the above report.
+If you suspect this error is being caused by a malfunctioning plugin,
+consider using the --no-plugins option to turn off plugins.
+
+Example: conda --no-plugins install <package>
+
+Alternatively, you can set the CONDA_NO_PLUGINS environment variable on
+the command line to run the command without plugins enabled.
+
+Example: CONDA_NO_PLUGINS=true conda install <package>
+
+===============================================================================================
+CORRECTNESS VERIFICATION (nodes=8, ep=32, T=256, H=128, E=64, k=8)
+===============================================================================================
+[FP32 exact    | unrestricted] tpe_eq=True  y(abs=2.38e-07,rel=5.71e-08) dx(abs=2.38e-07,rel=7.13e-08) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=1.83e-07) dw2(rel=1.84e-07)
+[FP32 exact    | GTOPK=1     ] tpe_eq=True  y(abs=3.58e-07,rel=6.65e-08) dx(abs=4.77e-07,rel=7.04e-08) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=1.86e-07) dw2(rel=1.85e-07)
+[BF16 exact    | unrestricted] tpe_eq=True  y(abs=7.81e-03,rel=2.39e-03) dx(abs=1.56e-02,rel=4.68e-03) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=1.77e-04) dw2(rel=1.34e-04)
+[BF16 exact    | GTOPK=1     ] tpe_eq=True  y(abs=1.56e-02,rel=2.84e-03) dx(abs=3.12e-02,rel=4.62e-03) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=9.55e-05) dw2(rel=1.29e-04)
+[BF16 + FP8-S1 | unrestricted] tpe_eq=True  y(abs=4.30e-02,rel=2.61e-02) dx(abs=3.12e-02,rel=1.63e-02) dp(abs=9.22e-01,rel=2.64e-02) dw1(rel=2.91e-02) dw2(rel=2.63e-02)
+[BF16 + FP8-S1 | GTOPK=1     ] tpe_eq=True  y(abs=7.42e-02,rel=2.66e-02) dx(abs=4.69e-02,rel=1.66e-02) dp(abs=9.69e-01,rel=2.68e-02) dw1(rel=2.92e-02) dw2(rel=2.69e-02)
+
+========================================================================================================================
+PERFORMANCE BENCHMARK (nodes=8, ep=32, T=4096, H=2048, BF16)
+========================================================================================================================
+Model Routing      Dispatcher    | Disp(ms) Comb(ms)  Fwd(ms)  F+B(ms) | SS_D(MB) SS_C(MB) NV_D(MB) | FwdSpd F+BSpd SS_Red
+--------------------------------------------------------------------------------------------------------------------------
+g4    unrestricted Flat-BF16     |    4.843    3.501    8.250   16.751 |    56.07    56.01     6.00 |  1.00x  1.00x  1.00x
+g4    unrestricted Hier-BF16     |    6.425    3.721    9.587   18.504 |    48.30    48.24    48.01 |  0.86x  0.91x  1.16x
+g4    unrestricted Hier-FP8-S1   |    5.211    3.591    8.280   17.395 |    24.23    48.24    48.01 |  1.00x  0.96x  1.55x
+------------------------------------------------------------------------------------------------------------------------
+g4    GTOPK=1      Flat-BF16     |    5.024    3.581    8.370   17.003 |    56.14    56.08     5.94 |  1.00x  1.00x  1.00x
+g4    GTOPK=1      Hier-BF16     |    3.514    1.427    4.855    8.926 |    14.08    14.02    48.06 |  1.72x  1.90x  3.99x
+g4    GTOPK=1      Hier-FP8-S1   |    3.228    1.443    4.613    8.596 |     7.08    14.02    48.06 |  1.81x  1.98x  5.32x
+------------------------------------------------------------------------------------------------------------------------
+g8    unrestricted Flat-BF16     |    8.958    7.053   15.632   32.295 |   112.11   112.00    11.99 |  1.00x  1.00x  1.00x
+g8    unrestricted Hier-BF16     |    8.074    5.344   13.152   27.114 |    76.17    76.04    90.76 |  1.19x  1.19x  1.47x
+g8    unrestricted Hier-FP8-S1   |    6.452    5.335   11.506   25.114 |    38.22    76.04    90.76 |  1.36x  1.29x  1.96x
+------------------------------------------------------------------------------------------------------------------------
+g8    GTOPK=1      Flat-BF16     |    8.923    7.199   15.724   32.321 |   112.12   112.01    12.00 |  1.00x  1.00x  1.00x
+g8    GTOPK=1      Hier-BF16     |    3.711    1.520    5.095    9.852 |    14.11    14.00    48.11 |  3.09x  3.28x  7.97x
+g8    GTOPK=1      Hier-FP8-S1   |    3.520    1.551    4.859    9.571 |     7.13    14.00    48.11 |  3.24x  3.38x 10.61x
+------------------------------------------------------------------------------------------------------------------------
+g16   unrestricted Flat-BF16     |   16.329   13.488   28.778   59.617 |   224.23   224.01    23.96 |  1.00x  1.00x  1.00x
+g16   unrestricted Hier-BF16     |   10.556    7.355   17.604   37.206 |   100.87   100.61   160.55 |  1.63x  1.60x  2.22x
+g16   unrestricted Hier-FP8-S1   |    8.685    7.356   15.726   35.213 |    50.67   100.61   160.55 |  1.83x  1.69x  2.96x
+------------------------------------------------------------------------------------------------------------------------
+g16   GTOPK=1      Flat-BF16     |   16.116   13.411   28.490   59.476 |   224.30   224.08    23.96 |  1.00x  1.00x  1.00x
+g16   GTOPK=1      Hier-BF16     |    4.248    1.755    5.837   11.901 |    14.23    14.01    48.20 |  4.88x  5.00x 15.88x
+g16   GTOPK=1      Hier-FP8-S1   |    3.966    1.747    5.586   11.674 |     7.24    14.01    48.20 |  5.10x  5.09x 21.10x
+------------------------------------------------------------------------------------------------------------------------
