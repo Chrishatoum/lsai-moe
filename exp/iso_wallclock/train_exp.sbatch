@@ -18,6 +18,7 @@ GTOPK=${GTOPK:-1}
 TOPO_COEFF=${TOPO_COEFF:-0.0}
 EP=${EP:-$SLURM_NTASKS}
 ITERS=${ITERS:-3000}              # 3000 * 128 * 4096 = 1.57B tokens
+WARMUP_ITERS=${WARMUP_ITERS:-$((ITERS <= 100 ? ITERS / 5 : 100))}
 EVAL_INTERVAL=${EVAL_INTERVAL:-200}
 EVAL_ITERS=${EVAL_ITERS:-20}
 LOG_INTERVAL=${LOG_INTERVAL:-20}
@@ -56,7 +57,7 @@ ARGS=(
   "${MODEL_ARGS[@]}" "${LEVER_ARGS[@]}"
   --expert-model-parallel-size $EP --expert-tensor-parallel-size 1
   --micro-batch-size $MBS --global-batch-size $GBS --train-iters $ITERS
-  --lr 3e-4 --min-lr 3e-5 --lr-warmup-iters 100 --lr-decay-style cosine
+  --lr 3e-4 --min-lr 3e-5 --lr-warmup-iters $WARMUP_ITERS --lr-decay-style cosine
   --weight-decay 0.1 --clip-grad 1.0 --adam-beta1 0.9 --adam-beta2 0.95
   --bf16 --transformer-impl transformer_engine --seed 42
   --train-data-path 1.0 "$DATA_DIR/train_text_document"
