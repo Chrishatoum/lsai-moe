@@ -1,6 +1,6 @@
 # Serving results so far
 
-LSAIE Track A · serving status · 6 Dec 2026 · deadline 20 Dec
+LSAIE Track A · serving status · 9 Dec 2026 · deadline 20 Dec
 
 Serving work by Theo unless marked otherwise. The charts are drawn from `results/serve.csv` by `python3 bench/plot_serve.py`. Training results are in `docs/results.md`.
 
@@ -29,11 +29,16 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | done | gpt-oss-120b with 3 repeats | EP −7% and −4%, FP8 KV cache −3% and −5% at 256 and 512 requests at once: neither helps |
 | done | CUDA graphs up to batch 1,024, Qwen3 (#8) | +23% at 1,024 requests at once, no new peak (4,188 against 4,200 at 512) |
 | done | vLLM expert load balancing (EPLB), Qwen3 (#10) | experts moved 10 times, balance up, throughput down 3% against plain EP |
-| running | CUDA graphs up to batch 1,024, Mixtral (#8) | job 4115845 |
-| running | Real EP (one engine per GPU), uniform-routing control, per-expert load (#9, #10) | jobs 4115846, 4115847 |
-| running | EPLB, Mixtral (#10) | job 4113372 |
-| running | FP8 weights under TP=4 through our vLLM plugin (#11) | job 4115850 |
-| running | Long-context prefill, 16,384-token prompts (#12) | jobs 4113447, 4113448 |
+| done | EPLB, Mixtral (#10) | EP −16% against TP at 256 requests at once; EPLB moved experts 11 times and changed nothing |
+| done | Long prompts (16,384 tokens), Qwen3 (#12) | 444 tokens/s per GPU at 256 requests at once; FP8 KV cache +11% and the first-token wait falls from 20 s to 2.2 s |
+| done | CUDA graphs up to batch 1,024, Mixtral (#8) | +3% at 1,024 requests at once; 2,954 is Mixtral's best so far |
+| done | Uniform-routing control (#9) | EP still trails TP with perfectly even routing (Qwen3 −4%, Mixtral −16%): uneven load is not the main cost |
+| done | Four engines with an all-to-all (DP + EP) (#9) | Qwen3 −5%, Mixtral −18% against TP at 256 requests at once; level with vLLM's default EP |
+| done | Per-expert load and load-aware placement maps (#10) | Qwen3's busiest GPU carries 1.4× the average expert load; our placement brings it to 1.07× on unseen steps |
+| done | FP8 weights under TP=4 through our vLLM plugin (#11) | loads and gives coherent text, but 13–15% slower than BF16 TP |
+| found | vLLM has no tuned MoE kernel settings for GH200 | every BF16 run used the fallback settings; tuning them is the next serving job |
+| running | Long prompts, Mixtral (#12) | resubmitted after Slurm held job 4113448 |
+| to do | Serving runs with the load-aware placement (#10) | maps in `results/placement/` |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
@@ -103,8 +108,75 @@ vLLM can measure the load on each GPU's experts and move experts between GPUs to
 - **EPLB makes EP slower, not faster.** It moved experts 10 times during the run, and vLLM's balance figure rose from 0.59 to 0.70 (up to 0.84 late in the run), yet throughput fell 3% at 256 requests at once and 7% at 32. Evening out the load either does not matter here or costs more than it saves.
 - **The round-robin flag does nothing for our models.** `--expert-placement-strategy round_robin` falls back to the default placement unless the model has expert groups; vLLM warns about it in the server log. The two runs agree within 0.2%, which is a useful check of the noise.
 - **Logging the balance alone costs 1–3%.**
-- vLLM 0.27.1 computes its balance figure across layers rather than across GPUs (fixed on vLLM `main`), so 0.59 and 0.70 are not "busiest GPU against average". Our plugin logs the corrected figure; the job with it (4115846) is running.
-- Mixtral: TBD (job 4113372).
+- vLLM 0.27.1 computes its balance figure across layers rather than across GPUs (fixed on vLLM `main`), so 0.59 and 0.70 are not "busiest GPU against average". Our plugin logs the corrected figure next to vLLM's: in job 4115846 the median is 0.71 corrected against 0.60 from vLLM's formula. So the busiest GPU carries about 1.4× the average expert load, not 1.7×.
+
+Mixtral-8x7B, job 4113372, same settings:
+
+![Change in tokens/s per GPU against TP for EP settings, Mixtral](img/serve_eplb_mixtral.svg)
+
+| Setting | 32 at once | 256 at once | vs TP at 256 | vs EP at 256 |
+|---|---|---|---|---|
+| TP | 724 | 2,360 | – | – |
+| EP | 666 | 1,976 | −16% | – |
+| EP, round-robin flag | 646 | 1,977 | −16% | 0% |
+| EP, balance logged only | 664 | 1,963 | −17% | −1% |
+| EP + EPLB, experts moved every 500 steps | 626 | 1,956 | −17% | −1% |
+
+- **Same result as Qwen3: EPLB does not recover the cost of EP.** It moved experts 11 times; at 256 requests at once throughput is level with plain EP, and EP stays 16% behind TP, as in the earlier jobs (−17%).
+- vLLM's balance figure did not improve: median 0.79 with the balance only logged, 0.74 with EPLB, over the steps with at least 100 tokens. With 8 experts on 4 GPUs and no spare copies, EPLB can only swap whole experts between GPUs, which leaves it little to work with.
+- The 32-requests point for EPLB is noisy (597 and 655).
+- All five settings give the same greedy text, so EP and EPLB do not change the model's output.
+- Corrected balance figure for Mixtral (job 4115847): median 0.88 (vLLM's formula 0.81). Mixtral's load is much more even than Qwen3's.
+
+### Is uneven expert load the cost of EP?
+
+vLLM can replace the router with uniformly random experts (`VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random`, lever `uniform`). Every expert then gets the same load on average, so if EP lost to TP only because some GPUs' experts are busier, the gap should close. The text becomes meaningless, but every request still generates its 512 tokens, so the cost is measured correctly. Jobs 4115846 (Qwen3) and 4115847 (Mixtral), real-text prompts, 2 repeats:
+
+![Change in tokens/s per GPU against TP for uniform routing and four engines, Qwen3](img/serve_uniform.svg)
+
+![Change in tokens/s per GPU against TP for uniform routing and four engines, Mixtral](img/serve_uniform_mixtral.svg)
+
+| Model | Routing | TP, 256 at once | EP, 256 at once | EP against TP |
+|---|---|---|---|---|
+| Qwen3-30B-A3B | real | 3,921 | 3,646 | −7% |
+| Qwen3-30B-A3B | uniform | 3,608 | 3,456 | −4% |
+| Mixtral-8x7B | real | 2,377 | 1,970 | −17% |
+| Mixtral-8x7B | uniform | 2,380 | 1,996 | −16% |
+
+- **Uneven load is not the main cost of EP.** With perfectly even routing EP still loses 4% on Qwen3 and 16% on Mixtral. On Qwen3, even load closes about 3 of the 7 points; on Mixtral, whose load is already fairly even (0.88), it closes none.
+- **Uniform routing slows Qwen3 itself**: −8% with TP at 256 requests at once and −24% at 32. A likely reason, not yet checked: real routing sends a batch's tokens to fewer distinct experts than random routing, so fewer expert weights are read per step. Mixtral, where a batch touches all 8 experts either way, is unaffected.
+- What remains is how EP splits the work: with TP each GPU runs a slice of every expert, with EP whole experts on a quarter of the GPUs. Both run vLLM's Triton MoE kernel with untuned settings (see below), so part of the gap may come from those settings fitting one shape better than the other.
+
+### Four engines with an all-to-all (DP + EP)
+
+vLLM's default EP on one node keeps every token on every GPU. Large deployments instead run one engine per GPU (data parallel, DP) and send each token only to the GPUs holding its experts, through an all-to-all. Levers `dp` and `dp,ep`, same jobs:
+
+| Setting | Qwen3, 32 at once | Qwen3, 256 at once | Mixtral, 32 at once | Mixtral, 256 at once |
+|---|---|---|---|---|
+| TP | 1,171 | 3,921 | 727 | 2,377 |
+| EP (default, every token on every GPU) | 1,074 (−8%) | 3,646 (−7%) | 672 (−8%) | 1,970 (−17%) |
+| 4 engines + EP (all-to-all) | 762 (−35%) | 3,722 (−5%) | 571 (−21%) | 1,944 (−18%) |
+| 4 full copies, one per GPU (no EP) | 800 (−32%) | 3,964 (+1%) | – | – |
+
+- **At high load the all-to-all costs no more than vLLM's default EP** (Qwen3 +2%, Mixtral −1% against it), and still loses to TP.
+- **At low load every DP setting loses about a third**: each engine serves only 8 requests, so every GPU runs a small batch on its own.
+- **Four full Qwen3 copies match TP at 256 requests at once** (+1%). Mixtral does not fit on one GPU (93 GB of weights), so it has no such run.
+- With DP the median time to first token at 256 requests at once rises (Mixtral 0.8 s → 2.6 s).
+
+### MoE kernel settings: vLLM has none for GH200
+
+Every server log for BF16 weights says `Using default MoE config. Performance might be sub-optimal!`. vLLM's Triton MoE kernel reads tuned block sizes from a file per expert shape and GPU, and ships files for H100, H200 and others, but none for the GH200 at our shapes: `E=128,N=192` (Qwen3 TP=4), `E=32,N=768` (Qwen3 EP=4), `E=8,N=3584` (Mixtral TP=4), `E=2,N=14336` (Mixtral EP=4), and the FP8 shape `E=128,N=192,...,block_shape=[64,64]`. All our BF16 numbers therefore use fallback settings. Tuning them is a standard vLLM job (`benchmarks/kernels/benchmark_moe.py --tune`); the resulting files can be contributed upstream.
+
+### Load-aware expert placement (offline)
+
+Our plugin recorded the load of every expert in every layer during job 4115846 (`results/logs/load-4115846_*.jsonl`, 108 snapshots). `bench/serve/make_placement.py` assigns experts to GPUs per layer, busiest first onto the least loaded GPU, then swaps pairs. It is fitted on half the snapshots and scored on the other half:
+
+| Model | vLLM's placement (experts 0–31 on GPU 0, …) | Round robin | Our placement, fitted | Our placement, unseen steps |
+|---|---|---|---|---|
+| Qwen3-30B-A3B | 0.72 | 0.73 | 1.00 | 0.94 |
+| Mixtral-8x7B | 0.92 | 0.91 | 0.96 | 0.95 |
+
+Figures are average load per GPU over the busiest GPU's load (1 = perfectly even). On the load from another Qwen3 job with different prompts (job 4130978), the map scores 0.93 against 0.72, so it captures how the model routes, not one run's prompts. The serving run with these maps (levers `placerr`, `placegreedy`) is next. The uniform-routing result bounds what it can give: at most about 3 of EP's 7 points on Qwen3, and nothing on Mixtral.
 
 ## Precision
 
@@ -127,6 +199,23 @@ Each setting on its own against TP with CUDA graphs in the same job (1,170 token
 - **FP8 weights are faster than BF16 in the same EP layout** (+12% at 32, +6% at 256), but EP costs 7%, so against the TP reference the net is +5% and −1%.
 - **INT4 weights are not faster than FP8** at either load. They only save memory.
 - Output quality of the quantised checkpoints was not measured.
+
+#### FP8 weights under TP=4 through our plugin
+
+Our vLLM plugin (lever `fp8tp`, `bench/serve/overlay/`) backports the fix from vLLM `main`: the 128×128 scale blocks are split into 64×64 blocks, which divide the 192-wide slices exactly, so no precision is lost. It needs vLLM's Triton MoE kernel. Job 4115850, 3 repeats:
+
+![Change in tokens/s per GPU for FP8 weights under TP and EP, Qwen3](img/serve_fp8tp.svg)
+
+| Setting | 256 at once | 512 at once | MoE kernel |
+|---|---|---|---|
+| BF16, TP | 3,897 | 4,427 | Triton, default settings |
+| FP8 weights, TP (our plugin) | 3,326 (−15%) | 3,840 (−13%) | Triton, 64×64 blocks, default settings |
+| FP8 weights, TP + FP8 KV cache | 3,427 (−12%) | 3,932 (−11%) | same |
+| FP8 weights, EP | 3,837 (−2%) | 4,300 (−3%) | FlashInfer CUTLASS |
+
+- **The model loads and answers coherently under TP=4**, which vLLM 0.27.1 refuses to do.
+- **But it is 13–15% slower than BF16.** The Triton kernel with 64×64 blocks and untuned settings is slower than both the BF16 kernel and the FlashInfer CUTLASS kernel vLLM picks for FP8 under EP. The fix makes FP8 under TP possible, not fast.
+- The 512 repeats spread by up to 15% (BF16 4,195–4,631), so differences of a few percent at 512 are not reliable.
 
 ### Mixtral-8x7B
 
@@ -173,6 +262,23 @@ Mixtral-8x7B:
 - The larger budget costs 9% at 32 requests at once in both repeats (664 and 659), and the median wait for the first token at 256 rises from 0.7 s to 2.5 s.
 - Both non-default budgets cut the longest gaps between tokens from 168 ms to about 60 ms.
 - The 32-requests point for 2,048 is noisy: the two repeats gave 600 and 722.
+
+## Long prompts
+
+Prompts of 16,384 tokens instead of 1,024, still 512 out, Qwen3-30B-A3B with TP=4 and CUDA graphs, job 4113447. Real text: 47 different chunks of War and Peace, reused within a run (prefix caching is off, so a repeated prompt costs the same). Mixtral (job 4113448) is still waiting for a node.
+
+![Change in tokens/s per GPU for each setting with 16,384-token prompts](img/serve_long.svg)
+
+| Setting | 32 at once | 256 at once | First token, median at 256 | Time per token, median at 256 | Requests that fit in the KV cache |
+|---|---|---|---|---|---|
+| TP, BF16 KV cache | 370 | 444 | 20.0 s | 96 ms | 179 |
+| FP8 KV cache | 400 (+8%) | 492 (+11%) | 2.2 s | 113 ms | 358 |
+| Prefill budget 32,768 | 383 (+4%) | 456 (+3%) | 16.8 s | 94 ms | 175 |
+
+- **The FP8 KV cache matters much more with long prompts**: +11% at 256 requests at once against +4% with 1,024-token prompts. The repeats agree within 0.3%.
+- **The reason is memory, not speed.** With a BF16 cache only 179 requests of 17,024 tokens fit, so at 256 requests at once about 77 wait in a queue, and the median wait for the first token is 20 s. The FP8 cache holds 358, so every request is admitted at once: the wait falls to 2.2 s and more requests decode together (time per token 96 → 113 ms).
+- **A larger prefill budget barely helps** (+3–4%). At 32 requests at once it triples the median wait for the first token (0.8 s → 2.9 s), because each step now reads two whole prompts before generating.
+- Throughput is 9× lower than with 1,024-token prompts (444 against 3,909 at 256 requests at once), because each request now carries 16 times more prompt. Counted in prompt tokens, the server reads about 14,000 tokens/s per GPU.
 
 ## Batching
 
@@ -229,9 +335,12 @@ Mixtral-8x7B (job 4108485):
 
 ### CUDA graphs above batch 512
 
-vLLM records CUDA graphs only up to batch 512 by default; a step with more requests runs without graphs. That is why Qwen3 dropped 18% from 512 to 1,024 requests at once (see Batching), while gpt-oss-120b, for which vLLM raises the limit to 1,024 on its own, did not. Setting `--max-cudagraph-capture-size 1024` (lever `cg1024`), Qwen3-30B-A3B, job 4115844, 3 repeats:
+vLLM records CUDA graphs only up to batch 512 by default; a step with more requests runs without graphs. That is why Qwen3 dropped 18% from 512 to 1,024 requests at once (see Batching), while gpt-oss-120b, for which vLLM raises the limit to 1,024 on its own, did not. Setting `--max-cudagraph-capture-size 1024` (lever `cg1024`), Qwen3-30B-A3B in job 4115844 and Mixtral-8x7B in job 4115845, 3 repeats:
 
-![Tokens/s per GPU with CUDA graphs up to batch 512 and 1,024, Qwen3](img/serve_cg1024.svg)
+![Tokens/s per GPU with CUDA graphs up to batch 512 and 1,024, both models](img/serve_cg1024.svg)
+
+Qwen3-30B-A3B:
+
 
 | Requests at once | Graphs up to 512 | Up to 1,024 | + FP8 KV cache | Median time per token, 512 → 1,024 | Time to first token, median, 512 → 1,024 |
 |---|---|---|---|---|---|
@@ -244,7 +353,17 @@ vLLM records CUDA graphs only up to batch 512 by default; a step with more reque
 - **The FP8 KV cache gave nothing in this job**: −1% at 512 and 0% at 1,024, against +4% at 512 in job 4108481. Its gain at the peak is smaller than we stated, or within the noise between jobs.
 - The median wait for the first token at 1,024 rises from 1.4 s to 4.3 s with graphs, although throughput is higher. Not explained yet.
 - At 1,024 without graphs, 2 of 2,048 requests failed in the first repeat.
-- Mixtral: TBD (job 4115845).
+
+Mixtral-8x7B, job 4115845, 3 repeats:
+
+| Requests at once | Graphs up to 512 | Up to 1,024 | + FP8 KV cache | Median time per token, 512 → 1,024 | Time to first token, median, 512 → 1,024 |
+|---|---|---|---|---|---|
+| 512 | 2,810 | 2,787 (−1%) | 2,852 | 43 → 42 ms | 1.1 → 1.1 s |
+| 1,024 | 2,859 | 2,954 (+3%) | 2,907 | 69 → 78 ms | 9.7 → 2.5 s |
+
+- **Mixtral gains little (+3%)**: unlike Qwen3 it did not drop at 1,024 without graphs (see Batching), so there is little to recover. 2,954 is Mixtral's best number so far, 4% above the earlier peak of 2,843.
+- The wait for the first token moves the opposite way to Qwen3: at 1,024 it falls from 9.7 s to 2.5 s with graphs. Neither direction is explained.
+- No request failed.
 
 ## Attention backends
 
@@ -364,9 +483,10 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 ## Next steps
 
-1. Results of the running jobs: Mixtral with graphs up to 1,024 and with EPLB; real EP and the uniform-routing control (does EP lose to TP even when routing is perfectly even?); FP8 weights under TP=4; long-context prefill.
-2. Load-aware expert placement through our vLLM plugin (#10), built from the per-expert load measured in job 4115846.
-3. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
-4. Serving section of `report.md`.
+1. Tune vLLM's MoE kernel settings for GH200 at our shapes, rerun TP and EP with them, and contribute the files upstream.
+2. Serving runs with the load-aware placement maps (#10), Qwen3 first.
+3. Mixtral with long prompts (resubmitted).
+4. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
+5. Serving section of `report.md`.
 
 Raw logs are in `results/logs` (`serve-<job>_<i>.out` per point, `serve-<job>_<setting>_c<conc>_r<rep>.out` from job 4113448 on, `vllm-server-<job>_<setting>.log`, `gpu-<job>_<setting>.csv`), all serving runs in `results/serve.csv`.

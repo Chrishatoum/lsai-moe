@@ -156,14 +156,15 @@ def gptoss():
          "Generated tokens/s per GPU, mean of 3 repeats (job 4113254). Repeats are within 10% of each other.")
 
 def cg1024():
-    job, g = "4115844", []
-    for c in (512, 1024):
-        v = [mean(job, l, c) for l in ("cudagraph", "cudagraph,cg1024", "cudagraph,cg1024,fp8kv")]
-        g.append(((NAME[Q], "{:,} requests at once".format(c)), v, ("%+.0f%%" % (100 * (v[1] / v[0] - 1))).replace("-", "−")))
-    bars("serve_cg1024", "Qwen3: graphs up to batch 1,024 recover the drop at 1,024 requests (+23%), but set no new peak",
-         "TP=4 with CUDA graphs captured up to batch 512 (default) or 1,024, real-text prompts; above each pair: 1,024 against 512",
+    g = []
+    for m, job in ((Q, "4115844"), (M, "4115845")):
+        for c in (512, 1024):
+            v = [mean(job, l, c) for l in ("cudagraph", "cudagraph,cg1024", "cudagraph,cg1024,fp8kv")]
+            g.append(((NAME[m], "{:,} requests at once".format(c)), v, ("%+.0f%%" % (100 * (v[1] / v[0] - 1))).replace("-", "−")))
+    bars("serve_cg1024", "Graphs up to batch 1,024 recover the drop at 1,024 requests on Qwen3 (+23%), little on Mixtral (+3%)",
+         "TP=4 with CUDA graphs captured up to batch 512 (default) or 1,024, real-text prompts; above each group: 1,024 against 512",
          [("graphs up to 512 (default)", BLUE), ("graphs up to 1,024", ORANGE), ("graphs up to 1,024 + FP8 KV cache", AQUA)], g,
-         "Generated tokens/s per GPU, mean of 3 repeats, all three servers in job 4115844.")
+         "Generated tokens/s per GPU, mean of 3 repeats; Qwen3 in job 4115844, Mixtral in job 4115845.")
 
 def batching():
     W, H, top, bot, pw = 860, 416, 116, 340, 330
@@ -206,6 +207,24 @@ levers("serve_attn_mixtral", "4108475", [("cudagraph,attnflashinfer", "FlashInfe
 levers("serve_eplb", "4113371", [("cudagraph,ep", "EP"), ("cudagraph,ep,rr", "EP, round-robin flag"), ("cudagraph,ep,ebal", "EP, balance logged"), ("cudagraph,ep,eplb", "EP + EPLB")],
        "Qwen3-30B-A3B: vLLM's expert load balancing makes EP slower, not faster",
        "EP settings against TP, all with CUDA graphs, real-text prompts; EPLB moves experts every 500 steps")
+levers("serve_eplb_mixtral", "4113372", [("cudagraph,ep", "EP"), ("cudagraph,ep,rr", "EP, round-robin flag"), ("cudagraph,ep,ebal", "EP, balance logged"), ("cudagraph,ep,eplb", "EP + EPLB")],
+       "Mixtral-8x7B: EP costs 16% at high load and EPLB does not win it back",
+       "EP settings against TP, all with CUDA graphs, real-text prompts; EPLB moves experts every 500 steps")
+levers("serve_long", "4113447", [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,chunk32768", "Prefill budget 32,768")],
+       "Qwen3-30B-A3B, 16,384-token prompts: the FP8 KV cache gains 11% at high load",
+       "Each lever on its own, on top of TP=4 with CUDA graphs, 16,384 tokens in, 512 out, real-text prompts")
+levers("serve_uniform", "4115846", [("cudagraph,uniform", "TP, uniform routing"), ("cudagraph,ep", "EP"), ("cudagraph,ep,uniform", "EP, uniform routing"),
+       ("cudagraph,dp", "4 copies, one per GPU"), ("cudagraph,dp,ep", "4 engines + EP (all-to-all)")],
+       "Qwen3-30B-A3B: with uniform routing EP still trails TP (3,456 against 3,608 at 256, −4%)",
+       "Against TP with CUDA graphs; uniform routing replaces the router with random experts (text is meaningless, cost is not)")
+levers("serve_uniform_mixtral", "4115847", [("cudagraph,uniform", "TP, uniform routing"), ("cudagraph,ep", "EP"), ("cudagraph,ep,uniform", "EP, uniform routing"),
+       ("cudagraph,dp,ep", "4 engines + EP (all-to-all)")],
+       "Mixtral-8x7B: uniform routing changes nothing, so uneven load explains none of EP's loss",
+       "Against TP with CUDA graphs; uniform routing replaces the router with random experts (text is meaningless, cost is not)")
+levers("serve_fp8tp", "4115850", [("cudagraph,fp8tp", "FP8 weights, TP (our plugin)"), ("cudagraph,fp8tp,fp8kv", "FP8 weights, TP + FP8 KV cache"),
+       ("cudagraph,ep,fp8w", "FP8 weights, EP")],
+       "Qwen3-30B-A3B: FP8 weights now load under TP=4, but run 13–15% slower than BF16",
+       "Against BF16 TP with CUDA graphs, real-text prompts; FP8 under TP uses the Triton kernel with 64x64 blocks", (256, 512), 3)
 levers("serve_gptoss_levers", "4113254", [("cudagraph,ep", "EP"), ("cudagraph,fp8kv", "FP8 KV cache")],
        "gpt-oss-120b: neither EP nor the FP8 KV cache helps",
        "Each lever on its own, on top of TP=4 with CUDA graphs, MXFP4 weights, real-text prompts", (256, 512), 3)
