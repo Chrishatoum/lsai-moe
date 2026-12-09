@@ -2,15 +2,25 @@
 # Runs inside the vLLM container, started by sweep.sbatch.
 # One server start per lever set, then every concurrency x repeat against it.
 # Each point writes results/logs/serve-<job>_<setting>_c<conc>_r<rep>.out; a requeued (preempted) job skips finished points.
+# On several nodes (dp levers only) node 0 serves and benchmarks; the others run headless engines until node 0 is done.
 cd "$REPO"
-PORT=8000; i=0
+PORT=8000; i=0; RANK=${SLURM_PROCID:-0}; NODES=${NODES:-1}
 done_() { grep -q '^bench exit 0' "$1" 2> /dev/null; }
+stop_server() {
+  kill $PID 2> /dev/null; wait $PID 2> /dev/null
+  pkill -9 -f "VLLM::" 2> /dev/null; pkill -9 -f "vllm serve" 2> /dev/null
+  for _ in $(seq 30); do  # GPUs must be empty before the next server starts
+    used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2> /dev/null | sort -n | tail -1)
+    [ "${used:-0}" -lt 2000 ] && break
+    sleep 2
+  done
+}
 
-header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$GPUS in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA ckpt=$CKPT"; }
+header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$((GPUS * NODES)) nodes=$NODES in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA ckpt=$CKPT"; }
 
 BPATH=$PYTHONPATH
 DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
-if [ $DATA = text ]; then
+if [ $DATA = text ] && [ $RANK = 0 ]; then  # prompts only on the node that benchmarks
   PROMPTS=${TEXT%.txt}-${SMODEL##*/}-$IN.jsonl
   python3 bench/serve/prompts.py $TEXT "$SMODEL" $IN $PROMPTS || exit 1
   # the custom dataset loader needs pandas, which the container lacks
@@ -40,7 +50,7 @@ for LEVER in $LEVERS; do
       attn*) FLAGS+=(--attention-backend ${l#attn}) ;;
       rr) FLAGS+=(--expert-placement-strategy round_robin) ;;
       cg[0-9]*) FLAGS+=(--max-cudagraph-capture-size ${l#cg}) ;;
-      dp) DP=$GPUS; TP=1 ;;  # one engine per GPU; with ep the experts are shared through an all-to-all
+      dp) DP=$((GPUS * NODES)); TP=1 ;;  # one engine per GPU; with ep the experts are shared through an all-to-all
       uniform) SENV+=(VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random) ;;  # router replaced by uniform random experts
       pbal) PATCHES+=,bal; SENV+=(MOE_LOAD_DUMP=results/logs/load-${JOB}_${LEVER//,/+}.jsonl) ;;
       place*) PATCHES+=,place; SENV+=(MOE_EXPERT_MAP=results/placement/${SMODEL##*/}-${l#place}.json) ;;
@@ -51,6 +61,8 @@ for LEVER in $LEVERS; do
     esac
   done
   FLAGS+=(--tensor-parallel-size $TP); [ $DP -gt 1 ] && FLAGS+=(--data-parallel-size $DP)
+  [ $NODES -gt 1 ] && FLAGS+=(--data-parallel-size-local $GPUS --data-parallel-address $HEAD --data-parallel-rpc-port 13345)
+  [ $RANK -gt 0 ] && FLAGS+=(--headless --data-parallel-start-rank $((RANK * GPUS)))
   [ $EAGER = 1 ] && FLAGS+=(--enforce-eager)
   [ $PREFIX = 0 ] && FLAGS+=(--no-enable-prefix-caching)
   [ $CKPT != $SMODEL ] && FLAGS+=(--served-model-name $SMODEL)  # same name, prompts and client for every checkpoint
@@ -61,11 +73,21 @@ for LEVER in $LEVERS; do
   [ $todo = 0 ] && { echo "$(date +%T) $LEVER already done"; continue; }
 
   slog=results/logs/vllm-server-${JOB}_${LEVER//,/+}.log
+  STOP=$STOPDIR/${LEVER//,/+}_${SLURM_RESTART_COUNT:-0}  # node 0 is done with this setting (per attempt)
+  if [ $RANK -gt 0 ]; then
+    echo "$(date +%T) node $RANK headless $LEVER: vllm serve $CKPT ${FLAGS[*]}"
+    env "${SENV[@]}" vllm serve "$CKPT" "${FLAGS[@]}" > "${slog%.log}_n$RANK.log" 2>&1 &
+    PID=$!
+    while kill -0 $PID 2> /dev/null && [ ! -e $STOP ]; do sleep 5; done
+    [ -e $STOP ] || touch $STOP.dead  # tell node 0 not to wait
+    stop_server; continue
+  fi
   echo "$(date +%T) start $LEVER: ${SENV[*]} vllm serve $CKPT ${FLAGS[*]}"
   env "${SENV[@]}" vllm serve "$CKPT" "${FLAGS[@]}" > "$slog" 2>&1 &
   PID=$!; SECONDS=0; UP=0
   while kill -0 $PID 2> /dev/null && [ $SECONDS -lt $START_TIMEOUT ]; do
     curl -sf localhost:$PORT/health > /dev/null && { UP=1; break; }
+    [ -e $STOP.dead ] && break
     sleep 5
   done
   for p in ${PATCHES//,/ }; do  # the patched code must be the code that runs
@@ -106,12 +128,7 @@ for LEVER in $LEVERS; do
     kill $SMI 2> /dev/null
   fi
 
-  kill $PID 2> /dev/null; wait $PID 2> /dev/null
-  pkill -9 -f "VLLM::" 2> /dev/null; pkill -9 -f "vllm serve" 2> /dev/null
-  for _ in $(seq 30); do  # GPUs must be empty before the next server starts
-    used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2> /dev/null | sort -n | tail -1)
-    [ "${used:-0}" -lt 2000 ] && break
-    sleep 2
-  done
+  [ $NODES -gt 1 ] && touch $STOP
+  stop_server
 done
 echo "$(date +%T) done, $i points run"
