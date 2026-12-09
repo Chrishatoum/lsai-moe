@@ -26,7 +26,7 @@ MAXC=$(echo $CONCS | tr ' ' '\n' | sort -n | tail -1)
 
 for LEVER in $LEVERS; do
   FLAGS=(--max-model-len $((IN + OUT + 128)) --port $PORT)
-  EAGER=1; PREFIX=0; CKPT=$SMODEL; TP=$GPUS; DP=1; SENV=(); PATCHES=
+  EAGER=1; PREFIX=0; CKPT=$SMODEL; TP=$GPUS; DP=1; SENV=(); PATCHES=; MOECFG=
   for l in ${LEVER//,/ }; do
     case $l in
       baseline) ;;
@@ -45,6 +45,7 @@ for LEVER in $LEVERS; do
       pbal) PATCHES+=,bal; SENV+=(MOE_LOAD_DUMP=results/logs/load-${JOB}_${LEVER//,/+}.jsonl) ;;
       place*) PATCHES+=,place; SENV+=(MOE_EXPERT_MAP=results/placement/${SMODEL##*/}-${l#place}.json) ;;
       fp8tp) PATCHES+=,fp8tp; CKPT=$FP8W; FLAGS+=(--moe-backend triton) ;;
+      moecfg*) MOECFG=$REPO/results/moe_configs/${l#moecfg}; SENV+=(VLLM_TUNED_CONFIG_FOLDER=$MOECFG) ;;  # Triton MoE kernel settings
       ebal) FLAGS+=("${BAL[@]}" --eplb-config.step_interval 1000000000) ;;  # log only, never move experts
       eplb) FLAGS+=("${BAL[@]}" --eplb-config.window_size $EPLB_STEPS --eplb-config.step_interval $EPLB_STEPS) ;;
     esac
@@ -70,6 +71,7 @@ for LEVER in $LEVERS; do
   for p in ${PATCHES//,/ }; do  # the patched code must be the code that runs
     grep -q "MOE_PATCH applied: $p " "$slog" || { echo "patch $p not active"; UP=0; }
   done
+  [ -n "$MOECFG" ] && ! grep -q "Using configuration from $MOECFG/" "$slog" && { echo "MoE settings in $MOECFG not used"; UP=0; }
   echo "$(date +%T) server up=$UP after ${SECONDS}s"
 
   if [ $UP = 0 ]; then

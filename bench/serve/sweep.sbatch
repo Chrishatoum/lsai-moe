@@ -26,6 +26,7 @@ for l in ${LEVERS//,/ }; do
   case $l in
     baseline|cudagraph|ep|fp8kv|prefix|chunk[0-9]*|attn[a-z]*|rr|ebal|eplb|dp|uniform|cg[0-9]*|pbal) ;;
     place*) [ -s results/placement/${SMODEL##*/}-${l#place}.json ] || { echo "no map results/placement/${SMODEL##*/}-${l#place}.json"; exit 1; } ;;
+    moecfg*) [ -d results/moe_configs/${l#moecfg} ] || { echo "no folder results/moe_configs/${l#moecfg}"; exit 1; } ;;
     fp8tp) [ -n "$FP8W" ] || { echo "no FP8 checkpoint known for $SMODEL, set FP8W"; exit 1; } ;;
     fp8w) [ -n "$FP8W" ] || { echo "no FP8 checkpoint known for $SMODEL, set FP8W"; exit 1; } ;;
     int4w) [ -n "$INT4W" ] || { echo "no INT4 checkpoint known for $SMODEL, set INT4W"; exit 1; } ;;

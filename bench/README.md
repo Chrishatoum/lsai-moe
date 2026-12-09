@@ -88,6 +88,7 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | place`NAME` | with `ep`: experts placed on GPUs from `results/placement/<model>-NAME.json` by our plugin (`placerr`: true round-robin; `placegreedy`: balanced on measured load) |
 | fp8tp | FP8 weights under TP=4 through our plugin (block scales refined from 128 to 64, backported from vLLM main), with `--moe-backend triton` |
 | uniform | router replaced by uniform random experts (`VLLM_MOE_ROUTING_SIMULATION_STRATEGY`): perfectly balanced routing, throughput only, output is garbage |
+| moecfg`NAME` | Triton MoE kernel settings from `results/moe_configs/NAME/` (`VLLM_TUNED_CONFIG_FOLDER`); vLLM 0.27.1 has none for GH200. `h200`: vLLM's H200 files renamed for GH200. Recorded as failed if the server log does not show the file was used |
 | eplb | with `ep`: expert load balancing, experts moved between GPUs every `EPLB_STEPS` steps (default 500), balancedness logged |
 
 Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
