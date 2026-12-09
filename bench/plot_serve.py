@@ -225,6 +225,9 @@ levers("serve_fp8tp", "4115850", [("cudagraph,fp8tp", "FP8 weights, TP (our plug
        ("cudagraph,ep,fp8w", "FP8 weights, EP")],
        "Qwen3-30B-A3B: FP8 weights now load under TP=4, but run 13–15% slower than BF16",
        "Against BF16 TP with CUDA graphs, real-text prompts; FP8 under TP uses the Triton kernel with 64x64 blocks", (256, 512), 3)
+levers("serve_long_mixtral", "4139688", [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,chunk32768", "Prefill budget 32,768")],
+       "Mixtral-8x7B, 16,384-token prompts: the FP8 KV cache gains 6% and cuts the first-token wait from 63 s to 5 s",
+       "Each lever on its own, on top of TP=4 with CUDA graphs, 16,384 tokens in, 512 out, real-text prompts")
 levers("serve_gptoss_levers", "4113254", [("cudagraph,ep", "EP"), ("cudagraph,fp8kv", "FP8 KV cache")],
        "gpt-oss-120b: neither EP nor the FP8 KV cache helps",
        "Each lever on its own, on top of TP=4 with CUDA graphs, MXFP4 weights, real-text prompts", (256, 512), 3)

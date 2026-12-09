@@ -37,7 +37,7 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | done | Per-expert load and load-aware placement maps (#10) | Qwen3's busiest GPU carries 1.4× the average expert load; our placement brings it to 1.07× on unseen steps |
 | done | FP8 weights under TP=4 through our vLLM plugin (#11) | loads and gives coherent text, but 13–15% slower than BF16 TP |
 | found | vLLM has no tuned MoE kernel settings for GH200 | every BF16 run used the fallback settings; tuning them is the next serving job |
-| running | Long prompts, Mixtral (#12) | resubmitted after Slurm held job 4113448 |
+| done | Long prompts, Mixtral (#12) | 263 tokens/s per GPU at 256 requests at once; FP8 KV cache +6% and the first-token wait falls from 63 s to 4.9 s |
 | to do | Serving runs with the load-aware placement (#10) | maps in `results/placement/` |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
@@ -265,7 +265,9 @@ Mixtral-8x7B:
 
 ## Long prompts
 
-Prompts of 16,384 tokens instead of 1,024, still 512 out, Qwen3-30B-A3B with TP=4 and CUDA graphs, job 4113447. Real text: 47 different chunks of War and Peace, reused within a run (prefix caching is off, so a repeated prompt costs the same). Mixtral (job 4113448) is still waiting for a node.
+Prompts of 16,384 tokens instead of 1,024, still 512 out, TP=4 with CUDA graphs: Qwen3-30B-A3B in job 4113447, Mixtral-8x7B in job 4139688. Real text: 47 (Qwen3) and 52 (Mixtral) different chunks of War and Peace, reused within a run (prefix caching is off, so a repeated prompt costs the same).
+
+Qwen3-30B-A3B:
 
 ![Change in tokens/s per GPU for each setting with 16,384-token prompts](img/serve_long.svg)
 
@@ -279,6 +281,22 @@ Prompts of 16,384 tokens instead of 1,024, still 512 out, Qwen3-30B-A3B with TP=
 - **The reason is memory, not speed.** With a BF16 cache only 179 requests of 17,024 tokens fit, so at 256 requests at once about 77 wait in a queue, and the median wait for the first token is 20 s. The FP8 cache holds 358, so every request is admitted at once: the wait falls to 2.2 s and more requests decode together (time per token 96 → 113 ms).
 - **A larger prefill budget barely helps** (+3–4%). At 32 requests at once it triples the median wait for the first token (0.8 s → 2.9 s), because each step now reads two whole prompts before generating.
 - Throughput is 9× lower than with 1,024-token prompts (444 against 3,909 at 256 requests at once), because each request now carries 16 times more prompt. Counted in prompt tokens, the server reads about 14,000 tokens/s per GPU.
+
+Mixtral-8x7B:
+
+![Change in tokens/s per GPU for each setting with 16,384-token prompts, Mixtral](img/serve_long_mixtral.svg)
+
+| Setting | 32 at once | 256 at once | First token, median at 256 | Time per token, median at 256 | Requests that fit in the KV cache |
+|---|---|---|---|---|---|
+| TP, BF16 KV cache | 218 | 263 | 63.5 s | 115 ms | 123 |
+| FP8 KV cache | 226 (+4%) | 280 (+6%) | 4.9 s | 202 ms | 246 |
+| Prefill budget 32,768 | 219 (+0%) | 264 (+1%) | 64.6 s | 108 ms | 119 |
+
+- **Same pattern as Qwen3, stronger on latency.** Mixtral's weights take more memory (93 GB against 61 GB) and each token needs more cache (32 layers × 8 KV heads against 48 × 4), so a BF16 cache holds only 123 long requests, so at 256 requests at once more than half wait, and the median first token takes 63 s. The FP8 cache fits 246: the wait falls to 4.9 s and throughput rises 6%.
+- More requests decoding together nearly doubles the time per token (115 → 202 ms), which is why throughput gains only 6% while the wait falls 13-fold.
+- A larger prefill budget changes nothing at 256 and triples the first-token wait at 32 (1.2 s → 3.4 s), as on Qwen3.
+- Mixtral is 41% slower than Qwen3 here (263 against 444), close to the gap with short prompts (2,377 against 3,921, 39%).
+- The two points at 32 requests at once from the stopped job 4113448 (217 and 219) match this job's (218 and 218).
 
 ## Batching
 
@@ -485,8 +503,7 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 1. Tune vLLM's MoE kernel settings for GH200 at our shapes, rerun TP and EP with them, and contribute the files upstream.
 2. Serving runs with the load-aware placement maps (#10), Qwen3 first.
-3. Mixtral with long prompts (resubmitted).
-4. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
-5. Serving section of `report.md`.
+3. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
+4. Serving section of `report.md`.
 
 Raw logs are in `results/logs` (`serve-<job>_<i>.out` per point, `serve-<job>_<setting>_c<conc>_r<rep>.out` from job 4113448 on, `vllm-server-<job>_<setting>.log`, `gpu-<job>_<setting>.csv`), all serving runs in `results/serve.csv`.
