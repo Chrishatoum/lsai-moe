@@ -29,6 +29,9 @@ fi
 for LEVER in $LEVERS; do
   FLAGS=(--tensor-parallel-size $GPUS --max-model-len $((IN + OUT + 128)) --port $PORT)
   [ -z "${SPEC_HEAD:-}" ] || FLAGS+=(--max-num-seqs 512)
+  if [ -n "${SPEC_HEAD:-}" ] && [ -n "${SPEC_GPU_MEMORY:-}" ]; then
+    FLAGS+=(--gpu-memory-utilization "$SPEC_GPU_MEMORY")
+  fi
   EAGER=1; PREFIX=0
   for l in ${LEVER//,/ }; do
     case $l in
