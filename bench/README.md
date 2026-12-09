@@ -88,8 +88,15 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | place`NAME` | with `ep`: experts placed on GPUs from `results/placement/<model>-NAME.json` by our plugin (`placerr`: true round-robin; `placegreedy`: balanced on measured load) |
 | fp8tp | FP8 weights under TP=4 through our plugin (block scales refined from 128 to 64, backported from vLLM main), with `--moe-backend triton` |
 | uniform | router replaced by uniform random experts (`VLLM_MOE_ROUTING_SIMULATION_STRATEGY`): perfectly balanced routing, throughput only, output is garbage |
-| moecfg`NAME` | Triton MoE kernel settings from `results/moe_configs/NAME/` (`VLLM_TUNED_CONFIG_FOLDER`); vLLM 0.27.1 has none for GH200. `h200`: vLLM's H200 files renamed for GH200. Recorded as failed if the server log does not show the file was used |
+| moecfg`NAME` | Triton MoE kernel settings from `results/moe_configs/NAME/` (`VLLM_TUNED_CONFIG_FOLDER`); vLLM 0.27.1 has none for GH200. `h200`: vLLM's H200 files renamed for GH200; `gh200`: tuned here (below). Recorded as failed if the server log does not show the file was used |
 | eplb | with `ep`: expert load balancing, experts moved between GPUs every `EPLB_STEPS` steps (default 500), balancedness logged |
+
+Tuning the MoE kernel settings on the GH200 (vLLM's `benchmark_moe.py` from v0.27.1 does the timing; our driver splits the settings over the 4 GPUs and saves after each one, so a preempted job resumes). Shapes are `E,N,H,TOPK` with N the expert width per GPU; raw timings go to `results/moe_tune/`, the fastest settings to `results/moe_configs/gh200/`:
+```
+SMOKE=1 sbatch --partition=debug --time=00:20:00 bench/serve/tune.sbatch "8,3584,4096,2"   # 4 settings x 2 batch sizes per GPU
+sbatch --time=01:30:00 bench/serve/tune.sbatch "128,192,2048,8 8,3584,4096,2"               # Qwen3 and Mixtral at TP=4
+sbatch --time=01:30:00 bench/serve/tune.sbatch "32,768,2048,8 2,14336,4096,2"               # Qwen3 and Mixtral at EP=4
+```
 
 Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
 
