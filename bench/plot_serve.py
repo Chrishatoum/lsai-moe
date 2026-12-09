@@ -228,6 +228,16 @@ levers("serve_fp8tp", "4115850", [("cudagraph,fp8tp", "FP8 weights, TP (our plug
 levers("serve_long_mixtral", "4139688", [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,chunk32768", "Prefill budget 32,768")],
        "Mixtral-8x7B, 16,384-token prompts: the FP8 KV cache gains 6% and cuts the first-token wait from 63 s to 5 s",
        "Each lever on its own, on top of TP=4 with CUDA graphs, 16,384 tokens in, 512 out, real-text prompts")
+levers("serve_place", "4143538", [("cudagraph,ep", "EP, vLLM's placement"), ("cudagraph,ep,placerr", "EP, round robin"),
+       ("cudagraph,ep,placegreedy", "EP, load-aware placement")],
+       "Qwen3-30B-A3B: load-aware placement recovers 2–4 points of EP's loss, TP still wins",
+       "Against TP with CUDA graphs, real-text prompts; placement map fitted offline on another job's expert load", (32, 256), 3)
+levers("serve_moecfg", "4143611", [("cudagraph,moecfgh200", "H200 kernel settings"), ("cudagraph,fp8kv,moecfgh200", "H200 settings + FP8 KV cache")],
+       "Qwen3-30B-A3B: vLLM's H200 MoE kernel settings do not help on the GH200",
+       "Against TP with CUDA graphs and vLLM's fallback MoE kernel settings, real-text prompts", (256, 512), 3)
+levers("serve_moecfg_mixtral", "4143612", [("cudagraph,moecfgh200", "H200 kernel settings"), ("cudagraph,fp8kv,moecfgh200", "H200 settings + FP8 KV cache")],
+       "Mixtral-8x7B: vLLM's H200 MoE kernel settings gain 5% at 512 requests at once",
+       "Against TP with CUDA graphs and vLLM's fallback MoE kernel settings, real-text prompts", (256, 512), 3)
 levers("serve_gptoss_levers", "4113254", [("cudagraph,ep", "EP"), ("cudagraph,fp8kv", "FP8 KV cache")],
        "gpt-oss-120b: neither EP nor the FP8 KV cache helps",
        "Each lever on its own, on top of TP=4 with CUDA graphs, MXFP4 weights, real-text prompts", (256, 512), 3)

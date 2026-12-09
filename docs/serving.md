@@ -36,9 +36,10 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | done | Four engines with an all-to-all (DP + EP) (#9) | Qwen3 −5%, Mixtral −18% against TP at 256 requests at once; level with vLLM's default EP |
 | done | Per-expert load and load-aware placement maps (#10) | Qwen3's busiest GPU carries 1.4× the average expert load; our placement brings it to 1.07× on unseen steps |
 | done | FP8 weights under TP=4 through our vLLM plugin (#11) | loads and gives coherent text, but 13–15% slower than BF16 TP |
-| found | vLLM has no tuned MoE kernel settings for GH200 | every BF16 run used the fallback settings; tuning them is the next serving job |
+| found | vLLM has no tuned MoE kernel settings for GH200 | every BF16 run used the fallback settings |
+| done | vLLM's H200 MoE kernel settings on the GH200 | Mixtral +5% at 512 requests at once (3,013 with the FP8 KV cache, its best); Qwen3 no gain and noisier |
 | done | Long prompts, Mixtral (#12) | 263 tokens/s per GPU at 256 requests at once; FP8 KV cache +6% and the first-token wait falls from 63 s to 4.9 s |
-| to do | Serving runs with the load-aware placement (#10) | maps in `results/placement/` |
+| done | Serving runs with the load-aware placement, Qwen3 (#10) | EP +2% at 256 and +4% at 32 requests at once; still 5% behind TP |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
@@ -167,6 +168,26 @@ vLLM's default EP on one node keeps every token on every GPU. Large deployments 
 
 Every server log for BF16 weights says `Using default MoE config. Performance might be sub-optimal!`. vLLM's Triton MoE kernel reads tuned block sizes from a file per expert shape and GPU, and ships files for H100, H200 and others, but none for the GH200 at our shapes: `E=128,N=192` (Qwen3 TP=4), `E=32,N=768` (Qwen3 EP=4), `E=8,N=3584` (Mixtral TP=4), `E=2,N=14336` (Mixtral EP=4), and the FP8 shape `E=128,N=192,...,block_shape=[64,64]`. All our BF16 numbers therefore use fallback settings. Tuning them is a standard vLLM job (`benchmarks/kernels/benchmark_moe.py --tune`); the resulting files can be contributed upstream.
 
+**First test: borrow the H200's settings.** The H200 uses the same Hopper chip as the GH200 (its memory differs), and vLLM ships H200 files for the two TP=4 shapes. We copied them under the GH200's device name (`results/moe_configs/h200/`, lever `moecfgh200`, which points `VLLM_TUNED_CONFIG_FOLDER` at the folder; the sweep checks the server log says `Using configuration from` it). Jobs 4143611 (Qwen3) and 4143612 (Mixtral), 3 repeats, same node and job as the reference:
+
+![Qwen3: H200 MoE kernel settings](img/serve_moecfg.svg)
+
+![Mixtral: H200 MoE kernel settings](img/serve_moecfg_mixtral.svg)
+
+| Model | Setting | 256 requests at once | 512 requests at once | Median time per token at 512 |
+|---|---|---|---|---|
+| Qwen3-30B-A3B | fallback settings | 3,885 | 4,363 | 24.7 ms |
+| Qwen3-30B-A3B | H200 settings | 3,545 (−9%) | 4,384 (+0%) | 23.3 ms |
+| Qwen3-30B-A3B | H200 settings + FP8 KV cache | 3,628 (−7%) | 4,221 (−3%) | 23.3 ms |
+| Mixtral-8x7B | fallback settings | 2,365 | 2,798 | 42.5 ms |
+| Mixtral-8x7B | H200 settings | 2,387 (+1%) | 2,928 (+5%) | 39.4 ms |
+| Mixtral-8x7B | H200 settings + FP8 KV cache | 2,445 (+3%) | 3,013 (+8%) | 39.1 ms |
+
+- **Mixtral gains 5% at 512 requests at once and its time per token falls 7%.** With the FP8 KV cache it reaches 3,013 tokens/s per GPU, its best number so far (the FP8 KV cache alone gave 2,843 at 512 in job 4108485, a different node).
+- **Qwen3 gains nothing, and its repeats scatter**: 3,350 to 3,831 at 256 with the H200 settings against 3,863 to 3,928 with the fallback. No repeat was preempted and GPU power and use are the same. Qwen3's experts are small (192 columns per GPU under TP=4), so the kernel is short; likely it is more sensitive to block sizes chosen for another machine's timing (not checked).
+- So the settings matter, and the H200's are right for Mixtral's large experts and wrong for Qwen3's small ones. Settings tuned on the GH200 itself are the next step.
+- Generated text is the same as with the fallback settings.
+
 ### Load-aware expert placement (offline)
 
 Our plugin recorded the load of every expert in every layer during job 4115846 (`results/logs/load-4115846_*.jsonl`, 108 snapshots). `bench/serve/make_placement.py` assigns experts to GPUs per layer, busiest first onto the least loaded GPU, then swaps pairs. It is fitted on half the snapshots and scored on the other half:
@@ -176,7 +197,23 @@ Our plugin recorded the load of every expert in every layer during job 4115846 (
 | Qwen3-30B-A3B | 0.72 | 0.73 | 1.00 | 0.94 |
 | Mixtral-8x7B | 0.92 | 0.91 | 0.96 | 0.95 |
 
-Figures are average load per GPU over the busiest GPU's load (1 = perfectly even). On the load from another Qwen3 job with different prompts (job 4130978), the map scores 0.93 against 0.72, so it captures how the model routes, not one run's prompts. The serving run with these maps (levers `placerr`, `placegreedy`) is next. The uniform-routing result bounds what it can give: at most about 3 of EP's 7 points on Qwen3, and nothing on Mixtral.
+Figures are average load per GPU over the busiest GPU's load (1 = perfectly even). On the load from another Qwen3 job with different prompts (job 4130978), the map scores 0.93 against 0.72, so it captures how the model routes, not one run's prompts. The uniform-routing result bounds what placement can give: at most about 3 of EP's 7 points on Qwen3, and nothing on Mixtral, so we served only Qwen3 with the maps.
+
+**Serving with the maps** (job 4143538, levers `placerr` and `placegreedy`, our plugin loads the map into vLLM's expert map at start-up; 3 repeats):
+
+![Qwen3: load-aware placement](img/serve_place.svg)
+
+| Setting | 32 requests at once | 256 requests at once |
+|---|---|---|
+| TP | 1,177 | 3,909 |
+| EP, vLLM's placement | 1,081 (−8%) | 3,651 (−7%) |
+| EP, round robin | 1,101 (−6%) | 3,655 (−6%) |
+| EP, load-aware placement | 1,123 (−5%) | 3,715 (−5%) |
+
+- **The load-aware map lifts EP by 4% at 32 and 2% at 256 requests at once**, about what uniform routing predicted, and the repeats do not overlap at either load (1,118–1,130 against 1,067–1,089; 3,696–3,746 against 3,602–3,703).
+- **EP still trails TP by 5%.** With experts perfectly placed the rest of EP's cost is the all-to-all and the smaller per-GPU expert GEMMs, not uneven load.
+- Round robin, which ignores load, does nothing at 256. The gain comes from the load data, not from mixing experts.
+- Text stays coherent with both maps.
 
 ## Precision
 
@@ -479,7 +516,7 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 |---|---|---|---|---|
 | Qwen3-30B-A3B | 4,484 | CUDA graphs + FP8 KV cache, 512 requests at once | 2,410 | 1.9× |
 | gpt-oss-120b | 3,752 | CUDA graphs, 1,024 requests at once | not measured (1,052 at 256) | – |
-| Mixtral-8x7B | 2,843 | CUDA graphs + FP8 KV cache, 512 requests at once | 2,364 | 1.2× |
+| Mixtral-8x7B | 3,013 | CUDA graphs + FP8 KV cache + H200 MoE kernel settings, 512 requests at once (job 4143612) | 2,364 | 1.3× |
 
 ![Unoptimised server against the best setting, both at 512 requests at once](img/serve_peak_ratio.svg)
 
@@ -501,8 +538,8 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 ## Next steps
 
-1. Tune vLLM's MoE kernel settings for GH200 at our shapes, rerun TP and EP with them, and contribute the files upstream.
-2. Serving runs with the load-aware placement maps (#10), Qwen3 first.
+1. Tune vLLM's MoE kernel settings on the GH200 at our shapes (the H200's give Mixtral +5% and Qwen3 nothing), rerun TP and EP with them, and contribute the files upstream.
+2. A final job per model with the best combination at peak load, 3 repeats, for the report's headline numbers.
 3. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
 4. Serving section of `report.md`.
 
