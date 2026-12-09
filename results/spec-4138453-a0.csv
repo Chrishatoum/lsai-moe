@@ -1,0 +1,6 @@
+model,concurrency,status,baseline_tok_s_gpu,eagle3_tok_s_gpu,throughput_ratio,baseline_p50_tpot_ms,eagle3_p50_tpot_ms
+openai/gpt-oss-120b,8,ok,344.5,306.7025,0.8902830188679245,4.66,3.92
+openai/gpt-oss-120b,32,ok,832.18625,704.95,0.8471060414660782,6.495,9.254999999999999
+openai/gpt-oss-120b,128,ok,1358.79125,1112.07,0.8184259355511746,18.53,23.445
+openai/gpt-oss-120b,256,ok,2705.08375,1205.7275,0.44572649552902016,21.46,43.905
+openai/gpt-oss-120b,512,incomplete,,,,,

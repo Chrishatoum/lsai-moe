@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00689/data/war_and_peace-gpt-oss-120b-1024.jsonl: 751 prompts of 1024 tokens
+11:40:12 start cudagraph,spec: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --gpu-memory-utilization 0.82 --speculative-config {"method": "eagle3", "model": "RedHatAI/gpt-oss-120b-speculator.eagle3", "num_speculative_tokens": 5} --no-enable-prefix-caching
+11:42:33 server up=1 after 141s
+11:42:33 cudagraph,spec conc=512 rep=1 -> results/logs/serve-spec-retry512-4142249-a0_0.out
+11:45:08 cudagraph,spec conc=512 rep=2 -> results/logs/serve-spec-retry512-4142249-a0_1.out
+11:46:25 done, 2 result files
+Verified: results/logs/serve-spec-retry512-4142249-a0_0.out
+Verified: results/logs/serve-spec-retry512-4142249-a0_1.out
