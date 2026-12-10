@@ -5,6 +5,8 @@
 # On several nodes (dp levers only) node 0 serves and benchmarks; the others run headless engines until node 0 is done.
 cd "$REPO"
 PORT=8000; i=0; RANK=${SLURM_PROCID:-0}; NODES=${NODES:-1}
+# compile caches in home are shared by all nodes; two nodes writing the same kernel files fail with "Stale file handle"
+[ $NODES -gt 1 ] && export VLLM_CACHE_ROOT=/tmp/vllm-$JOB TRITON_CACHE_DIR=/tmp/triton-$JOB TORCHINDUCTOR_CACHE_DIR=/tmp/inductor-$JOB
 done_() { grep -q '^bench exit 0' "$1" 2> /dev/null; }
 stop_server() {
   kill $PID 2> /dev/null; wait $PID 2> /dev/null
