@@ -61,6 +61,7 @@ Workload via env: `IN`, `OUT`, `N`, `RATE` (default 1024/512/512/inf). FP8 or MX
 bench/submit.sh sweep HF_MODEL ["LEVER LEVER ..."] [TIME]
 SMOKE=1 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "baseline ep"        # short check on debug, not parsed
 NODES=2 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph,dp,ep" 00:40:00  # 8 engines over 2 nodes, EP all-to-all over Slingshot (dp levers only)
+sbatch bench/serve/download.sbatch Qwen/Qwen3-235B-A22B-FP8                     # large checkpoints (239 GB): download first, in a job
 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "" 00:45:00                  # baseline, ep, cudagraph, cudagraph,ep
 bench/submit.sh sweep mistralai/Mixtral-8x7B-v0.1 "" 01:20:00
 ```
