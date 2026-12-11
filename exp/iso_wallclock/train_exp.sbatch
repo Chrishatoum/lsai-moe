@@ -75,8 +75,11 @@ export CUDA_DEVICE_MAX_CONNECTIONS=$CDMC
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 srun --environment=pytorch bash -c "
+  export PATH=\$(echo \"\$PATH\" | tr : '\n' | grep -vE 'conda|miniforge|mamba' | paste -sd: -)
+  unset PYTHONHOME CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_EXE CONDA_SHLVL CONDA_PYTHON_EXE
   export RANK=\$SLURM_PROCID LOCAL_RANK=\$SLURM_LOCALID WORLD_SIZE=\$SLURM_NTASKS
   export PYTHONPATH=$MEGATRON MEGATRON=$MEGATRON
   export DISPATCH=$DISPATCH TOPO_COEFF=$TOPO_COEFF TOPO_NUM_NODES=$SLURM_NNODES
   export TRITON_CACHE_DIR=/tmp/triton_cache_\${SLURM_JOB_ID}_\${SLURM_PROCID}
+  [ \"\$SLURM_PROCID\" = 0 ] && echo \"PYTHON=\$(command -v python) (\$(python --version 2>&1))\"
   python exp/iso_wallclock/run_exp.py ${ARGS[*]}"
