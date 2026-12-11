@@ -64,9 +64,9 @@ for LEVER in $LEVERS; do
       > results/logs/gpu-${JOB}_${LEVER//,/+}.csv 2> /dev/null &
     SMI=$!
     for C in $CONCS; do
-      for R in $(seq $REPS); do
+      for R in $(seq "${FIRST_REP:-1}" "$(( ${FIRST_REP:-1} + REPS - 1 ))"); do
         out=results/logs/serve-${JOB}_$i.out; i=$((i + 1))
-        N=$((C * WAVES)); W=0; [ $R = 1 ] && W=$C
+        N=$((C * WAVES)); W=0; [ "$R" = "${FIRST_REP:-1}" ] && W=$C
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R

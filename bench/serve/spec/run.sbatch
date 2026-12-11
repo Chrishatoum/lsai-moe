@@ -21,11 +21,20 @@ export LEVERS="cudagraph,spec cudagraph" GPUS=4 IN=1024 OUT=512 REPS=2 WAVES=2
 export CONCS="8 32 128 256 512" START_TIMEOUT=1500 BENCH_TIMEOUT=900
 case ${2:-full} in
   full) ;;
+  lowload-a|lowload-b)
+    [ "$1" = gptoss ] || exit 2
+    export JOB="spec-${2}-${SLURM_JOB_ID}-a${SLURM_RESTART_COUNT:-0}" CONCS="8 32"
+    if [ "$2" = lowload-a ]; then
+      export FIRST_REP=3 LEVERS="cudagraph cudagraph,spec"
+    else
+      export FIRST_REP=5 LEVERS="cudagraph,spec cudagraph"
+    fi
+    ;;
   retry512)
     export JOB="spec-retry512-${SLURM_JOB_ID}-a${SLURM_RESTART_COUNT:-0}" CONCS=512 LEVERS=cudagraph,spec
     if [ "$1" = qwen ]; then export REPS=1; else export SPEC_GPU_MEMORY=0.82; fi
     ;;
-  *) echo "Expected full or retry512" >&2; exit 2 ;;
+  *) echo "Expected full, lowload-a, lowload-b, or retry512" >&2; exit 2 ;;
 esac
 srun --environment="${VLLM_ENV:-vllm}" bash -ec '
   export BENCH_LIB=$(mktemp -d)
@@ -35,6 +44,8 @@ srun --environment="${VLLM_ENV:-vllm}" bash -ec '
 '
 if [ "${2:-full}" = retry512 ]; then
   python3 -m bench.serve.spec.check_retry "$JOB" "$SMODEL" "$REPS"
+elif [[ ${2:-full} = lowload-* ]]; then
+  python3 -m bench.serve.spec.lowload "$JOB" "$FIRST_REP"
 else
   python3 -m bench.serve.spec.report "$JOB" "$SMODEL"
 fi
