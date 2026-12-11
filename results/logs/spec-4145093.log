@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00689/data/war_and_peace-gpt-oss-120b-1024.jsonl: 751 prompts of 1024 tokens
+04:32:59 start cudagraph: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --no-enable-prefix-caching
+04:35:10 server up=1 after 131s
+04:35:10 cudagraph conc=8 rep=3 -> results/logs/serve-spec-lowload-a-4145093-a0_0.out
+04:35:32 cudagraph conc=8 rep=4 -> results/logs/serve-spec-lowload-a-4145093-a0_1.out
+04:35:52 cudagraph conc=32 rep=3 -> results/logs/serve-spec-lowload-a-4145093-a0_2.out
+04:36:18 cudagraph conc=32 rep=4 -> results/logs/serve-spec-lowload-a-4145093-a0_3.out
+04:36:42 start cudagraph,spec: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --speculative-config {"method": "eagle3", "model": "RedHatAI/gpt-oss-120b-speculator.eagle3", "num_speculative_tokens": 5} --no-enable-prefix-caching
+04:38:57 server up=1 after 135s
+04:38:57 cudagraph,spec conc=8 rep=3 -> results/logs/serve-spec-lowload-a-4145093-a0_4.out
+04:39:20 cudagraph,spec conc=8 rep=4 -> results/logs/serve-spec-lowload-a-4145093-a0_5.out
+04:39:40 cudagraph,spec conc=32 rep=3 -> results/logs/serve-spec-lowload-a-4145093-a0_6.out
+04:40:07 cudagraph,spec conc=32 rep=4 -> results/logs/serve-spec-lowload-a-4145093-a0_7.out
+04:40:32 done, 8 result files
