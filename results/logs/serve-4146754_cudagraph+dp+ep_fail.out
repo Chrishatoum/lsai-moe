@@ -1,0 +1,42 @@
+SMOKE kind=serve model=Qwen/Qwen3-30B-A3B lever=cudagraph,dp,ep gpus=8 nodes=2 in=1024 out=64 n=0 rate=inf conc=- rep=0 data=random ckpt=Qwen/Qwen3-30B-A3B
+server did not start, see results/logs/vllm-server-4146754_cudagraph+dp+ep.log
+frame #3: <unknown function> + 0xaac3700 (0x400053ec3700 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0xa38b24c (0x40005378b24c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: <unknown function> + 0xa38b0f4 (0x40005378b0f4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #6: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x204 (0x40005378afc4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #7: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x400075ca53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #8: <unknown function> + 0xe1ae0 (0x40003bc91ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #9: <unknown function> + 0x8582c (0x400039ab582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #10: <unknown function> + 0xeba0c (0x400039b1ba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank2]:[W1210 07:34:02.387468280 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 2] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Broken pipe
+[rank3]:[W1210 07:34:03.819593499 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[nid006900]:33896, remote=[nid006900]:37485): Broken pipe
+Exception raised from sendBytes at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:758 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0x40005e615190 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x40005e2a8a60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x40005e2a8e60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0xaac3700 (0x40003b6c3700 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0xa38b24c (0x40003af8b24c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: <unknown function> + 0xa38b0f4 (0x40003af8b0f4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #6: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x204 (0x40003af8afc4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #7: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x40005d4a53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #8: <unknown function> + 0xe1ae0 (0x400022501ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #9: <unknown function> + 0x8582c (0x40002032582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #10: <unknown function> + 0xeba0c (0x40002038ba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank3]:[W1210 07:34:03.821409220 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 3] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Broken pipe
+[rank2]:[W1210 07:34:03.387569272 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[nid006900]:33878, remote=[nid006900]:37485): Broken pipe
+Exception raised from sendBytes at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:758 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0x400077615190 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x4000772a8a60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x4000772a8e60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0xaac3700 (0x400053ec3700 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0xa38b24c (0x40005378b24c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: <unknown function> + 0xa38b0f4 (0x40005378b0f4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #6: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x204 (0x40005378afc4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #7: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x400075ca53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #8: <unknown function> + 0xe1ae0 (0x40003bc91ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #9: <unknown function> + 0x8582c (0x400039ab582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #10: <unknown function> + 0xeba0c (0x400039b1ba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank2]:[W1210 07:34:03.389299588 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 2] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Broken pipe
