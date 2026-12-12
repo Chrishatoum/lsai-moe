@@ -162,3 +162,33 @@ matched seeds per point, 1,024 input tokens and 512 output tokens. The summary
 and mean per-run median time per output token. A ratio above one favours EAGLE-3.
 The first measured load without a gain is a grid point; inspect both repeats
 in the raw client logs for near-ties. Server logs record startup failures.
+
+### Does EAGLE-3 run out of CUDA graphs?
+
+Run both halves from the project root with the same EDF and corpus as above.
+
+```bash
+sbatch --job-name=qwen-graph-a bench/serve/spec/run.sbatch qwen graph-a
+sbatch --job-name=qwen-graph-b bench/serve/spec/run.sbatch qwen graph-b
+```
+
+Each job runs Qwen3 TP4 at 32, 64, 80, 96 and 128 concurrent requests with
+ordinary decoding, EAGLE-3 with two or five drafts, and five drafts with
+`--max-cudagraph-capture-size 1024`. Job A uses seed 1. Job B uses seed 2
+and reverses both orders. Every point warms up with C requests and measures
+2C, using the same 1,024-in/512-out greedy workload as the original sweep.
+
+The vLLM 26.08 worker logs the target runner's actual CUDA graph dispatch
+decision on rank zero to node-local storage. The client snapshots the file
+at the same boundaries as vLLM's speculative metrics, excluding probes and
+warmups. Each DISPATCH row records uniform decode (1/0), requests, tokens,
+padded tokens, mode and step count. The CSV reports the fraction of uniform
+decode steps dispatched as FULL or PIECEWISE. It excludes mixed/prefill steps
+and measures dispatch, not hardware replay time. Verify effective graph sizes
+in the server log (vLLM rounds to a multiple of the decode width).
+
+Each job writes `results/spec-graph-{a,b}-JOBID-a0.csv`. Regenerate with
+`python3 -m bench.serve.spec.graph_report spec-graph-a-JOBID-a0 1` (B uses 2).
+Compare five drafts with default and extended capture within each seed.
+If coverage recovers at 96 and 128 but throughput does not, graph fallback
+alone cannot explain the slowdown.

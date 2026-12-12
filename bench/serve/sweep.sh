@@ -11,6 +11,7 @@ BPATH=$PYTHONPATH
 DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
 if [ $DATA = text ]; then
   PROMPTS=${TEXT%.txt}-${SMODEL##*/}-$IN.jsonl
+  [ -z "${PROMPT_DIR:-}" ] || PROMPTS="$PROMPT_DIR/${PROMPTS##*/}"
   python3 bench/serve/prompts.py $TEXT "$SMODEL" $IN $PROMPTS || exit 1
   # the custom dataset loader needs pandas, which the container lacks
   LIB=${BENCH_LIB:-${TEXT%/*}/pylib}
@@ -21,14 +22,18 @@ if [ $DATA = text ]; then
 fi
 
 CLIENT_FLAGS=()
+CLIENT=(vllm)
+if [ -n "${GRAPH_TRACE:-}" ]; then
+  CLIENT=(python3 -m bench.serve.spec.graph_client)
+fi
 if [ -n "${SPEC_HEAD:-}" ]; then
   CLIENT_FLAGS+=(--temperature 0)
-  SPEC_JSON=$(python3 -c 'import json,sys; print(json.dumps(dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=5)))' "$SPEC_HEAD") || exit 1
 fi
 
 for LEVER in $LEVERS; do
   FLAGS=(--tensor-parallel-size $GPUS --max-model-len $((IN + OUT + 128)) --port $PORT)
   [ -z "${SPEC_HEAD:-}" ] || FLAGS+=(--max-num-seqs 512)
+  [ -z "${GRAPH_TRACE:-}" ] || FLAGS+=(--worker-cls bench.serve.spec.graph_worker.GraphWorker)
   if [ -n "${SPEC_HEAD:-}" ] && [ -n "${SPEC_GPU_MEMORY:-}" ]; then
     FLAGS+=(--gpu-memory-utilization "$SPEC_GPU_MEMORY")
   fi
@@ -37,7 +42,11 @@ for LEVER in $LEVERS; do
     case $l in
       baseline) ;;
       cudagraph) EAGER=0 ;;
-      spec) FLAGS+=(--speculative-config "${SPEC_JSON:?missing EAGLE-3 head}") ;;
+      spec|spec2)
+        drafts=${l#spec}
+        spec_json=$(python3 -c 'import json,sys; print(json.dumps(dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=int(sys.argv[2]))))' "${SPEC_HEAD:?missing EAGLE-3 head}" "${drafts:-5}") || exit 1
+        FLAGS+=(--speculative-config "$spec_json") ;;
+      cg1024) FLAGS+=(--max-cudagraph-capture-size 1024) ;;
       ep) FLAGS+=(--enable-expert-parallel) ;;
       fp8kv) FLAGS+=(--kv-cache-dtype fp8) ;;
       prefix) PREFIX=1 ;;
@@ -70,7 +79,7 @@ for LEVER in $LEVERS; do
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R
-          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
+          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT "${CLIENT[@]}" bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
             "${CLIENT_FLAGS[@]}" --num-prompts $N --request-rate inf \
             --max-concurrency $C --num-warmups $W --seed $R \
             --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos
