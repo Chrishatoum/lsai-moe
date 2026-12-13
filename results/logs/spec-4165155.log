@@ -1,0 +1,37 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/tmp/tmp.HUWoEAVOyu/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+13:02:16 start cudagraph,spec2: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --worker-cls bench.serve.spec.graph_worker.GraphWorker --speculative-config {"method": "eagle3", "model": "RedHatAI/Qwen3-30B-A3B-speculator.eagle3", "num_speculative_tokens": 2} --no-enable-prefix-caching
+13:03:56 server up=1 after 100s
+13:03:56 cudagraph,spec2 conc=128 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_0.out
+13:04:28 cudagraph,spec2 conc=96 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_1.out
+13:04:54 cudagraph,spec2 conc=80 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_2.out
+13:05:19 cudagraph,spec2 conc=64 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_3.out
+13:05:41 cudagraph,spec2 conc=32 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_4.out
+13:06:02 start cudagraph: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --worker-cls bench.serve.spec.graph_worker.GraphWorker --no-enable-prefix-caching
+13:07:38 server up=1 after 96s
+13:07:38 cudagraph conc=128 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_5.out
+13:08:06 cudagraph conc=96 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_6.out
+13:08:32 cudagraph conc=80 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_7.out
+13:08:58 cudagraph conc=64 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_8.out
+13:09:22 cudagraph conc=32 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_9.out
+13:09:46 start cudagraph,spec,cg1024: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --worker-cls bench.serve.spec.graph_worker.GraphWorker --speculative-config {"method": "eagle3", "model": "RedHatAI/Qwen3-30B-A3B-speculator.eagle3", "num_speculative_tokens": 5} --max-cudagraph-capture-size 1024 --no-enable-prefix-caching
+13:11:31 server up=1 after 105s
+13:11:31 cudagraph,spec,cg1024 conc=128 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_10.out
+13:12:03 cudagraph,spec,cg1024 conc=96 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_11.out
+13:12:29 cudagraph,spec,cg1024 conc=80 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_12.out
+13:12:54 cudagraph,spec,cg1024 conc=64 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_13.out
+13:13:17 cudagraph,spec,cg1024 conc=32 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_14.out
+13:13:38 start cudagraph,spec: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --worker-cls bench.serve.spec.graph_worker.GraphWorker --speculative-config {"method": "eagle3", "model": "RedHatAI/Qwen3-30B-A3B-speculator.eagle3", "num_speculative_tokens": 5} --no-enable-prefix-caching
+13:15:09 server up=1 after 91s
+13:15:09 cudagraph,spec conc=128 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_15.out
+13:15:51 cudagraph,spec conc=96 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_16.out
+13:16:29 cudagraph,spec conc=80 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_17.out
+13:16:55 cudagraph,spec conc=64 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_18.out
+13:17:18 cudagraph,spec conc=32 rep=2 -> results/logs/serve-spec-graph-b-4165155-a0_19.out
+13:17:40 done, 20 result files
+32: 5 drafts, graph coverage 100.0% -> 100.0%, 1.027x throughput
+64: 5 drafts, graph coverage 100.0% -> 100.0%, 1.021x throughput
+80: 5 drafts, graph coverage 100.0% -> 100.0%, 1.030x throughput
+96: 5 drafts, graph coverage 48.5% -> 100.0%, 1.799x throughput
+128: 5 drafts, graph coverage 45.2% -> 100.0%, 1.861x throughput

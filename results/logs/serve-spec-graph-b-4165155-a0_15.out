@@ -1,0 +1,193 @@
+BENCH kind=serve model=Qwen/Qwen3-30B-A3B lever=cudagraph,spec gpus=4 in=1024 out=512 n=256 rate=inf conc=128 rep=2 data=text
+W1212 13:15:11.334000 1545 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:15:11.334000 1545 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:15:11.335000 1545 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x400337f5f6a0>, trust_remote_code=False, seed=2, num_prompts=256, dataset_name='custom', no_stream=False, dataset_path='/tmp/tmp.HUWoEAVOyu/war_and_peace-Qwen3-30B-A3B-1024.jsonl', no_oversample=False, skip_chat_template=True, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=512, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=128, model='Qwen/Qwen3-30B-A3B', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=128, profile=False, save_result=False, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-ef802189-', top_p=None, top_k=None, min_p=None, temperature=0.0, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False)
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 128 requests...
+  0%|          | 0/128 [00:00<?, ?it/s]  1%|          | 1/128 [00:06<14:25,  6.82s/it]  2%|▏         | 3/128 [00:06<03:47,  1.82s/it]  4%|▍         | 5/128 [00:07<01:53,  1.08it/s]  6%|▋         | 8/128 [00:07<00:54,  2.19it/s] 10%|█         | 13/128 [00:07<00:25,  4.52it/s] 12%|█▎        | 16/128 [00:07<00:18,  6.21it/s] 20%|██        | 26/128 [00:07<00:07, 14.37it/s] 24%|██▍       | 31/128 [00:07<00:05, 18.21it/s] 30%|██▉       | 38/128 [00:07<00:03, 25.02it/s] 34%|███▍      | 44/128 [00:07<00:02, 28.17it/s] 45%|████▌     | 58/128 [00:08<00:01, 46.59it/s] 66%|██████▋   | 85/128 [00:08<00:00, 86.53it/s] 88%|████████▊ | 112/128 [00:08<00:00, 123.65it/s]100%|██████████| 128/128 [00:08<00:00, 58.00it/s] 100%|██████████| 128/128 [00:08<00:00, 14.31it/s]
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 128
+  0%|          | 0/256 [00:00<?, ?it/s]  0%|          | 1/256 [00:06<25:36,  6.03s/it]  1%|          | 2/256 [00:06<12:37,  2.98s/it]  2%|▏         | 4/256 [00:07<05:13,  1.24s/it]  2%|▏         | 6/256 [00:07<02:49,  1.47it/s]  3%|▎         | 8/256 [00:07<02:08,  1.93it/s]  4%|▍         | 11/256 [00:08<01:15,  3.23it/s]  6%|▌         | 15/256 [00:08<00:42,  5.66it/s]  8%|▊         | 20/256 [00:08<00:25,  9.43it/s]  9%|▉         | 23/256 [00:08<00:23,  9.98it/s] 10%|█         | 26/256 [00:08<00:20, 11.00it/s] 11%|█▏        | 29/256 [00:08<00:17, 12.65it/s] 12%|█▎        | 32/256 [00:09<00:17, 13.18it/s] 14%|█▎        | 35/256 [00:09<00:16, 13.60it/s] 15%|█▍        | 38/256 [00:09<00:13, 16.18it/s] 16%|█▌        | 41/256 [00:09<00:12, 16.95it/s] 17%|█▋        | 44/256 [00:09<00:15, 13.98it/s] 19%|█▉        | 48/256 [00:10<00:11, 18.24it/s] 20%|█▉        | 51/256 [00:10<00:11, 17.10it/s] 21%|██        | 54/256 [00:10<00:16, 12.47it/s] 22%|██▏       | 57/256 [00:10<00:13, 14.95it/s] 23%|██▎       | 60/256 [00:11<00:16, 12.19it/s] 25%|██▌       | 64/256 [00:11<00:11, 16.22it/s] 26%|██▌       | 67/256 [00:11<00:12, 15.66it/s] 27%|██▋       | 70/256 [00:11<00:11, 16.62it/s] 29%|██▊       | 73/256 [00:11<00:11, 16.05it/s] 29%|██▉       | 75/256 [00:11<00:11, 15.36it/s] 30%|███       | 78/256 [00:12<00:10, 16.43it/s] 31%|███▏      | 80/256 [00:12<00:13, 13.24it/s] 32%|███▏      | 83/256 [00:12<00:12, 13.70it/s] 33%|███▎      | 85/256 [00:12<00:11, 14.77it/s] 34%|███▍      | 87/256 [00:12<00:12, 13.09it/s] 36%|███▋      | 93/256 [00:12<00:07, 21.96it/s] 38%|███▊      | 96/256 [00:13<00:08, 19.16it/s] 39%|███▊      | 99/256 [00:13<00:07, 21.14it/s] 40%|███▉      | 102/256 [00:13<00:07, 20.54it/s] 41%|████      | 105/256 [00:13<00:07, 20.16it/s] 42%|████▏     | 108/256 [00:13<00:11, 13.45it/s] 43%|████▎     | 111/256 [00:14<00:09, 16.05it/s] 45%|████▍     | 114/256 [00:14<00:10, 13.50it/s] 45%|████▌     | 116/256 [00:14<00:09, 14.49it/s] 46%|████▌     | 118/256 [00:14<00:15,  8.87it/s] 47%|████▋     | 120/256 [00:15<00:14,  9.69it/s] 48%|████▊     | 122/256 [00:15<00:11, 11.20it/s] 48%|████▊     | 124/256 [00:15<00:16,  7.87it/s] 50%|████▉     | 127/256 [00:15<00:11, 10.79it/s] 50%|█████     | 129/256 [00:16<00:12, 10.53it/s] 52%|█████▏    | 132/256 [00:16<00:12,  9.74it/s] 52%|█████▏    | 134/256 [00:16<00:11, 10.45it/s] 54%|█████▎    | 137/256 [00:16<00:08, 13.53it/s] 54%|█████▍    | 139/256 [00:16<00:10, 11.52it/s] 55%|█████▌    | 141/256 [00:17<00:11, 10.32it/s] 56%|█████▌    | 143/256 [00:17<00:10, 11.00it/s] 57%|█████▋    | 145/256 [00:17<00:09, 11.61it/s] 57%|█████▋    | 147/256 [00:17<00:11,  9.55it/s] 58%|█████▊    | 149/256 [00:17<00:10, 10.40it/s] 59%|█████▉    | 151/256 [00:17<00:08, 12.06it/s] 60%|██████    | 154/256 [00:18<00:06, 15.63it/s] 61%|██████    | 156/256 [00:18<00:06, 16.53it/s] 62%|██████▎   | 160/256 [00:18<00:05, 17.85it/s] 63%|██████▎   | 162/256 [00:18<00:05, 16.48it/s] 64%|██████▍   | 164/256 [00:18<00:09,  9.82it/s] 65%|██████▍   | 166/256 [00:19<00:07, 11.33it/s] 66%|██████▋   | 170/256 [00:19<00:05, 16.40it/s] 68%|██████▊   | 173/256 [00:19<00:09,  8.58it/s] 69%|██████▉   | 177/256 [00:20<00:06, 11.64it/s] 72%|███████▏  | 184/256 [00:20<00:03, 19.28it/s] 73%|███████▎  | 188/256 [00:20<00:03, 21.00it/s] 77%|███████▋  | 198/256 [00:20<00:01, 33.01it/s] 80%|███████▉  | 204/256 [00:20<00:01, 36.17it/s] 82%|████████▏ | 210/256 [00:20<00:01, 39.75it/s] 86%|████████▌ | 219/256 [00:20<00:00, 45.51it/s] 89%|████████▉ | 228/256 [00:20<00:00, 54.37it/s] 92%|█████████▏| 235/256 [00:21<00:00, 43.21it/s] 94%|█████████▍| 241/256 [00:21<00:00, 42.94it/s] 97%|█████████▋| 248/256 [00:21<00:00, 46.25it/s] 99%|█████████▉| 254/256 [00:21<00:00, 35.53it/s]100%|██████████| 256/256 [00:21<00:00, 11.70it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     256       
+Failed requests:                         0         
+Maximum request concurrency:             128       
+Benchmark duration (s):                  21.89     
+Total input tokens:                      262144    
+Total generated tokens:                  131072    
+Request throughput (req/s):              11.70     
+Output token throughput (tok/s):         5988.63   
+Peak output token throughput (tok/s):    4414.00   
+Peak concurrent requests:                149.00    
+Total token throughput (tok/s):          17965.89  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          670.70    
+Median TTFT (ms):                        359.87    
+P50 TTFT (ms):                           359.87    
+P90 TTFT (ms):                           1551.12   
+P99 TTFT (ms):                           1788.94   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          17.98     
+Median TPOT (ms):                        17.31     
+P50 TPOT (ms):                           17.31     
+P90 TPOT (ms):                           24.18     
+P99 TPOT (ms):                           30.85     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           46.42     
+Median ITL (ms):                         50.05     
+P50 ITL (ms):                            50.05     
+P90 ITL (ms):                            52.92     
+P99 ITL (ms):                            74.66     
+---------------Speculative Decoding---------------
+Acceptance rate (%):                     31.84     
+Acceptance length:                       2.59      
+Drafts:                                  50680     
+Draft tokens:                            253400    
+Accepted tokens:                         80678     
+Per-position acceptance (%):
+  Position 0:                            59.12     
+  Position 1:                            38.69     
+  Position 2:                            26.85     
+  Position 3:                            19.74     
+  Position 4:                            14.79     
+==================================================
+
+DISPATCH 0 10 8192 8192 NONE 1
+DISPATCH 0 103 8192 8192 NONE 1
+DISPATCH 0 110 8192 8192 NONE 1
+DISPATCH 0 118 8192 8192 NONE 1
+DISPATCH 0 123 1756 1756 NONE 1
+DISPATCH 0 125 1768 1768 NONE 1
+DISPATCH 0 125 2786 2786 NONE 2
+DISPATCH 0 125 3804 3804 NONE 1
+DISPATCH 0 125 8192 8192 NONE 1
+DISPATCH 0 126 1774 1774 NONE 7
+DISPATCH 0 126 2792 2792 NONE 5
+DISPATCH 0 126 3810 3810 NONE 1
+DISPATCH 0 127 1780 1780 NONE 24
+DISPATCH 0 127 2798 2798 NONE 8
+DISPATCH 0 127 3816 3816 NONE 3
+DISPATCH 0 128 1786 1786 NONE 26
+DISPATCH 0 128 2804 2804 NONE 9
+DISPATCH 0 128 3822 3822 NONE 2
+DISPATCH 0 128 4432 4432 NONE 1
+DISPATCH 0 18 8192 8192 NONE 1
+DISPATCH 0 2 2048 2048 NONE 1
+DISPATCH 0 26 8192 8192 NONE 1
+DISPATCH 0 34 8192 8192 NONE 1
+DISPATCH 0 42 8192 8192 NONE 1
+DISPATCH 0 50 8192 8192 NONE 1
+DISPATCH 0 57 8192 8192 NONE 1
+DISPATCH 0 65 8192 8192 NONE 1
+DISPATCH 0 73 8192 8192 NONE 1
+DISPATCH 0 80 8192 8192 NONE 1
+DISPATCH 0 88 8192 8192 NONE 1
+DISPATCH 0 95 8192 8192 NONE 1
+DISPATCH 1 1 6 6 FULL 31
+DISPATCH 1 10 60 60 FULL 1
+DISPATCH 1 100 600 600 NONE 1
+DISPATCH 1 101 606 606 NONE 2
+DISPATCH 1 102 612 612 NONE 1
+DISPATCH 1 104 624 624 NONE 1
+DISPATCH 1 106 636 636 NONE 2
+DISPATCH 1 108 648 648 NONE 2
+DISPATCH 1 109 654 654 NONE 1
+DISPATCH 1 11 66 66 FULL 1
+DISPATCH 1 110 660 660 NONE 1
+DISPATCH 1 111 666 666 NONE 5
+DISPATCH 1 112 672 672 NONE 2
+DISPATCH 1 113 678 678 NONE 1
+DISPATCH 1 115 690 690 NONE 3
+DISPATCH 1 117 702 702 NONE 5
+DISPATCH 1 118 708 708 NONE 5
+DISPATCH 1 119 714 714 NONE 1
+DISPATCH 1 12 72 72 FULL 4
+DISPATCH 1 120 720 720 NONE 1
+DISPATCH 1 122 732 732 NONE 1
+DISPATCH 1 123 738 738 NONE 2
+DISPATCH 1 125 750 750 NONE 13
+DISPATCH 1 126 756 756 NONE 18
+DISPATCH 1 127 762 762 NONE 31
+DISPATCH 1 128 768 768 NONE 136
+DISPATCH 1 13 78 84 FULL 2
+DISPATCH 1 14 84 84 FULL 1
+DISPATCH 1 15 90 90 FULL 4
+DISPATCH 1 16 96 96 FULL 2
+DISPATCH 1 18 108 108 FULL 5
+DISPATCH 1 19 114 114 FULL 6
+DISPATCH 1 2 12 12 FULL 9
+DISPATCH 1 21 126 132 FULL 3
+DISPATCH 1 22 132 132 FULL 7
+DISPATCH 1 23 138 138 FULL 7
+DISPATCH 1 24 144 144 FULL 2
+DISPATCH 1 25 150 156 FULL 7
+DISPATCH 1 27 162 162 FULL 4
+DISPATCH 1 29 174 180 FULL 1
+DISPATCH 1 3 18 18 FULL 4
+DISPATCH 1 30 180 180 FULL 1
+DISPATCH 1 32 192 192 FULL 1
+DISPATCH 1 33 198 204 FULL 1
+DISPATCH 1 34 204 204 FULL 3
+DISPATCH 1 35 210 210 FULL 1
+DISPATCH 1 36 216 216 FULL 2
+DISPATCH 1 37 222 228 FULL 1
+DISPATCH 1 38 228 228 FULL 7
+DISPATCH 1 39 234 234 FULL 1
+DISPATCH 1 4 24 24 FULL 3
+DISPATCH 1 40 240 240 FULL 2
+DISPATCH 1 41 246 252 FULL 1
+DISPATCH 1 42 252 252 FULL 1
+DISPATCH 1 43 258 258 FULL 2
+DISPATCH 1 45 270 276 FULL 1
+DISPATCH 1 46 276 276 FULL 1
+DISPATCH 1 47 282 288 FULL 1
+DISPATCH 1 48 288 288 FULL 2
+DISPATCH 1 49 294 306 FULL 2
+DISPATCH 1 5 30 36 FULL 6
+DISPATCH 1 51 306 306 FULL 3
+DISPATCH 1 52 312 324 FULL 1
+DISPATCH 1 53 318 324 FULL 3
+DISPATCH 1 55 330 336 FULL 1
+DISPATCH 1 56 336 336 FULL 7
+DISPATCH 1 59 354 354 FULL 3
+DISPATCH 1 6 36 36 FULL 6
+DISPATCH 1 63 378 384 FULL 2
+DISPATCH 1 64 384 384 FULL 1
+DISPATCH 1 66 396 402 FULL 1
+DISPATCH 1 68 408 420 FULL 4
+DISPATCH 1 69 414 420 FULL 1
+DISPATCH 1 7 42 42 FULL 6
+DISPATCH 1 70 420 420 FULL 2
+DISPATCH 1 72 432 432 FULL 7
+DISPATCH 1 73 438 450 FULL 3
+DISPATCH 1 74 444 450 FULL 1
+DISPATCH 1 75 450 450 FULL 1
+DISPATCH 1 77 462 468 FULL 1
+DISPATCH 1 78 468 468 FULL 2
+DISPATCH 1 8 48 48 FULL 13
+DISPATCH 1 80 480 480 FULL 3
+DISPATCH 1 81 486 498 FULL 1
+DISPATCH 1 83 498 498 FULL 3
+DISPATCH 1 84 504 504 NONE 4
+DISPATCH 1 85 510 510 NONE 2
+DISPATCH 1 86 516 516 NONE 8
+DISPATCH 1 87 522 522 NONE 1
+DISPATCH 1 89 534 534 NONE 1
+DISPATCH 1 9 54 60 FULL 4
+DISPATCH 1 90 540 540 NONE 1
+DISPATCH 1 91 546 546 NONE 1
+DISPATCH 1 92 552 552 NONE 1
+DISPATCH 1 93 558 558 NONE 3
+DISPATCH 1 94 564 564 NONE 5
+DISPATCH 1 95 570 570 NONE 1
+DISPATCH 1 96 576 576 NONE 2
+DISPATCH 1 97 582 582 NONE 2
+DISPATCH 1 98 588 588 NONE 1
+bench exit 0

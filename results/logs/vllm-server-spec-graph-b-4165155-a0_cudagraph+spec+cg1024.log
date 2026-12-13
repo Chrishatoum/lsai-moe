@@ -1,0 +1,1524 @@
+W1212 13:09:48.740000 288061 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:09:48.741000 288061 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:09:48.741000 288061 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:345] 
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:345]        █     █     █▄   ▄█
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:345]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.27.1+93523f72.dev
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:345]   █▄█▀ █     █     █     █  model   Qwen/Qwen3-30B-A3B
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:345]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:345] 
+(APIServer pid=288061) INFO 12-12 13:09:57 [api_utils.py:273] non-default args: {'model_tag': 'Qwen/Qwen3-30B-A3B', 'model': 'Qwen/Qwen3-30B-A3B', 'max_model_len': 1664, 'tensor_parallel_size': 4, 'worker_cls': 'bench.serve.spec.graph_worker.GraphWorker', 'enable_prefix_caching': False, 'max_num_seqs': 512, 'max_cudagraph_capture_size': 1024, 'speculative_config': {'method': 'eagle3', 'model': 'RedHatAI/Qwen3-30B-A3B-speculator.eagle3', 'num_speculative_tokens': 5}}
+(APIServer pid=288061) WARNING 12-12 13:09:57 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_VERSION
+(APIServer pid=288061) WARNING 12-12 13:09:57 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_ENV
+(APIServer pid=288061) WARNING 12-12 13:09:57 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+(APIServer pid=288061) WARNING 12-12 13:09:57 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_IMG
+(APIServer pid=288061) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=288061) INFO 12-12 13:09:58 [model.py:645] Resolved architecture: Qwen3MoeForCausalLM
+(APIServer pid=288061) INFO 12-12 13:09:58 [model.py:1883] Using max model len 1664
+(APIServer pid=288061) INFO 12-12 13:09:58 [model.py:645] Resolved architecture: Eagle3LlamaForCausalLM
+(APIServer pid=288061) INFO 12-12 13:09:59 [model.py:1883] Using max model len 40960
+(APIServer pid=288061) INFO 12-12 13:09:59 [speculative.py:1157] Overriding draft model max model len from 40960 to 1664
+(APIServer pid=288061) INFO 12-12 13:09:59 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=288061) INFO 12-12 13:09:59 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(APIServer pid=288061) INFO 12-12 13:10:02 [compilation.py:329] Enabled custom fusions: allreduce_rms
+W1212 13:10:07.955000 288454 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:10:07.956000 288454 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:10:07.956000 288454 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=288454) INFO 12-12 13:10:15 [core.py:121] Initializing a V1 LLM engine (v0.27.1+93523f72.dev) with config: model='Qwen/Qwen3-30B-A3B', speculative_config=SpeculativeConfig(method='eagle3', model='RedHatAI/Qwen3-30B-A3B-speculator.eagle3', num_spec_tokens=5), tokenizer='Qwen/Qwen3-30B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1664, download_dir=None, load_format=auto, tensor_parallel_size=4, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3-30B-A3B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [512, 8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512, 528, 544, 560, 576, 592, 608, 624, 640, 656, 672, 688, 704, 720, 736, 752, 768, 784, 800, 816, 832, 848, 864, 880, 896, 912, 928, 944, 960, 976, 992, 1008, 1024], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 1024, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=288454) WARNING 12-12 13:10:15 [multiproc_executor.py:1081] Reducing Torch parallelism from 288 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=288454) INFO 12-12 13:10:15 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.28.36.36 (local), world_size=4, local_world_size=4
+W1212 13:10:19.077000 288771 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:10:19.077000 288771 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:10:19.078000 288771 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1212 13:10:19.089000 288772 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:10:19.089000 288770 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:10:19.089000 288769 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 13:10:19.090000 288772 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:10:19.090000 288772 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1212 13:10:19.090000 288770 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:10:19.090000 288770 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1212 13:10:19.090000 288769 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 13:10:19.090000 288769 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(Worker pid=288769) INFO 12-12 13:10:29 [parallel_state.py:1640] world_size=4 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:51209 backend=nccl
+(Worker pid=288772) INFO 12-12 13:10:29 [parallel_state.py:1640] world_size=4 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:51209 backend=nccl
+(Worker pid=288770) INFO 12-12 13:10:29 [parallel_state.py:1640] world_size=4 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:51209 backend=nccl
+(Worker pid=288771) INFO 12-12 13:10:29 [parallel_state.py:1640] world_size=4 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:51209 backend=nccl
+(Worker pid=288769) INFO 12-12 13:10:35 [pynccl.py:113] vLLM is using nccl==2.30.7
+(Worker pid=288769) WARNING 12-12 13:10:39 [symm_mem.py:107] SymmMemCommunicator: symmetric memory multicast operations are not supported.
+(Worker pid=288772) WARNING 12-12 13:10:39 [symm_mem.py:107] SymmMemCommunicator: symmetric memory multicast operations are not supported.
+(Worker pid=288771) WARNING 12-12 13:10:39 [symm_mem.py:107] SymmMemCommunicator: symmetric memory multicast operations are not supported.
+(Worker pid=288770) WARNING 12-12 13:10:39 [symm_mem.py:107] SymmMemCommunicator: symmetric memory multicast operations are not supported.
+(Worker pid=288769) INFO 12-12 13:10:39 [cuda_communicator.py:266] Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=288769) INFO 12-12 13:10:40 [cuda_communicator.py:266] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=288769) INFO 12-12 13:10:40 [parallel_state.py:1977] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=288771) WARNING 12-12 13:10:40 [__init__.py:205] min_p and logit_bias parameters won't work with speculative decoding.
+(Worker pid=288772) WARNING 12-12 13:10:40 [__init__.py:205] min_p and logit_bias parameters won't work with speculative decoding.
+(Worker pid=288770) WARNING 12-12 13:10:40 [__init__.py:205] min_p and logit_bias parameters won't work with speculative decoding.
+(Worker pid=288769) INFO 12-12 13:10:40 [topk_topp_sampler.py:62] Using FlashInfer for top-p & top-k sampling.
+(Worker pid=288769) WARNING 12-12 13:10:40 [__init__.py:205] min_p and logit_bias parameters won't work with speculative decoding.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:40 [gpu_model_runner.py:5308] Starting to load model Qwen/Qwen3-30B-A3B...
+(Worker_TP0 pid=288769) INFO 12-12 13:10:41 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP0 pid=288769) INFO 12-12 13:10:41 [flash_attn.py:789] Using FlashAttention version 3
+(Worker_TP0 pid=288769) INFO 12-12 13:10:41 [unquantized.py:304] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON', 'BATCHED_TRITON', 'FlashInfer TRTLLM', 'FlashInfer CUTLASS'].
+(Worker_TP2 pid=288771) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(Worker_TP1 pid=288770) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(Worker_TP3 pid=288772) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(Worker_TP0 pid=288769) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(Worker_TP2 pid=288771) INFO 12-12 13:10:42 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:42 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP2 pid=288771) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 10% (1/4)
+(Worker_TP2 pid=288771) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 20% (2/4)
+(Worker_TP2 pid=288771) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 30% (3/4)
+(Worker_TP2 pid=288771) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 40% (4/4)
+(Worker_TP2 pid=288771) INFO 12-12 13:10:42 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.41s
+(Worker_TP3 pid=288772) INFO 12-12 13:10:42 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 10% (1/4)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 20% (2/4)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 30% (3/4)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 40% (4/4)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:42 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.35s
+(Worker_TP3 pid=288772) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 10% (1/4)
+(Worker_TP0 pid=288769) INFO 12-12 13:10:42 [weight_utils.py:867] Filesystem type for checkpoints: LUSTRE. Checkpoint size: 56.87 GiB. Available RAM: 425.58 GiB.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:42 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:   0% Completed | 0/16 [00:00<?, ?it/s]
+(Worker_TP3 pid=288772) INFO 12-12 13:10:42 [weight_utils.py:801] Prefetching checkpoint files: 20% (2/4)
+(Worker_TP3 pid=288772) INFO 12-12 13:10:43 [weight_utils.py:801] Prefetching checkpoint files: 30% (3/4)
+(Worker_TP3 pid=288772) INFO 12-12 13:10:43 [weight_utils.py:801] Prefetching checkpoint files: 40% (4/4)
+(Worker_TP3 pid=288772) INFO 12-12 13:10:43 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.51s
+(Worker_TP0 pid=288769) INFO 12-12 13:10:43 [weight_utils.py:801] Prefetching checkpoint files: 10% (1/4)
+(Worker_TP0 pid=288769) INFO 12-12 13:10:43 [weight_utils.py:801] Prefetching checkpoint files: 20% (2/4)
+(Worker_TP0 pid=288769) INFO 12-12 13:10:43 [weight_utils.py:801] Prefetching checkpoint files: 30% (3/4)
+(Worker_TP0 pid=288769) INFO 12-12 13:10:43 [weight_utils.py:801] Prefetching checkpoint files: 40% (4/4)
+(Worker_TP0 pid=288769) INFO 12-12 13:10:43 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.34s
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:   6% Completed | 1/16 [00:00<00:07,  2.02it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  12% Completed | 2/16 [00:01<00:07,  1.77it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  19% Completed | 3/16 [00:01<00:07,  1.78it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  25% Completed | 4/16 [00:02<00:07,  1.67it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  31% Completed | 5/16 [00:02<00:06,  1.67it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  38% Completed | 6/16 [00:03<00:05,  1.67it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  44% Completed | 7/16 [00:04<00:05,  1.67it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  50% Completed | 8/16 [00:04<00:05,  1.58it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  56% Completed | 9/16 [00:05<00:04,  1.60it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  62% Completed | 10/16 [00:06<00:03,  1.61it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  69% Completed | 11/16 [00:06<00:03,  1.63it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  75% Completed | 12/16 [00:07<00:02,  1.65it/s]
+(Worker_TP2 pid=288771) INFO 12-12 13:10:50 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  81% Completed | 13/16 [00:07<00:01,  1.69it/s]
+(Worker_TP2 pid=288771) INFO 12-12 13:10:51 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP2 pid=288771) INFO 12-12 13:10:51 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.00s
+(Worker_TP2 pid=288771) INFO 12-12 13:10:51 [llm_base_proposer.py:1465] Detected EAGLE model with embed_tokens identical to the target model. Sharing target model embedding weights with the draft model.
+(Worker_TP2 pid=288771) INFO 12-12 13:10:51 [llm_base_proposer.py:1551] Detected EAGLE model with distinct lm_head weights. Keeping separate lm_head weights from the target model.
+(Worker_TP1 pid=288770) INFO 12-12 13:10:51 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  88% Completed | 14/16 [00:08<00:01,  1.71it/s]
+(Worker_TP1 pid=288770) INFO 12-12 13:10:51 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP1 pid=288770) INFO 12-12 13:10:51 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.00s
+(Worker_TP3 pid=288772) INFO 12-12 13:10:51 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(Worker_TP1 pid=288770) INFO 12-12 13:10:51 [llm_base_proposer.py:1465] Detected EAGLE model with embed_tokens identical to the target model. Sharing target model embedding weights with the draft model.
+(Worker_TP1 pid=288770) INFO 12-12 13:10:51 [llm_base_proposer.py:1551] Detected EAGLE model with distinct lm_head weights. Keeping separate lm_head weights from the target model.
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:  94% Completed | 15/16 [00:08<00:00,  1.72it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards: 100% Completed | 16/16 [00:09<00:00,  2.26it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards: 100% Completed | 16/16 [00:09<00:00,  1.77it/s]
+(Worker_TP0 pid=288769) 
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [default_loader.py:430] Loading weights took 9.06 seconds
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [unquantized.py:383] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [unquantized.py:384] Using TritonExperts MoE backend
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [gpu_model_runner.py:5332] Loading drafter model...
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [compilation.py:329] Enabled custom fusions: allreduce_rms
+(Worker_TP3 pid=288772) INFO 12-12 13:10:52 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP3 pid=288772) INFO 12-12 13:10:52 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.00s
+(Worker_TP3 pid=288772) INFO 12-12 13:10:52 [llm_base_proposer.py:1465] Detected EAGLE model with embed_tokens identical to the target model. Sharing target model embedding weights with the draft model.
+(Worker_TP3 pid=288772) INFO 12-12 13:10:52 [llm_base_proposer.py:1551] Detected EAGLE model with distinct lm_head weights. Keeping separate lm_head weights from the target model.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [weight_utils.py:867] Filesystem type for checkpoints: LUSTRE. Checkpoint size: 0.97 GiB. Available RAM: 425.58 GiB.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [weight_utils.py:829] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(Worker_TP0 pid=288769) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00, 885.25it/s]
+(Worker_TP0 pid=288769) 
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [default_loader.py:430] Loading weights took 0.04 seconds
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [weight_utils.py:801] Prefetching checkpoint files: 10% (1/1)
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [weight_utils.py:824] Prefetching checkpoint files into page cache finished in 0.09s
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [llm_base_proposer.py:1465] Detected EAGLE model with embed_tokens identical to the target model. Sharing target model embedding weights with the draft model.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:52 [llm_base_proposer.py:1551] Detected EAGLE model with distinct lm_head weights. Keeping separate lm_head weights from the target model.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:53 [gpu_model_runner.py:5405] Model loading took 14.38 GiB memory and 11.534894 seconds
+(Worker_TP0 pid=288769) INFO 12-12 13:10:54 [caching.py:335] reconstructed serializable fn from standalone compile artifacts. num_artifacts=10 num_submods=49
+(Worker_TP1 pid=288770) INFO 12-12 13:10:54 [caching.py:335] reconstructed serializable fn from standalone compile artifacts. num_artifacts=10 num_submods=49
+(Worker_TP0 pid=288769) INFO 12-12 13:10:54 [decorators.py:311] Directly load AOT compilation from path /users/course_00689/.cache/vllm/torch_compile_cache/torch_aot_compile/ca63e68d4aa334501ff6a49fa5798ccf01e8daf503011b5b4a17deb9ed3939b1/rank_0_0/model
+(Worker_TP0 pid=288769) INFO 12-12 13:10:54 [monitor.py:53] torch.compile took 0.54 s in total
+(Worker_TP1 pid=288770) INFO 12-12 13:10:54 [decorators.py:311] Directly load AOT compilation from path /users/course_00689/.cache/vllm/torch_compile_cache/torch_aot_compile/ca63e68d4aa334501ff6a49fa5798ccf01e8daf503011b5b4a17deb9ed3939b1/rank_1_0/model
+(Worker_TP3 pid=288772) INFO 12-12 13:10:54 [caching.py:335] reconstructed serializable fn from standalone compile artifacts. num_artifacts=10 num_submods=49
+(Worker_TP2 pid=288771) INFO 12-12 13:10:54 [caching.py:335] reconstructed serializable fn from standalone compile artifacts. num_artifacts=10 num_submods=49
+(Worker_TP3 pid=288772) INFO 12-12 13:10:54 [decorators.py:311] Directly load AOT compilation from path /users/course_00689/.cache/vllm/torch_compile_cache/torch_aot_compile/ca63e68d4aa334501ff6a49fa5798ccf01e8daf503011b5b4a17deb9ed3939b1/rank_3_0/model
+(Worker_TP2 pid=288771) INFO 12-12 13:10:54 [decorators.py:311] Directly load AOT compilation from path /users/course_00689/.cache/vllm/torch_compile_cache/torch_aot_compile/ca63e68d4aa334501ff6a49fa5798ccf01e8daf503011b5b4a17deb9ed3939b1/rank_2_0/model
+(Worker_TP0 pid=288769) WARNING 12-12 13:10:54 [fused_moe.py:1161] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=192,device_name=NVIDIA_GH200_120GB.json
+(Worker_TP0 pid=288769) INFO 12-12 13:10:55 [monitor.py:81] Initial profiling/warmup run took 0.36 s
+(Worker_TP0 pid=288769) INFO 12-12 13:10:55 [backends.py:1094] Using cache directory: /users/course_00689/.cache/vllm/torch_compile_cache/73c141d2f0/rank_0_0/eagle_head for vLLM's torch.compile
+(Worker_TP0 pid=288769) INFO 12-12 13:10:55 [backends.py:1155] Dynamo bytecode transform time: 0.65 s
+(Worker_TP0 pid=288769) WARNING 12-12 13:10:55 [flashinfer_all_reduce.py:78] Failed to initialize FlashInfer All Reduce workspace: [SymmDeviceMemory] Device does not support multicasting.. This is expected on GPUs without NVSwitch (e.g., NVLink bridge-only or PCIe topologies).
+(Worker_TP0 pid=288769) WARNING 12-12 13:10:55 [flashinfer_all_reduce.py:178] FlashInfer mnnvl allreduce workspace unavailable (likely no NVSwitch multicast support); falling back to trtllm backend for single node.
+(Worker_TP0 pid=288769) INFO 12-12 13:10:55 [flashinfer_all_reduce.py:186] Initialized FlashInfer Allreduce norm fusion workspace with backend=trtllm
+(Worker_TP0 pid=288769) INFO 12-12 13:11:01 [backends.py:393] Compiling a graph for compile range (1, 512) takes 2.31 s
+(Worker_TP0 pid=288769) INFO 12-12 13:11:02 [backends.py:393] Compiling a graph for compile range (513, 8192) takes 3.12 s
+(Worker_TP2 pid=288771) INFO 12-12 13:11:02 [backends.py:920] collected artifacts: 4 entries, 4 artifacts, 5649122 bytes total
+(Worker_TP1 pid=288770) INFO 12-12 13:11:03 [backends.py:920] collected artifacts: 4 entries, 4 artifacts, 5647890 bytes total
+(Worker_TP0 pid=288769) INFO 12-12 13:11:03 [backends.py:920] collected artifacts: 4 entries, 4 artifacts, 5572934 bytes total
+(Worker_TP0 pid=288769) INFO 12-12 13:11:03 [decorators.py:708] saved AOT compiled function to /users/course_00689/.cache/vllm/torch_compile_cache/torch_aot_compile/1668d96df376f11313c7a8cd343c580cc5318b496aefeb081efea879788fd024/rank_0_0/model
+(Worker_TP0 pid=288769) INFO 12-12 13:11:03 [monitor.py:53] torch.compile took 7.81 s in total
+(Worker_TP0 pid=288769) INFO 12-12 13:11:03 [monitor.py:81] Initial profiling/warmup run took 0.00 s
+(Worker_TP3 pid=288772) INFO 12-12 13:11:03 [backends.py:920] collected artifacts: 4 entries, 4 artifacts, 5634564 bytes total
+(Worker_TP2 pid=288771) INFO 12-12 13:11:04 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=80 (largest=1008), FULL=80 (largest=1008)
+(Worker_TP1 pid=288770) INFO 12-12 13:11:04 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=80 (largest=1008), FULL=80 (largest=1008)
+(Worker_TP3 pid=288772) INFO 12-12 13:11:04 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=80 (largest=1008), FULL=80 (largest=1008)
+(Worker_TP0 pid=288769) INFO 12-12 13:11:04 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=80 (largest=1008), FULL=80 (largest=1008)
+(Worker_TP1 pid=288770) INFO 12-12 13:11:05 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.61 GiB total
+(Worker_TP1 pid=288770) INFO 12-12 13:11:05 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9136 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9264. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP2 pid=288771) INFO 12-12 13:11:05 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.61 GiB total
+(Worker_TP2 pid=288771) INFO 12-12 13:11:05 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9136 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9264. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP3 pid=288772) INFO 12-12 13:11:05 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.61 GiB total
+(Worker_TP3 pid=288772) INFO 12-12 13:11:05 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9136 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9264. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP0 pid=288769) INFO 12-12 13:11:05 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.61 GiB total
+(Worker_TP0 pid=288769) INFO 12-12 13:11:05 [gpu_worker.py:563] Available KV cache memory: 69.01 GiB
+(Worker_TP0 pid=288769) INFO 12-12 13:11:05 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9136 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9264. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=288454) INFO 12-12 13:11:05 [kv_cache_utils.py:2235] GPU KV cache size: 2,953,616 tokens
+(EngineCore pid=288454) INFO 12-12 13:11:05 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 1775.01x
+(Worker_TP0 pid=288769) INFO 12-12 13:11:06 [kernel_warmup.py:256] Using FlashInfer autotune cache file: /users/course_00689/.cache/vllm/flashinfer_autotune_cache/0.6.17/90a/352fb1c2db4027f06cbbc5f33873401d1439bfc0a3ca08c8d12083901a67a598/autotune_configs.json
+(Worker_TP0 pid=288769) 2026-12-12 13:11:06,765 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP2 pid=288771) 2026-12-12 13:11:06,765 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP1 pid=288770) 2026-12-12 13:11:06,765 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP3 pid=288772) 2026-12-12 13:11:06,765 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP0 pid=288769) 2026-12-12 13:11:06,811 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP3 pid=288772) 2026-12-12 13:11:06,813 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP2 pid=288771) 2026-12-12 13:11:06,813 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP1 pid=288770) 2026-12-12 13:11:06,813 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP0 pid=288769) 2026-12-12 13:11:06,843 - INFO - autotuner.py:2269 - flashinfer.jit: [Autotuner]: Saved 0 configs to /users/course_00689/.cache/vllm/flashinfer_autotune_cache/0.6.17/90a/352fb1c2db4027f06cbbc5f33873401d1439bfc0a3ca08c8d12083901a67a598/autotune_configs.json (0 new, 0 from previous config)
+(Worker_TP0 pid=288769) INFO 12-12 13:11:06 [gpu_model_runner.py:6867] Rank 0: Torch profiler disabled for CUDA graph capture
+(Worker_TP0 pid=288769) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/80 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|▎         | 2/80 [00:00<00:06, 12.30it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   5%|▌         | 4/80 [00:00<00:05, 13.02it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 6/80 [00:00<00:05, 13.37it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  10%|█         | 8/80 [00:00<00:05, 13.45it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▎        | 10/80 [00:00<00:05, 13.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  15%|█▌        | 12/80 [00:00<00:05, 13.16it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 14/80 [00:01<00:05, 12.99it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  20%|██        | 16/80 [00:01<00:04, 12.91it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|██▎       | 18/80 [00:01<00:04, 13.03it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|██▌       | 20/80 [00:01<00:04, 12.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  28%|██▊       | 22/80 [00:01<00:04, 12.83it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  30%|███       | 24/80 [00:01<00:04, 12.89it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  32%|███▎      | 26/80 [00:02<00:04, 12.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 28/80 [00:02<00:04, 12.85it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  38%|███▊      | 30/80 [00:02<00:03, 12.85it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  40%|████      | 32/80 [00:02<00:03, 12.71it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  42%|████▎     | 34/80 [00:02<00:05,  8.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 36/80 [00:03<00:04,  8.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  48%|████▊     | 38/80 [00:03<00:04,  9.54it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  50%|█████     | 40/80 [00:03<00:04,  9.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  52%|█████▎    | 42/80 [00:03<00:03, 10.48it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▌    | 44/80 [00:03<00:03, 10.68it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|█████▊    | 46/80 [00:03<00:03, 10.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  60%|██████    | 48/80 [00:04<00:02, 10.96it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  62%|██████▎   | 50/80 [00:04<00:02, 11.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▌   | 52/80 [00:04<00:02, 11.18it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  68%|██████▊   | 54/80 [00:04<00:02, 11.16it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  70%|███████   | 56/80 [00:04<00:02, 11.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  72%|███████▎  | 58/80 [00:05<00:01, 11.16it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|███████▌  | 60/80 [00:05<00:01, 11.22it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  78%|███████▊  | 62/80 [00:05<00:01, 11.12it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 64/80 [00:05<00:01, 11.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▎ | 66/80 [00:05<00:01,  9.59it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  85%|████████▌ | 68/80 [00:06<00:01,  8.64it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 70/80 [00:06<00:01,  9.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  90%|█████████ | 72/80 [00:06<00:00,  9.69it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  92%|█████████▎| 74/80 [00:06<00:00,  8.75it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  95%|█████████▌| 76/80 [00:06<00:00,  9.40it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▋| 77/80 [00:07<00:00,  8.35it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  99%|█████████▉| 79/80 [00:07<00:00,  9.11it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 80/80 [00:07<00:00, 10.78it/s]
+(Worker_TP0 pid=288769) Capturing CUDA graphs (decode, FULL):   0%|          | 0/80 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   2%|▎         | 2/80 [00:00<00:05, 13.96it/s]Capturing CUDA graphs (decode, FULL):   5%|▌         | 4/80 [00:00<00:05, 13.87it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 6/80 [00:00<00:05, 13.91it/s]Capturing CUDA graphs (decode, FULL):  10%|█         | 8/80 [00:00<00:05, 14.01it/s]Capturing CUDA graphs (decode, FULL):  12%|█▎        | 10/80 [00:00<00:04, 14.02it/s]Capturing CUDA graphs (decode, FULL):  15%|█▌        | 12/80 [00:00<00:05, 12.87it/s]Capturing CUDA graphs (decode, FULL):  18%|█▊        | 14/80 [00:01<00:05, 13.10it/s]Capturing CUDA graphs (decode, FULL):  20%|██        | 16/80 [00:01<00:04, 13.35it/s]Capturing CUDA graphs (decode, FULL):  22%|██▎       | 18/80 [00:01<00:04, 13.45it/s]Capturing CUDA graphs (decode, FULL):  25%|██▌       | 20/80 [00:01<00:04, 13.60it/s]Capturing CUDA graphs (decode, FULL):  28%|██▊       | 22/80 [00:01<00:04, 13.71it/s]Capturing CUDA graphs (decode, FULL):  30%|███       | 24/80 [00:01<00:04, 13.73it/s]Capturing CUDA graphs (decode, FULL):  32%|███▎      | 26/80 [00:01<00:03, 13.79it/s]Capturing CUDA graphs (decode, FULL):  35%|███▌      | 28/80 [00:02<00:03, 13.78it/s]Capturing CUDA graphs (decode, FULL):  38%|███▊      | 30/80 [00:02<00:03, 13.86it/s]Capturing CUDA graphs (decode, FULL):  40%|████      | 32/80 [00:02<00:03, 13.86it/s]Capturing CUDA graphs (decode, FULL):  42%|████▎     | 34/80 [00:02<00:03, 12.00it/s]Capturing CUDA graphs (decode, FULL):  45%|████▌     | 36/80 [00:02<00:03, 12.09it/s]Capturing CUDA graphs (decode, FULL):  48%|████▊     | 38/80 [00:02<00:03, 12.22it/s]Capturing CUDA graphs (decode, FULL):  50%|█████     | 40/80 [00:03<00:03, 12.09it/s]Capturing CUDA graphs (decode, FULL):  52%|█████▎    | 42/80 [00:03<00:03, 12.17it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▌    | 44/80 [00:03<00:02, 12.19it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▊    | 46/80 [00:03<00:02, 12.15it/s]Capturing CUDA graphs (decode, FULL):  60%|██████    | 48/80 [00:03<00:02, 12.21it/s]Capturing CUDA graphs (decode, FULL):  62%|██████▎   | 50/80 [00:03<00:02, 12.10it/s]Capturing CUDA graphs (decode, FULL):  65%|██████▌   | 52/80 [00:04<00:02, 12.12it/s]Capturing CUDA graphs (decode, FULL):  68%|██████▊   | 54/80 [00:04<00:02, 11.95it/s]Capturing CUDA graphs (decode, FULL):  70%|███████   | 56/80 [00:04<00:01, 12.00it/s]Capturing CUDA graphs (decode, FULL):  72%|███████▎  | 58/80 [00:04<00:01, 11.96it/s]Capturing CUDA graphs (decode, FULL):  75%|███████▌  | 60/80 [00:04<00:01, 12.07it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 62/80 [00:04<00:01, 12.11it/s]Capturing CUDA graphs (decode, FULL):  80%|████████  | 64/80 [00:05<00:01, 12.00it/s]Capturing CUDA graphs (decode, FULL):  82%|████████▎ | 66/80 [00:05<00:01, 12.04it/s]Capturing CUDA graphs (decode, FULL):  85%|████████▌ | 68/80 [00:05<00:01, 11.92it/s]Capturing CUDA graphs (decode, FULL):  88%|████████▊ | 70/80 [00:05<00:00, 12.04it/s]Capturing CUDA graphs (decode, FULL):  90%|█████████ | 72/80 [00:05<00:00, 11.98it/s]Capturing CUDA graphs (decode, FULL):  92%|█████████▎| 74/80 [00:05<00:00, 12.08it/s]Capturing CUDA graphs (decode, FULL):  95%|█████████▌| 76/80 [00:06<00:00, 12.14it/s]Capturing CUDA graphs (decode, FULL):  98%|█████████▊| 78/80 [00:06<00:00, 12.18it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 80/80 [00:06<00:00, 11.98it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 80/80 [00:06<00:00, 12.56it/s]
+(Worker_TP3 pid=288772) INFO 12-12 13:11:21 [gpu_worker.py:726] CUDA graph pool memory: 1.17 GiB (actual), 0.61 GiB (estimated), difference: 0.56 GiB (47.9%).
+(Worker_TP3 pid=288772) INFO 12-12 13:11:21 [gpu_worker.py:789] Free memory on device (92.97/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 15.3 GiB for consumed memory (weights + non-torch), 2.82 GiB for peak activation, and 1.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=72976621466` (67.96 GiB) to fit into requested memory, or `--kv-cache-memory=78962705920` (73.54 GiB) to fully utilize gpu memory. Current kv cache memory in use is 69.28 GiB.
+(Worker_TP1 pid=288770) INFO 12-12 13:11:21 [gpu_worker.py:726] CUDA graph pool memory: 1.17 GiB (actual), 0.61 GiB (estimated), difference: 0.56 GiB (47.9%).
+(Worker_TP1 pid=288770) INFO 12-12 13:11:21 [gpu_worker.py:789] Free memory on device (92.98/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 15.3 GiB for consumed memory (weights + non-torch), 2.82 GiB for peak activation, and 1.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=72976621466` (67.96 GiB) to fit into requested memory, or `--kv-cache-memory=78968079872` (73.54 GiB) to fully utilize gpu memory. Current kv cache memory in use is 69.28 GiB.
+(Worker_TP2 pid=288771) INFO 12-12 13:11:21 [gpu_worker.py:726] CUDA graph pool memory: 1.17 GiB (actual), 0.61 GiB (estimated), difference: 0.56 GiB (47.9%).
+(Worker_TP2 pid=288771) INFO 12-12 13:11:21 [gpu_worker.py:789] Free memory on device (92.98/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 15.3 GiB for consumed memory (weights + non-torch), 2.82 GiB for peak activation, and 1.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=72976621466` (67.96 GiB) to fit into requested memory, or `--kv-cache-memory=78964278784` (73.54 GiB) to fully utilize gpu memory. Current kv cache memory in use is 69.28 GiB.
+(Worker_TP0 pid=288769) INFO 12-12 13:11:21 [gpu_model_runner.py:6913] Graph capturing finished in 15 secs, took 1.17 GiB
+(Worker_TP0 pid=288769) INFO 12-12 13:11:21 [gpu_worker.py:726] CUDA graph pool memory: 1.17 GiB (actual), 0.61 GiB (estimated), difference: 0.56 GiB (47.9%).
+(Worker_TP0 pid=288769) INFO 12-12 13:11:21 [gpu_worker.py:789] Free memory on device (92.98/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 15.6 GiB for consumed memory (weights + non-torch), 2.78 GiB for peak activation, and 1.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=72687214490` (67.7 GiB) to fit into requested memory, or `--kv-cache-memory=78674871808` (73.27 GiB) to fully utilize gpu memory. Current kv cache memory in use is 69.01 GiB.
+(Worker_TP1 pid=288770) INFO 12-12 13:11:21 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP2 pid=288771) INFO 12-12 13:11:21 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP3 pid=288772) INFO 12-12 13:11:21 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=288769) INFO 12-12 13:11:21 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=288454) INFO 12-12 13:11:22 [core.py:348] init engine (profile, create kv cache, warmup model) took 29.30 s (compilation: 8.73 s)
+(EngineCore pid=288454) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=288454) INFO 12-12 13:11:24 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=288454) INFO 12-12 13:11:25 [compilation.py:329] Enabled custom fusions: allreduce_rms
+(APIServer pid=288061) INFO 12-12 13:11:25 [api_server.py:678] Supported tasks: ['generate']
+(APIServer pid=288061) INFO 12-12 13:11:27 [hf.py:540] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=288061) WARNING 12-12 13:11:27 [model.py:1637] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=288061) INFO 12-12 13:11:27 [api_server.py:682] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:37] Available routes are:
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /generative_scoring, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=288061) INFO 12-12 13:11:27 [launcher.py:99] API server: waiting for HTTP server to start
+(APIServer pid=288061) INFO:     Started server process [288061]
+(APIServer pid=288061) INFO:     Waiting for application startup.
+(APIServer pid=288061) INFO:     Application startup complete.
+(APIServer pid=288061) INFO 12-12 13:11:28 [launcher.py:105] API server: HTTP server started
+(APIServer pid=288061) INFO:     127.0.0.1:35248 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46434 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46444 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46464 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46480 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46494 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46510 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46522 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46536 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46550 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46556 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46586 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46640 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46652 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46656 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46672 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46682 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46684 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46688 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46690 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46720 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46734 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46738 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46742 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46752 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46782 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46786 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46792 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46796 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46802 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46812 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46814 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46826 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46832 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46860 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46882 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46898 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46902 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46932 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46938 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46974 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47034 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47054 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47062 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47078 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47108 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47124 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47134 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47148 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47180 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47188 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47208 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47218 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47230 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47242 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47258 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47276 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47288 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47290 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47332 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47342 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47374 - "POST /v1/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=288769) WARNING 12-12 13:11:43 [jit_monitor.py:135] Triton kernel JIT compilation during inference: eagle_prepare_next_token_padded_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=288061) INFO:     127.0.0.1:47376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47400 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47436 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47472 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47484 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47492 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47496 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47518 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47538 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47552 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47556 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47558 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47576 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47590 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47616 - "POST /v1/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=288769) WARNING 12-12 13:11:43 [jit_monitor.py:135] Triton kernel JIT compilation during inference: eagle_step_slot_mapping_metadata_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=288769) WARNING 12-12 13:11:45 [jit_monitor.py:135] Triton kernel JIT compilation during inference: rejection_greedy_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=288769) WARNING 12-12 13:11:45 [jit_monitor.py:135] Triton kernel JIT compilation during inference: eagle_prepare_inputs_padded_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=288061) INFO 12-12 13:11:48 [loggers.py:310] Engine 000: Avg prompt throughput: 13103.5 tokens/s, Avg generation throughput: 2342.6 tokens/s, Running: 128 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:11:48 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.28, Accepted throughput: 682.57 tokens/s, Drafted throughput: 1494.38 tokens/s, Accepted: 16208 tokens, Drafted: 35485 tokens, Per-position acceptance rate: 0.693, 0.546, 0.460, 0.306, 0.279, Avg Draft acceptance rate: 45.7%
+(APIServer pid=288061) INFO:     127.0.0.1:46434 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46536 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46898 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46656 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47054 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46690 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46444 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46640 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46494 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46556 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46682 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47332 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46688 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46742 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46752 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46734 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46738 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46652 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46860 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46802 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46826 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47436 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46782 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46832 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46932 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46882 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46812 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47078 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47200 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47188 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47276 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47258 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47218 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47208 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47108 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47148 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47492 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47472 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46464 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47290 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47552 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47518 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47484 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47558 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47576 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47590 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47616 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46550 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46672 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46786 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46480 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46684 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46720 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46792 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46796 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46814 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46938 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46586 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47124 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47242 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47134 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47288 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47180 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47342 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47400 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47230 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47556 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47538 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47496 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47034 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47062 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46902 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46974 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46510 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46522 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46434 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46536 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46640 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46586 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47292 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47270 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46742 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47124 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46720 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46832 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47288 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46550 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47054 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46826 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47304 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47384 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47556 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46444 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47386 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46738 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47512 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46974 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47400 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46802 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46684 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46882 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47148 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46690 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47276 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46786 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47576 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46752 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46556 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46672 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47078 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47538 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46792 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47472 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47230 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47242 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46902 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46812 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47320 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46782 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46494 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46652 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47290 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46510 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47552 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46464 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47034 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47408 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46932 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47342 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46688 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47496 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47518 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46682 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46734 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47436 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47188 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47134 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47492 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47062 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46814 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47208 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46536 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46860 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:11:58 [loggers.py:310] Engine 000: Avg prompt throughput: 23243.9 tokens/s, Avg generation throughput: 11727.0 tokens/s, Running: 127 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:11:58 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.07, Accepted throughput: 7927.41 tokens/s, Drafted throughput: 19132.05 tokens/s, Accepted: 79276 tokens, Drafted: 191325 tokens, Per-position acceptance rate: 0.663, 0.493, 0.382, 0.295, 0.239, Avg Draft acceptance rate: 41.4%
+(APIServer pid=288061) INFO:     127.0.0.1:46704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46898 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47332 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47218 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47108 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47616 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46640 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46480 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46656 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47180 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46522 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46444 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47172 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47448 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47506 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46684 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46938 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47434 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:46796 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47558 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:47258 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:12:08 [loggers.py:310] Engine 000: Avg prompt throughput: 2969.3 tokens/s, Avg generation throughput: 5589.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:12:08 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.71, Accepted throughput: 3542.92 tokens/s, Drafted throughput: 10370.17 tokens/s, Accepted: 35432 tokens, Drafted: 103710 tokens, Per-position acceptance rate: 0.617, 0.416, 0.298, 0.218, 0.159, Avg Draft acceptance rate: 34.2%
+(APIServer pid=288061) INFO:     127.0.0.1:54532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54542 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54546 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54558 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54568 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54592 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54602 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54606 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54626 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54634 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54644 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54652 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54662 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54674 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54690 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54698 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54702 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54708 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54724 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54728 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54770 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54804 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54820 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54824 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54836 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54838 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54856 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54872 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54876 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54884 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54888 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54900 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54910 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54920 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54962 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54970 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54980 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54984 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54986 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54992 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55008 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55030 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55036 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55064 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55078 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55094 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55108 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55120 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55126 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55134 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55146 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55156 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55170 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55186 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55196 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55204 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55220 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55226 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55238 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55254 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55258 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55268 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55296 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55308 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55314 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55318 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:12:18 [loggers.py:310] Engine 000: Avg prompt throughput: 9829.4 tokens/s, Avg generation throughput: 4842.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:12:18 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.99, Accepted throughput: 3638.19 tokens/s, Drafted throughput: 6092.65 tokens/s, Accepted: 36384 tokens, Drafted: 60930 tokens, Per-position acceptance rate: 0.807, 0.701, 0.608, 0.460, 0.411, Avg Draft acceptance rate: 59.7%
+(APIServer pid=288061) INFO:     127.0.0.1:54820 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54724 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54662 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54770 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54698 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54900 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54992 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54568 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55156 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54592 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55064 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55226 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54838 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54836 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54884 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54920 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54876 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54984 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54962 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54970 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55036 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55008 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55078 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55126 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55146 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55186 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55254 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55220 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55268 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54602 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55318 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54674 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55108 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54690 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54606 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54634 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54626 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54644 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54804 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54558 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54546 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54708 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54980 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54728 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54702 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54824 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54888 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54542 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55308 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55238 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55120 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55170 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55134 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54872 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55196 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54856 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55296 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55258 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55314 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55204 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54652 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55094 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55030 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54910 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54986 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54820 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54724 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55226 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55296 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55064 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54662 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55318 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54836 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55220 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55030 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55126 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54606 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54592 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54770 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54634 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55258 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54876 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55036 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54674 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54626 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55308 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55120 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54838 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54624 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54568 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54856 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54980 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54824 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55268 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54728 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54724 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54962 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55254 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55108 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54900 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54910 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54820 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55078 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54970 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55204 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55314 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54872 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54702 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54986 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54884 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54652 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54992 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54546 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55196 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55226 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55008 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54558 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54888 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54542 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54804 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54644 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54920 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55156 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55146 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54708 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55186 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55170 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54602 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54698 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55094 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55238 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:12:28 [loggers.py:310] Engine 000: Avg prompt throughput: 19657.5 tokens/s, Avg generation throughput: 9384.0 tokens/s, Running: 36 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.7%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:12:28 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.59, Accepted throughput: 5771.23 tokens/s, Drafted throughput: 18135.57 tokens/s, Accepted: 57720 tokens, Drafted: 181380 tokens, Per-position acceptance rate: 0.593, 0.388, 0.269, 0.195, 0.146, Avg Draft acceptance rate: 31.8%
+(APIServer pid=288061) INFO:     127.0.0.1:54770 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54626 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:12:38 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 517.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:12:38 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.81, Accepted throughput: 336.84 tokens/s, Drafted throughput: 930.84 tokens/s, Accepted: 3369 tokens, Drafted: 9310 tokens, Per-position acceptance rate: 0.642, 0.441, 0.330, 0.228, 0.167, Avg Draft acceptance rate: 36.2%
+(APIServer pid=288061) INFO:     127.0.0.1:55796 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55806 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55822 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55828 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55830 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55842 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55858 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55866 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55896 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55922 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55926 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55946 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55952 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55956 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55970 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55974 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56002 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56004 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56020 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56028 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56042 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56044 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56050 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56052 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56066 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56068 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56076 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56092 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56102 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56116 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56136 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56150 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56166 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56168 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56172 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56182 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56194 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56202 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56222 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56246 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56292 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56304 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56320 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56326 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56338 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56380 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56390 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56402 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56422 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56426 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56442 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56456 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56466 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56476 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55830 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56002 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55842 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56050 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56020 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55974 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56068 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56044 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55946 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56150 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56320 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55822 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55952 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55806 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55796 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55956 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55828 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55926 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55922 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56004 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56028 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56042 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56194 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56172 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56076 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56168 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56292 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56402 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56426 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56390 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56466 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55866 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55896 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56166 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56456 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55858 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55970 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56066 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56052 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56202 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56092 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56326 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56102 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56304 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56338 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56442 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56476 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56422 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56116 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56380 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56182 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56246 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56136 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56222 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55830 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56002 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56044 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55842 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55922 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56092 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56050 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56326 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56338 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56320 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56168 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55946 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:12:48 [loggers.py:310] Engine 000: Avg prompt throughput: 17813.8 tokens/s, Avg generation throughput: 7105.5 tokens/s, Running: 79 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:12:48 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.13, Accepted throughput: 4837.95 tokens/s, Drafted throughput: 11373.48 tokens/s, Accepted: 48386 tokens, Drafted: 113750 tokens, Per-position acceptance rate: 0.669, 0.508, 0.402, 0.298, 0.250, Avg Draft acceptance rate: 42.5%
+(APIServer pid=288061) INFO:     127.0.0.1:56222 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56456 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56202 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56194 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56068 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56150 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56172 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56028 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55896 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56380 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56442 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56292 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55952 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55796 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55828 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56422 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56116 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56136 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56304 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55830 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55956 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56004 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56052 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55822 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56076 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56020 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56390 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55806 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56426 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56402 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55926 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56044 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55970 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56042 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56002 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56182 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56246 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56066 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56466 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56476 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56102 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56166 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56050 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:56168 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:55974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:12:58 [loggers.py:310] Engine 000: Avg prompt throughput: 6757.8 tokens/s, Avg generation throughput: 5180.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:12:58 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.69, Accepted throughput: 3271.45 tokens/s, Drafted throughput: 9660.77 tokens/s, Accepted: 32717 tokens, Drafted: 96615 tokens, Per-position acceptance rate: 0.609, 0.411, 0.296, 0.217, 0.161, Avg Draft acceptance rate: 33.9%
+(APIServer pid=288061) INFO:     127.0.0.1:53560 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53588 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53594 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53616 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53622 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53628 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53638 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53644 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53650 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53686 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53702 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53708 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53720 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53730 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53740 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53754 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53756 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53764 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53770 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53772 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53778 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53808 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53822 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53834 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53850 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53854 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53858 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53874 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53892 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53916 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53934 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53954 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53976 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53988 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53998 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54010 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54026 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54036 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54052 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54068 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54096 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54106 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54122 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54152 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:13:08 [loggers.py:310] Engine 000: Avg prompt throughput: 6552.1 tokens/s, Avg generation throughput: 1814.8 tokens/s, Running: 64 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.9%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:13:08 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.65, Accepted throughput: 1312.49 tokens/s, Drafted throughput: 2480.10 tokens/s, Accepted: 13127 tokens, Drafted: 24805 tokens, Per-position acceptance rate: 0.754, 0.620, 0.532, 0.386, 0.354, Avg Draft acceptance rate: 52.9%
+(APIServer pid=288061) INFO:     127.0.0.1:53588 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53764 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53638 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53834 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53730 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53822 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53874 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53772 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53988 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53560 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53628 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53686 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53720 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53594 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53644 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53858 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53916 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53892 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54026 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53934 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53998 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54010 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54068 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53754 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53616 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53622 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53708 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53740 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53770 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53778 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53854 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53808 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53756 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53954 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54036 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54152 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54122 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54106 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53850 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53976 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54096 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53702 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53650 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54052 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53588 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53764 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53740 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54122 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53588 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53730 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53808 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54010 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53954 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53834 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53650 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53858 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53628 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53822 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53916 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53850 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53854 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53976 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53594 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53572 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54036 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53702 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53874 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53772 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53998 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53686 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53778 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53622 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53892 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53720 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54152 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54052 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53756 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53764 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53754 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53616 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53934 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53918 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53880 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54026 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53770 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53788 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54068 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53988 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53708 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54106 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53560 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53638 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53644 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53740 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:54096 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53850 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:53886 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:13:18 [loggers.py:310] Engine 000: Avg prompt throughput: 13107.4 tokens/s, Avg generation throughput: 8015.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO 12-12 13:13:18 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.91, Accepted throughput: 5284.95 tokens/s, Drafted throughput: 13799.13 tokens/s, Accepted: 52849 tokens, Drafted: 137990 tokens, Per-position acceptance rate: 0.641, 0.461, 0.346, 0.263, 0.204, Avg Draft acceptance rate: 38.3%
+(APIServer pid=288061) INFO 12-12 13:13:28 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=288061) INFO:     127.0.0.1:43080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43096 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43098 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43142 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43154 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43160 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43190 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43206 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43218 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43246 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43272 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43280 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43284 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43294 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43302 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43338 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43348 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43360 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43364 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43368 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43388 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43396 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43248 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43098 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43190 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43096 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43294 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43154 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43246 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43272 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43284 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43348 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43218 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43142 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43368 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43206 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43338 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43302 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43396 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43160 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43388 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43364 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43360 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43280 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43368 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43098 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43190 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43272 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43302 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43218 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43364 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43396 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43206 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43280 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43160 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43284 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43142 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43360 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43338 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43294 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43388 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43368 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43348 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43302 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO:     127.0.0.1:43364 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=288061) INFO 12-12 13:13:37 [launcher.py:112] [shutdown] API server: shutdown triggered
+(APIServer pid=288061) INFO 12-12 13:13:37 [launcher.py:128] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=288061) INFO 12-12 13:13:37 [core_client.py:686] [shutdown] MPClient: start timeout=0s
+(APIServer pid=288061) INFO 12-12 13:13:37 [core_client.py:688] [shutdown] MPClient: stopping engine manager
+(APIServer pid=288061) INFO 12-12 13:13:37 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=288061) WARNING 12-12 13:13:37 [utils.py:632] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=288061) WARNING 12-12 13:13:37 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore pid 288454
+(EngineCore pid=288454) INFO 12-12 13:13:37 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=288454) INFO 12-12 13:13:37 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=288454) INFO 12-12 13:13:37 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=288454) INFO 12-12 13:13:37 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+(Worker_TP0 pid=288769) INFO 12-12 13:13:37 [multiproc_executor.py:804] Parent process exited, terminating worker queues
+(EngineCore pid=288454) INFO 12-12 13:13:37 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=4
+(APIServer pid=288061) INFO 12-12 13:13:37 [core_client.py:690] [shutdown] MPClient: engine manager stopped
+(APIServer pid=288061) INFO 12-12 13:13:37 [core_client.py:691] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=288061) INFO 12-12 13:13:37 [core_client.py:693] [shutdown] MPClient: complete
+(APIServer pid=288061) INFO 12-12 13:13:37 [launcher.py:137] [shutdown] API server: engine client stopped
+(APIServer pid=288061) INFO 12-12 13:13:37 [launcher.py:140] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=288061) INFO 12-12 13:13:37 [launcher.py:161] [shutdown] API server: shutting down FastAPI HTTP server
+(APIServer pid=288061) INFO:     Shutting down
+(APIServer pid=288061) INFO:     Waiting for application shutdown.
+(APIServer pid=288061) INFO:     Application shutdown complete.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
