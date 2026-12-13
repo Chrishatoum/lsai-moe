@@ -1,0 +1,10 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+wrote /iopsstor/scratch/cscs/course_00674/gmodels/g4 {'num_experts': 32, 'num_experts_per_tok': 4, 'moe_intermediate_size': 2048, 'num_hidden_layers': 16}
+sweep model=g4 levers=[cudagraph,uniform,gpu1 cudagraph,uniform,dp,ep] concs=[8] waves=2 reps=1 in=1024 out=64 data=random tag=SMOKE
+15:38:09 start cudagraph,uniform,gpu1: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random CUDA_VISIBLE_DEVICES=0 vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1216 --port 8000 --load-format dummy --tensor-parallel-size 1 --no-enable-prefix-caching --served-model-name g4
+15:39:15 server up=1 after 66s
+15:39:15 cudagraph,uniform,gpu1 conc=2 rep=1 -> results/logs/serve-4173472_cudagraph+uniform+gpu1_c2_r1.out
+15:39:29 start cudagraph,uniform,dp,ep: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1216 --port 8000 --load-format dummy --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --served-model-name g4
+15:41:29 server up=1 after 120s
+15:41:30 cudagraph,uniform,dp,ep conc=8 rep=1 -> results/logs/serve-4173472_cudagraph+uniform+dp+ep_c8_r1.out
+15:41:46 done, 2 points run

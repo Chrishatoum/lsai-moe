@@ -1,0 +1,178 @@
+W1213 16:24:42.301000 114001 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 16:24:42.302000 114001 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 16:24:42.302000 114001 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+WARNING 12-13 16:24:54 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 12-13 16:24:54 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+WARNING 12-13 16:24:54 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_IMG
+ERROR 12-13 16:25:00 [registry.py:1045] Error in inspecting model architecture 'Qwen3MoeForCausalLM'
+ERROR 12-13 16:25:00 [registry.py:1045] Traceback (most recent call last):
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/registry.py", line 1480, in _run_in_subprocess
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+ERROR 12-13 16:25:00 [registry.py:1045] subprocess.CalledProcessError: Command '['/usr/bin/python', '-m', 'vllm.model_executor.models.registry']' died with <Signals.SIGBUS: 7>.
+ERROR 12-13 16:25:00 [registry.py:1045] 
+ERROR 12-13 16:25:00 [registry.py:1045] The above exception was the direct cause of the following exception:
+ERROR 12-13 16:25:00 [registry.py:1045] 
+ERROR 12-13 16:25:00 [registry.py:1045] Traceback (most recent call last):
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/registry.py", line 1043, in _try_inspect_model_cls
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/logging_utils/log_time.py", line 21, in _wrapper
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/registry.py", line 1004, in inspect_model_cls
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/registry.py", line 1483, in _run_in_subprocess
+ERROR 12-13 16:25:00 [registry.py:1045] RuntimeError: Error raised in subprocess:
+ERROR 12-13 16:25:00 [registry.py:1045] W1213 16:24:57.205000 114335 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+ERROR 12-13 16:25:00 [registry.py:1045] W1213 16:24:57.206000 114335 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+ERROR 12-13 16:25:00 [registry.py:1045] W1213 16:24:57.206000 114335 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+ERROR 12-13 16:25:00 [registry.py:1045] Traceback (most recent call last):
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen runpy>", line 189, in _run_module_as_main
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen runpy>", line 112, in _get_module_details
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/__init__.py", line 4, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/interfaces.py", line 30, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/transformers/__init__.py", line 30, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/transformers/dependency_versions_check.py", line 16, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/__init__.py", line 22, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/auto_docstring.py", line 33, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 38, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/import_utils.py", line 47, in <module>
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 947, in packages_distributions
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 953, in _top_level_declared
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 819, in read_text
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+ERROR 12-13 16:25:00 [registry.py:1045] OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/ijson-3.5.1.dist-info/top_level.txt'
+ERROR 12-13 16:25:00 [registry.py:1045] Exception ignored in atexit callback: <function dump_compile_times at 0x40015e1aade0>
+ERROR 12-13 16:25:00 [registry.py:1045] Traceback (most recent call last):
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 925, in dump_compile_times
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 911, in compile_times
+ERROR 12-13 16:25:00 [registry.py:1045]   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 249, in tabulate
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+ERROR 12-13 16:25:00 [registry.py:1045]   File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+ERROR 12-13 16:25:00 [registry.py:1045] OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/tabulate/__init__.py'
+ERROR 12-13 16:25:00 [registry.py:1045] 
+Traceback (most recent call last):
+  File "/usr/local/bin/vllm", line 6, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/main.py", line 97, in main
+  File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 146, in cmd
+  File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 184, in run_headless
+  File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 1929, in create_engine_config
+  File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 1686, in create_model_config
+  File "/usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig
+  Value error, Model architectures ['Qwen3MoeForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error
+Exception ignored in atexit callback: <function dump_compile_times at 0x400150fdef20>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 925, in dump_compile_times
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 911, in compile_times
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 249, in tabulate
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/tabulate/__init__.py'
+/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 146, in cmd
+  File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 184, in run_headless
+  File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 1929, in create_engine_config
+  File "/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py", line 1686, in create_model_config
+  File "/usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig
+  Value error, Model architectures ['Qwen3MoeForCausalLM'] failed to be inspected. Please check the logs for more details. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error
+Exception ignored in atexit callback: <function dump_compile_times at 0x40015feaef20>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 925, in dump_compile_times
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 911, in compile_times
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 249, in tabulate
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.12/dist-packages/tabulate/__init__.py'
+1] typ='value' is deprecated, use typ='constant' instead
+W1213 16:18:45.092000 283312 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 16:18:45.092000 283313 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 16:18:45.093000 283312 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 16:18:45.093000 283313 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+parallel_state.py:1640] world_size=8 rank=4 local_rank=0 distributed_init_method=tcp://nid007617:43819 backend=nccl
+(Worker pid=18545) INFO 12-13 16:10:31 [parallel_state.py:1640] world_size=8 rank=7 local_rank=3 distributed_init_method=tcp://nid007617:43819 backend=nccl
+(Worker pid=18547) INFO 12-13 16:10:31 [parallel_state.py:1640] world_size=8 rank=5 local_rank=1 distributed_init_method=tcp://nid007617:43819 backend=nccl
+(Worker pid=18544) INFO 12-13 16:10:31 [parallel_state.py:1640] world_size=8 rank=6 local_rank=2 distributed_init_method=tcp://nid007617:43819 backend=nccl
+(Worker pid=18546) INFO 12-13 16:11:00 [parallel_state.py:1977] rank 4 in world size 8 is assigned as DP rank 4, PP rank 0, PCP rank 0, TP rank 0, EP rank 4, EPLB rank N/A
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:01 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:01 [flash_attn.py:789] Using FlashAttention version 3
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:01 [expert_map_manager.py:245] [EP Rank 4/8] Expert parallelism is enabled. Expert placement strategy: linear. Local/global number of experts: 1/8. Experts local to global index map: 0->4.
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:01 [unquantized.py:304] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON', 'BATCHED_TRITON', 'FlashInfer TRTLLM', 'FlashInfer CUTLASS'].
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:01 [unquantized.py:383] Using MoEPrepareAndFinalizeNaiveDPEPModular
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:01 [unquantized.py:384] Using TritonExperts MoE backend
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:02 [gpu_model_runner.py:5405] Model loading took 3.17 GiB memory and 0.374680 seconds
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:02 [dp_utils.py:28] Using CPU all reduce to synchronize DP padding between ranks.
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:06 [backends.py:1094] Using cache directory: /tmp/vllm-4173533/torch_compile_cache/84499000b1/rank_0_4/backbone for vLLM's torch.compile
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:06 [backends.py:1155] Dynamo bytecode transform time: 2.62 s
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:12 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 5.59 s
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:14 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3787837 bytes total
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:14 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3787835 bytes total
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:14 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3787849 bytes total
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:14 [decorators.py:708] saved AOT compiled function to /tmp/vllm-4173533/torch_compile_cache/torch_aot_compile/94abc0545fd19475d9f9e7e8b93e6431bfda7abbde626f5ade83c5b50a7467b7/rank_0_4/model
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:14 [monitor.py:53] torch.compile took 10.35 s in total
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:14 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3787835 bytes total
+(Worker_DP4_EP4 pid=18546) WARNING 12-13 16:11:14 [routing_simulator_router.py:292] Simulating MoE routing using a uniform_random strategy. This should only be used for performance testing. Model outputs will not be valid.
+(Worker_DP4_EP4 pid=18546) WARNING 12-13 16:11:15 [fused_moe.py:1161] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=1,N=8192,device_name=NVIDIA_GH200_120GB.json
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:15 [monitor.py:81] Initial profiling/warmup run took 1.01 s
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:21 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:21 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:21 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:21 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:22 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:22 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP7 pid=17267) INFO 12-13 16:11:22 [kv_cache_utils.py:2235] GPU KV cache size: 638,224 tokens
+(EngineCore_DP7 pid=17267) INFO 12-13 16:11:22 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 383.55x
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:22 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:22 [gpu_worker.py:563] Available KV cache memory: 77.89 GiB
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:22 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP4 pid=17264) INFO 12-13 16:11:22 [kv_cache_utils.py:2235] GPU KV cache size: 638,096 tokens
+(EngineCore_DP4 pid=17264) INFO 12-13 16:11:22 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 383.47x
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:22 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:22 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP6 pid=17266) INFO 12-13 16:11:22 [kv_cache_utils.py:2235] GPU KV cache size: 638,224 tokens
+(EngineCore_DP6 pid=17266) INFO 12-13 16:11:22 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 383.55x
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:22 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:22 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP5 pid=17265) INFO 12-13 16:11:22 [kv_cache_utils.py:2235] GPU KV cache size: 638,096 tokens
+(EngineCore_DP5 pid=17265) INFO 12-13 16:11:22 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 383.47x
+(Worker_DP7_EP7 pid=18545) 2026-12-13 16:11:23,984 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP6_EP6 pid=18544) 2026-12-13 16:11:23,984 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP4_EP4 pid=18546) 2026-12-13 16:11:23,984 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP5_EP5 pid=18547) 2026-12-13 16:11:23,984 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP6_EP6 pid=18544) 2026-12-13 16:11:24,008 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP7_EP7 pid=18545) 2026-12-13 16:11:24,010 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP4_EP4 pid=18546) 2026-12-13 16:11:24,010 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP5_EP5 pid=18547) 2026-12-13 16:11:24,011 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:24 [gpu_model_runner.py:6867] Rank 0: Torch profiler disabled for CUDA graph capture
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:31 [gpu_model_runner.py:6913] Graph capturing finished in 8 secs, took 0.55 GiB
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:31 [gpu_worker.py:726] CUDA graph pool memory: 0.55 GiB (actual), 0.37 GiB (estimated), difference: 0.18 GiB (33.1%).
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:31 [gpu_worker.py:789] Free memory on device (92.51/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 7.07 GiB for consumed memory (weights + non-torch), 2.44 GiB for peak activation, and 0.55 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=82884483482` (77.19 GiB) to fit into requested memory, or `--kv-cache-memory=88370200576` (82.3 GiB) to fully utilize gpu memory. Current kv cache memory in use is 77.89 GiB.
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:31 [gpu_worker.py:726] CUDA graph pool memory: 0.55 GiB (actual), 0.37 GiB (estimated), difference: 0.18 GiB (33.1%).
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:31 [gpu_worker.py:789] Free memory on device (92.51/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 7.05 GiB for consumed memory (weights + non-torch), 2.44 GiB for peak activation, and 0.55 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=82901260698` (77.21 GiB) to fit into requested memory, or `--kv-cache-memory=88385798144` (82.32 GiB) to fully utilize gpu memory. Current kv cache memory in use is 77.91 GiB.
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:31 [gpu_worker.py:726] CUDA graph pool memory: 0.55 GiB (actual), 0.37 GiB (estimated), difference: 0.18 GiB (33.1%).
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:31 [gpu_worker.py:789] Free memory on device (92.51/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 7.05 GiB for consumed memory (weights + non-torch), 2.44 GiB for peak activation, and 0.55 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=82901260698` (77.21 GiB) to fit into requested memory, or `--kv-cache-memory=88385732608` (82.32 GiB) to fully utilize gpu memory. Current kv cache memory in use is 77.91 GiB.
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:31 [gpu_worker.py:726] CUDA graph pool memory: 0.55 GiB (actual), 0.37 GiB (estimated), difference: 0.18 GiB (33.1%).
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:31 [gpu_worker.py:789] Free memory on device (92.51/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 7.07 GiB for consumed memory (weights + non-torch), 2.44 GiB for peak activation, and 0.55 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=82884483482` (77.19 GiB) to fit into requested memory, or `--kv-cache-memory=88369217536` (82.3 GiB) to fully utilize gpu memory. Current kv cache memory in use is 77.89 GiB.
+(Worker_DP4_EP4 pid=18546) INFO 12-13 16:11:32 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_DP7_EP7 pid=18545) INFO 12-13 16:11:32 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_DP6_EP6 pid=18544) INFO 12-13 16:11:32 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_DP5_EP5 pid=18547) INFO 12-13 16:11:32 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore_DP5 pid=17265) INFO 12-13 16:11:33 [core.py:348] init engine (profile, create kv cache, warmup model) took 30.99 s (compilation: 10.33 s)
+(EngineCore_DP6 pid=17266) INFO 12-13 16:11:33 [core.py:348] init engine (profile, create kv cache, warmup model) took 30.99 s (compilation: 10.39 s)
+(EngineCore_DP7 pid=17267) INFO 12-13 16:11:33 [core.py:348] init engine (profile, create kv cache, warmup model) took 31.00 s (compilation: 10.17 s)
+(EngineCore_DP4 pid=17264) INFO 12-13 16:11:33 [core.py:348] init engine (profile, create kv cache, warmup model) took 31.00 s (compilation: 10.35 s)
+(EngineCore_DP7 pid=17267) INFO 12-13 16:11:34 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP6 pid=17266) INFO 12-13 16:11:34 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP4 pid=17264) INFO 12-13 16:11:34 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP5 pid=17265) INFO 12-13 16:11:34 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(Worker_DP4_EP4 pid=18546) WARNING 12-13 16:11:53 [jit_monitor.py:135] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
