@@ -1,0 +1,57 @@
+sweep model=Qwen/Qwen3-235B-A22B-FP8 levers=[cudagraph cudagraph,fp8kv cudagraph,fp8kv,moecfgh200 cudagraph,ep baseline] concs=[32 256 512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-235B-A22B-FP8-1024.jsonl: 758 prompts of 1024 tokens
+11:20:34 start cudagraph:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:25:25 server up=1 after 291s
+11:25:26 cudagraph conc=32 rep=1 -> results/logs/serve-4171842_cudagraph_c32_r1.out
+[2026-12-13T11:25:45.225] error: *** STEP 4171842.0 ON nid006837 CANCELLED AT 2026-12-13T11:25:45 DUE to SIGNAL Terminated ***
+srun: error: nid006837: task 0: Terminated
+srun: Terminating StepId=4171842.0
+srun: Force Terminated StepId=4171842.0
+sweep model=Qwen/Qwen3-235B-A22B-FP8 levers=[cudagraph cudagraph,fp8kv cudagraph,fp8kv,moecfgh200 cudagraph,ep baseline] concs=[32 256 512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-235B-A22B-FP8-1024.jsonl: 758 prompts of 1024 tokens
+11:29:01 start cudagraph:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:34:38 server up=1 after 337s
+11:34:39 cudagraph conc=32 rep=1 -> results/logs/serve-4171842_cudagraph_c32_r1.out
+11:35:25 cudagraph conc=32 rep=2 -> results/logs/serve-4171842_cudagraph_c32_r2.out
+11:35:59 cudagraph conc=256 rep=1 -> results/logs/serve-4171842_cudagraph_c256_r1.out
+11:37:44 cudagraph conc=256 rep=2 -> results/logs/serve-4171842_cudagraph_c256_r2.out
+11:38:59 cudagraph conc=512 rep=1 -> results/logs/serve-4171842_cudagraph_c512_r1.out
+11:42:11 cudagraph conc=512 rep=2 -> results/logs/serve-4171842_cudagraph_c512_r2.out
+11:44:25 start cudagraph,fp8kv:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:49:51 server up=1 after 326s
+11:49:52 cudagraph,fp8kv conc=32 rep=1 -> results/logs/serve-4171842_cudagraph+fp8kv_c32_r1.out
+11:50:37 cudagraph,fp8kv conc=32 rep=2 -> results/logs/serve-4171842_cudagraph+fp8kv_c32_r2.out
+11:51:12 cudagraph,fp8kv conc=256 rep=1 -> results/logs/serve-4171842_cudagraph+fp8kv_c256_r1.out
+11:52:55 cudagraph,fp8kv conc=256 rep=2 -> results/logs/serve-4171842_cudagraph+fp8kv_c256_r2.out
+11:54:08 cudagraph,fp8kv conc=512 rep=1 -> results/logs/serve-4171842_cudagraph+fp8kv_c512_r1.out
+11:56:45 cudagraph,fp8kv conc=512 rep=2 -> results/logs/serve-4171842_cudagraph+fp8kv_c512_r2.out
+11:58:37 start cudagraph,fp8kv,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+12:02:58 server up=1 after 261s
+12:02:59 cudagraph,fp8kv,moecfgh200 conc=32 rep=1 -> results/logs/serve-4171842_cudagraph+fp8kv+moecfgh200_c32_r1.out
+12:03:47 cudagraph,fp8kv,moecfgh200 conc=32 rep=2 -> results/logs/serve-4171842_cudagraph+fp8kv+moecfgh200_c32_r2.out
+12:04:24 cudagraph,fp8kv,moecfgh200 conc=256 rep=1 -> results/logs/serve-4171842_cudagraph+fp8kv+moecfgh200_c256_r1.out
+12:06:06 cudagraph,fp8kv,moecfgh200 conc=256 rep=2 -> results/logs/serve-4171842_cudagraph+fp8kv+moecfgh200_c256_r2.out
+12:07:20 cudagraph,fp8kv,moecfgh200 conc=512 rep=1 -> results/logs/serve-4171842_cudagraph+fp8kv+moecfgh200_c512_r1.out
+12:09:56 cudagraph,fp8kv,moecfgh200 conc=512 rep=2 -> results/logs/serve-4171842_cudagraph+fp8kv+moecfgh200_c512_r2.out
+12:11:48 start cudagraph,ep:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+12:16:09 server up=1 after 261s
+12:16:10 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4171842_cudagraph+ep_c32_r1.out
+12:16:57 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4171842_cudagraph+ep_c32_r2.out
+12:17:33 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4171842_cudagraph+ep_c256_r1.out
+12:19:19 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4171842_cudagraph+ep_c256_r2.out
+12:20:36 cudagraph,ep conc=512 rep=1 -> results/logs/serve-4171842_cudagraph+ep_c512_r1.out
+12:23:48 cudagraph,ep conc=512 rep=2 -> results/logs/serve-4171842_cudagraph+ep_c512_r2.out
+12:26:03 start baseline:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 512
+12:29:49 server up=1 after 226s
+12:29:56 baseline conc=32 rep=1 -> results/logs/serve-4171842_baseline_c32_r1.out
+12:33:11 baseline conc=32 rep=2 -> results/logs/serve-4171842_baseline_c32_r2.out
+12:35:17 baseline conc=256 rep=1 -> results/logs/serve-4171842_baseline_c256_r1.out
+12:38:54 baseline conc=256 rep=2 -> results/logs/serve-4171842_baseline_c256_r2.out
+[2026-12-13T12:39:56.429] error: *** STEP 4171842.0 ON nid007535 CANCELLED AT 2026-12-13T12:39:56 DUE to SIGNAL Terminated ***
+srun: error: nid007535: task 0: Terminated
+srun: Terminating StepId=4171842.0
+srun: Force Terminated StepId=4171842.0

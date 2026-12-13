@@ -1,0 +1,33 @@
+11:19:28 tune shapes=[2,14336,4096,2] out=results/moe_tune smoke=0
+W1213 11:19:41.485000 130741 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:19:41.486000 130741 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:19:41.486000 130741 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 11:19:41.510000 130740 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:19:41.510000 130738 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:19:41.510000 130739 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:19:41.511000 130738 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:19:41.511000 130740 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:19:41.511000 130740 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 11:19:41.511000 130738 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 11:19:41.511000 130739 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:19:41.511000 130739 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[2026-12-13T11:25:40.241] error: *** STEP 4171836.0 ON nid007027 CANCELLED AT 2026-12-13T11:25:40 DUE to SIGNAL Terminated ***
+srun: error: nid007027: task 0: Terminated
+srun: Terminating StepId=4171836.0
+srun: Force Terminated StepId=4171836.0
+11:28:39 tune shapes=[2,14336,4096,2] out=results/moe_tune smoke=0
+W1213 11:28:51.669000 155749 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:28:51.669000 155749 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:28:51.669000 155749 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 11:28:51.698000 155752 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:28:51.698000 155752 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:28:51.699000 155752 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 11:28:51.712000 155751 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:28:51.712000 155750 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1213 11:28:51.712000 155751 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:28:51.712000 155750 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1213 11:28:51.713000 155751 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1213 11:28:51.713000 155750 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-13T12:28:34.029] error: *** STEP 4171836.0 ON nid007339 CANCELLED AT 2026-12-13T12:28:34 DUE TO TIME LIMIT ***
+[2026-12-13T12:28:34.029] error: *** JOB 4171836 ON nid007339 CANCELLED AT 2026-12-13T12:28:34 DUE TO TIME LIMIT ***
