@@ -93,7 +93,7 @@ def summarize(job, attempt, tp, root=Path("results")):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tp", type=int, choices=[1])
+    parser.add_argument("tp", type=int, choices=[1, 2])
     parser.add_argument("job")
     parser.add_argument("--attempt", type=int, default=0)
     parser.add_argument("--run", type=Path, metavar="TEMP_DIR", help="run benchmarks before summarizing")

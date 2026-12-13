@@ -152,9 +152,11 @@ attributing a missing measurement to model fit.
 ### Qwen3 FP8 weights per copy
 
 With the same corpus, EDF and log directory, submit
-`sbatch bench/serve/tp/fp8_tp1.sbatch` for TP1.
+`sbatch bench/serve/tp/fp8_tp1.sbatch` for TP1 and
+`sbatch bench/serve/tp/fp8_tp2.sbatch` for TP2.
 The released `Qwen/Qwen3-30B-A3B-FP8` checkpoint uses 128-wide blocks.
-TP1 keeps the full 768-wide experts. The job stages the checkpoint in the
+TP1 keeps the full 768-wide experts and TP2 splits each into two 384-wide
+slices. Both widths are multiples of 128. Each job stages the checkpoint in the
 shared Hugging Face cache before timing and reruns the BF16 control on the
 same node. It uses the distinct workload above, the base tokenizer, CUDA
 graphs, default KV precision and no expert parallelism or prefix caching.
