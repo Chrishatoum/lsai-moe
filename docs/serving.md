@@ -676,6 +676,14 @@ Tokens/s per GPU at 128 requests per GPU, means of 3 repeats (repeats within 6% 
 | g4 | TBD | TBD | TBD | TBD |
 | g16 | TBD | TBD | TBD | TBD |
 
+**Prediction for the EP load imbalance, written down on 13 Dec 2026 before the run.** The imbalance explanation above was fitted after the fact, so we test it at loads it has not seen: g1, g2 and g16 on 1 node at 32 and 256 requests per GPU. The simulated extra load on the busiest GPU is 18.5, 12.6 and 4.4% at 32 per GPU and 6.7, 4.4 and 1.6% at 256. With the same factor of three quarters, EP should lose against sliced experts **about 14, 9 and 3% at 32 per GPU, and 5, 3 and 1% at 256**: larger for coarser experts at every load, and smaller as the load grows. The same jobs repeat the 128-per-GPU points, and g2 and g16 are measured again on 2 nodes, to see how much of the spread in the extra time per step (7.2–8.5 ms) is node-to-node noise.
+
+| Model | EP against sliced, 32 per GPU (predicted) | 128 per GPU, repeat (first run) | 256 per GPU (predicted) | 1 GPU at 32 and 256 per GPU | Extra ms on 2 nodes, repeat (first run) | Job |
+|---|---|---|---|---|---|---|
+| g1 | TBD (−14%) | TBD (−7%) | TBD (−5%) | TBD | – (7.3) | TBD |
+| g2 | TBD (−9%) | TBD (−4%) | TBD (−3%) | TBD | TBD (8.5) | TBD |
+| g16 | TBD (−3%) | TBD (+1%) | TBD (−1%) | TBD | TBD (8.0) | TBD |
+
 ## Unoptimised and best numbers
 
 ### Final numbers
