@@ -18,7 +18,7 @@ stop_server() {
   done
 }
 
-header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$((GPUS * NODES)) nodes=$NODES in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA ckpt=$CKPT"; }
+header() { echo "$TAG kind=serve model=$SMODEL lever=$LEVER gpus=$NG nodes=$NODES in=$IN out=$OUT n=$2 rate=inf conc=$1 rep=$3 data=$DATA ckpt=$CKPT"; }
 
 BPATH=$PYTHONPATH
 DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
@@ -38,7 +38,8 @@ MAXC=$(echo $CONCS | tr ' ' '\n' | sort -n | tail -1)
 
 for LEVER in $LEVERS; do
   FLAGS=(--max-model-len $((IN + OUT + 128)) --port $PORT)
-  EAGER=1; PREFIX=0; CKPT=$SMODEL; TP=$GPUS; DP=1; SENV=(); PATCHES=; MOECFG=
+  EAGER=1; PREFIX=0; CKPT=${GPATH:-$SMODEL}; TP=$GPUS; DP=1; SENV=(); PATCHES=; MOECFG=; NG=$((GPUS * NODES))
+  [ -n "$GPATH" ] && FLAGS+=(--load-format dummy)  # g1..g16 granularity models: random weights
   for l in ${LEVER//,/ }; do
     case $l in
       baseline) ;;
@@ -52,7 +53,8 @@ for LEVER in $LEVERS; do
       attn*) FLAGS+=(--attention-backend ${l#attn}) ;;
       rr) FLAGS+=(--expert-placement-strategy round_robin) ;;
       cg[0-9]*) FLAGS+=(--max-cudagraph-capture-size ${l#cg}) ;;
-      dp) DP=$((GPUS * NODES)); TP=1 ;;  # one engine per GPU; with ep the experts are shared through an all-to-all
+      dp) DP=$((GPUS * NODES)); TP=1 ;;  # one engine per GPU for attention; the MoE layers exchange tokens (all-gather + reduce-scatter)
+      gpu1) TP=1; NG=1; SENV+=(CUDA_VISIBLE_DEVICES=0) ;;  # one GPU, no communication; load scaled to a quarter
       uniform) SENV+=(VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random) ;;  # router replaced by uniform random experts
       pbal) PATCHES+=,bal; SENV+=(MOE_LOAD_DUMP=results/logs/load-${JOB}_${LEVER//,/+}.jsonl) ;;
       place*) PATCHES+=,place; SENV+=(MOE_EXPERT_MAP=results/placement/${SMODEL##*/}-${l#place}.json) ;;
@@ -71,7 +73,7 @@ for LEVER in $LEVERS; do
   [ $MAXC -gt 256 ] && FLAGS+=(--max-num-seqs $MAXC)
   [ -n "$PATCHES" ] && SENV+=(PYTHONPATH=$REPO/bench/serve/overlay${PYTHONPATH:+:$PYTHONPATH} MOE_PATCHES=${PATCHES#,})  # our vLLM plugin
   base=results/logs/serve-${JOB}_${LEVER//,/+}; todo=0
-  for C in $CONCS; do for R in $(seq $REPS); do done_ ${base}_c${C}_r$R.out || todo=1; done; done
+  for C in $CONCS; do C=$((C * NG / (GPUS * NODES))); for R in $(seq $REPS); do done_ ${base}_c${C}_r$R.out || todo=1; done; done
   [ $todo = 0 ] && { echo "$(date +%T) $LEVER already done"; continue; }
 
   slog=results/logs/vllm-server-${JOB}_${LEVER//,/+}.log
@@ -111,6 +113,7 @@ for LEVER in $LEVERS; do
       > results/logs/gpu-${JOB}_${LEVER//,/+}.csv 2> /dev/null &
     SMI=$!; FRESH=1
     for C in $CONCS; do
+      C=$((C * NG / (GPUS * NODES)))  # same requests per GPU for the one-GPU control
       for R in $(seq $REPS); do
         out=${base}_c${C}_r$R.out
         done_ $out && continue
@@ -119,7 +122,7 @@ for LEVER in $LEVERS; do
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R
-          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" --port $PORT "${DSET[@]}" \
+          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" ${GPATH:+--tokenizer $GPATH} --port $PORT "${DSET[@]}" \
             --num-prompts $N --request-rate inf \
             --max-concurrency $C --num-warmups $W --seed $R \
             --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos

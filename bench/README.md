@@ -61,6 +61,7 @@ Workload via env: `IN`, `OUT`, `N`, `RATE` (default 1024/512/512/inf). FP8 or MX
 bench/submit.sh sweep HF_MODEL ["LEVER LEVER ..."] [TIME]
 SMOKE=1 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "baseline ep"        # short check on debug, not parsed
 NODES=2 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph,dp,ep" 00:40:00  # 8 engines over 2 nodes, EP all-to-all over Slingshot (dp levers only)
+bench/submit.sh sweep g4 "cudagraph,uniform,gpu1 cudagraph,uniform,dp,ep"     # training granularity models g1..g16 (bench/serve/gmodel.py), random weights
 sbatch bench/serve/download.sbatch Qwen/Qwen3-235B-A22B-FP8                     # large checkpoints (239 GB): download first, in a job
 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "" 00:45:00                  # baseline, ep, cudagraph, cudagraph,ep
 bench/submit.sh sweep mistralai/Mixtral-8x7B-v0.1 "" 01:20:00
@@ -85,7 +86,8 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | rr | with `ep`: `--expert-placement-strategy round_robin`. In vLLM 0.27.1 it falls back to contiguous blocks for models without expert groups (all three of ours), so it measures plain EP; use `placerr` |
 | ebal | with `ep`: log vLLM's `balancedness` every 50 steps in the server log, experts never moved. As coded in 0.27.1 it is each GPU's mean load over the MoE layers divided by its load in its busiest layer, summed over GPUs: 1.0 only if every layer splits the tokens the same way |
 | cg`N` | CUDA graphs captured up to batch `N` (`--max-cudagraph-capture-size`; default 512, larger batches run without graphs) |
-| dp | one engine per GPU (`--data-parallel-size 4 --tensor-parallel-size 1`) behind one port; with `ep` the experts are spread over the GPUs and tokens are exchanged in every MoE layer |
+| dp | one engine per GPU for attention (`--data-parallel-size 4 --tensor-parallel-size 1`) behind one port; the MoE layers stay shared: experts sliced as in TP, or placed whole with `ep`, tokens exchanged (all-gather + reduce-scatter) in every MoE layer. Not a full copy per GPU |
+| gpu1 | one GPU only (TP=1), no communication; requests at once scaled to a quarter so the load per GPU matches |
 | pbal | with `ep,ebal`: our plugin logs per-layer balancedness (`EPLB[fixed]` lines) and dumps per-layer, per-expert load to `results/logs/load-<job>_<lever>.jsonl` |
 | place`NAME` | with `ep`: experts placed on GPUs from `results/placement/<model>-NAME.json` by our plugin (`placerr`: true round-robin; `placegreedy`: balanced on measured load) |
 | fp8tp | FP8 weights under TP=4 through our plugin (block scales refined from 128 to 64, backported from vLLM main), with `--moe-backend triton` |

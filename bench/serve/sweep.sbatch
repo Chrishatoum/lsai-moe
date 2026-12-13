@@ -24,7 +24,7 @@ case $SMODEL in
 esac
 for l in ${LEVERS//,/ }; do
   case $l in
-    baseline|cudagraph|ep|fp8kv|prefix|chunk[0-9]*|attn[a-z]*|rr|ebal|eplb|dp|uniform|cg[0-9]*|pbal) ;;
+    baseline|cudagraph|ep|fp8kv|prefix|chunk[0-9]*|attn[a-z]*|rr|ebal|eplb|dp|uniform|cg[0-9]*|pbal|gpu1) ;;
     place*) [ -s results/placement/${SMODEL##*/}-${l#place}.json ] || { echo "no map results/placement/${SMODEL##*/}-${l#place}.json"; exit 1; } ;;
     moecfg*) [ -d results/moe_configs/${l#moecfg} ] || { echo "no folder results/moe_configs/${l#moecfg}"; exit 1; } ;;
     fp8tp) [ -n "$FP8W" ] || { echo "no FP8 checkpoint known for $SMODEL, set FP8W"; exit 1; } ;;
@@ -45,9 +45,14 @@ if [ $DATA = text ] && [ ! -s $TEXT ]; then
   done
   [ "$(wc -c < $TEXT)" -gt 3000000 ] || { echo "text download failed"; rm -f $TEXT; exit 1; }
 fi
+GPATH=
+if [[ $SMODEL =~ ^g[0-9]+$ ]]; then  # training granularity model, config written to scratch, random weights
+  GPATH=$SQ/gmodels/$SMODEL
+  srun -N1 -n1 --environment=vllm python3 bench/serve/gmodel.py $SMODEL $GPATH || exit 1
+fi
 echo "sweep model=$SMODEL levers=[$LEVERS] concs=[$CONCS] waves=$WAVES reps=$REPS in=$IN out=$OUT data=$DATA tag=$TAG"
 
-srun --environment=vllm /usr/bin/env REPO="$PWD" JOB=$SLURM_JOB_ID TAG=$TAG SMODEL="$SMODEL" LEVERS="$LEVERS" GPUS=$GPUS NODES=$NODES HEAD=$HEAD STOPDIR=$STOPDIR \
+srun --environment=vllm /usr/bin/env REPO="$PWD" JOB=$SLURM_JOB_ID TAG=$TAG SMODEL="$SMODEL" LEVERS="$LEVERS" GPUS=$GPUS NODES=$NODES HEAD=$HEAD STOPDIR=$STOPDIR GPATH=$GPATH \
   IN=$IN OUT=$OUT CONCS="$CONCS" WAVES=$WAVES REPS=$REPS DATA=$DATA TEXT=$TEXT FP8W=$FP8W INT4W=$INT4W \
   EPLB_STEPS=${EPLB_STEPS:-500} START_TIMEOUT=${START_TIMEOUT:-1500} BENCH_TIMEOUT=${BENCH_TIMEOUT:-600} \
   bash bench/serve/sweep.sh
