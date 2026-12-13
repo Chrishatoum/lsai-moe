@@ -87,8 +87,8 @@ def tp_ep():
 LEVERS = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,ep", "EP, BF16 weights"), ("cudagraph,ep,fp8w", "EP + FP8 weights"),
           ("cudagraph,ep,int4w", "EP + INT4 weights"), ("cudagraph,chunk2048", "prefill budget 2,048"), ("cudagraph,chunk32768", "prefill budget 32,768")]
 
-def levers(name, job, rows, title, sub="Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", concs=(32, 256), reps=2):
-    W, rh, y0, x00, pw, lo, hi, n = 860, 30, 132, 190, 290, -40, 10, len(rows)
+def levers(name, job, rows, title, sub="Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", concs=(32, 256), reps=2, hi=10):
+    W, rh, y0, x00, pw, lo, n = 860, 30, 132, 190, 290, -40, len(rows)
     b = legend([("faster", BLUE), ("slower", RED), ("within ±3%, the run-to-run noise", GREY)])
     for p, c in enumerate(concs):
         x0 = x00 + p * (pw + 50)
@@ -249,6 +249,18 @@ levers("serve_moecfg", "4143611", [("cudagraph,moecfgh200", "H200 kernel setting
 levers("serve_moecfg_mixtral", "4143612", [("cudagraph,moecfgh200", "H200 kernel settings"), ("cudagraph,fp8kv,moecfgh200", "H200 settings + FP8 KV cache")],
        "Mixtral-8x7B: vLLM's H200 MoE kernel settings gain 5% at 512 requests at once",
        "Against TP with CUDA graphs and vLLM's fallback MoE kernel settings, real-text prompts", (256, 512), 3)
+levers("serve_tuned", "4171837", [("cudagraph,moecfgh200", "H200 settings"), ("cudagraph,moecfggh200", "GH200-tuned settings"),
+       ("cudagraph,ep", "EP"), ("cudagraph,ep,moecfggh200", "EP, GH200-tuned settings")],
+       "Qwen3-30B-A3B: our GH200-tuned MoE kernel settings are slower than vLLM's fallback",
+       "Against TP with CUDA graphs and vLLM's fallback MoE kernel settings, real-text prompts", (256, 512), 3)
+levers("serve_tuned_mixtral", "4171841", [("cudagraph,moecfgh200", "H200 settings"), ("cudagraph,moecfggh200", "GH200-tuned settings"),
+       ("cudagraph,ep", "EP")],
+       "Mixtral-8x7B: the H200 settings gain 6%, our GH200-tuned ones lose 10% at 256",
+       "Against TP with CUDA graphs and vLLM's fallback MoE kernel settings, real-text prompts", (256, 512), 3)
+levers("serve_235b", "4171842", [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,fp8kv,moecfgh200", "FP8 KV cache + H200 settings"),
+       ("cudagraph,ep", "EP")],
+       "Qwen3-235B-A22B (FP8): the FP8 KV cache gains 24% at 512 requests at once",
+       "Each lever against TP=4 with CUDA graphs (vLLM's defaults), real-text prompts", (256, 512), 2, 30)
 levers("serve_gptoss_levers", "4113254", [("cudagraph,ep", "EP"), ("cudagraph,fp8kv", "FP8 KV cache")],
        "gpt-oss-120b: neither EP nor the FP8 KV cache helps",
        "Each lever on its own, on top of TP=4 with CUDA graphs, MXFP4 weights, real-text prompts", (256, 512), 3)

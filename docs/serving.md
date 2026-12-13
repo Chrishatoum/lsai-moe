@@ -43,8 +43,8 @@ All numbers are generated tokens/s per GPU from `vllm bench serve` (vLLM 0.27.1)
 | done | One engine per GPU at high load, both models | Qwen3: 4 copies +10% and 4 engines + EP +6% over TP at 512 requests at once; Mixtral 4 engines + EP −16% at every load |
 | done | EP over two nodes (8 engines, Slingshot) | against one node at the same load per engine: Qwen3 −53 to −60%, Mixtral −31 to −45% |
 | done | Final numbers in one job per model | Qwen3 5,133 (4 copies + FP8 KV cache, 512 at once), 2.2× unoptimised; Mixtral 3,105 (1,024 at once), 1.09× |
-| part | Larger model: Qwen3-235B-A22B (FP8, 239 GB) | loads with TP=4 in stock vLLM; 1,134 tokens/s per GPU at 512 at once with vLLM's defaults; other settings rerunning |
-| part | GH200 MoE kernel tuning | 3 of 4 shapes tuned (`results/moe_configs/gh200/`); runs with them to do |
+| done | Largest model: Qwen3-235B-A22B (FP8, 239 GB) | loads with TP=4 in stock vLLM; 1,389 tokens/s per GPU at 512 at once with the FP8 KV cache (+24%); EP and kernel settings change nothing |
+| done | GH200 MoE kernel tuning with vLLM's method | the tuned settings are 4–14% slower in serving than vLLM's fallback; the H200's gain Mixtral 6%. Not contributed upstream |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
@@ -221,8 +221,27 @@ Every server log for BF16 weights says `Using default MoE config. Performance mi
 
 - **Mixtral gains 5% at 512 requests at once and its time per token falls 7%.** With the FP8 KV cache it reaches 3,013 tokens/s per GPU, its best number so far (the FP8 KV cache alone gave 2,843 at 512 in job 4108485, a different node).
 - **Qwen3 gains nothing, and its repeats scatter**: 3,350 to 3,831 at 256 with the H200 settings against 3,863 to 3,928 with the fallback. No repeat was preempted and GPU power and use are the same. Qwen3's experts are small (192 columns per GPU under TP=4), so the kernel is short; likely it is more sensitive to block sizes chosen for another machine's timing (not checked).
-- So the settings matter, and the H200's are right for Mixtral's large experts and wrong for Qwen3's small ones. Settings tuned on the GH200 itself are the next step.
+- So the settings matter, and the H200's are right for Mixtral's large experts and wrong for Qwen3's small ones.
 - Generated text is the same as with the fallback settings.
+
+**Second test: tune on the GH200.** `bench/serve/tune_moe.py` times every setting in vLLM's search space (1,920 block sizes, warp and stage counts, of which 616 do not fit in shared memory) at 18 batch sizes with vLLM's own `benchmark_config`, the same measurement as vLLM's `benchmark_moe.py --tune`. It splits the settings over the 4 GPUs and saves after each one, so preempted jobs resume (job 4151946 and its resubmits, raw timings in `results/moe_tune/`). It took about 30 minutes per shape. The fastest setting per batch size went to `results/moe_configs/gh200/` (lever `moecfggh200`); the last shape (Mixtral EP) was not finished. Jobs 4171837 and 4171841, 3 repeats, all settings in the same job:
+
+![Qwen3: GH200-tuned MoE kernel settings](img/serve_tuned.svg)
+
+![Mixtral: GH200-tuned MoE kernel settings](img/serve_tuned_mixtral.svg)
+
+| Setting | Qwen3, 256 at once | Qwen3, 512 | Mixtral, 256 | Mixtral, 512 |
+|---|---|---|---|---|
+| fallback settings (TP) | 3,929 | 4,311 | 2,358 | 2,821 |
+| H200 settings | 3,842 (−2%) | 4,051 (−6%) | 2,500 (+6%) | 2,988 (+6%) |
+| GH200-tuned settings | 3,401 (−13%) | 4,118 (−4%) | 2,117 (−10%) | 2,959 (+5%) |
+| EP, fallback | 3,637 (−7%) | 4,273 (−1%) | 1,986 (−16%) | 2,337 (−17%) |
+| EP, GH200-tuned | 3,366 (−14%) | 4,136 (−4%) | – | – |
+
+- **Our tuned settings make serving slower**, by 4–14% except Mixtral at 512. The H200 settings again gain Mixtral 6% at both loads, the same as in job 4143612.
+- **In the kernel timings the tuned settings beat the H200's by only 0–2%** (e.g. Mixtral TP at batch 256: 265 µs against 267 µs). That is within the spread between the four GPUs, and our split confounds the two: settings are assigned to GPUs in the search order, whose last parameter is `num_stages`, so each GPU timed exactly one stage count (GPU 1 all of `num_stages=3`, which won most batch sizes). A fair ranking would time the leading candidates again on one GPU.
+- **The bigger problem is that the kernel benchmark does not predict serving.** It times the MoE layer alone, with random weights, uniform routing and the data warm in cache, then picks among settings within 2% of each other; in the server the same choice moves throughput by 10%. Repeats with tuned settings also scatter more (Qwen3 3,065 to 3,780 at 256), as with the H200 settings on Qwen3 before.
+- So we do not contribute the tuned files to vLLM. The H200 settings for Mixtral's TP shape are the one kernel-settings change that helps; vLLM could fall back to H200 files on the GH200, which has the same Hopper chip.
 
 ### Load-aware expert placement (offline)
 
@@ -571,7 +590,7 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 | Qwen3-30B-A3B | 5,133 | 4 copies + FP8 KV cache, 512 requests at once (job 4156079) | 2,371 | 2.2× |
 | gpt-oss-120b | 3,752 | CUDA graphs, 1,024 requests at once | not measured (1,052 at 256) | – |
 | Mixtral-8x7B | 3,105 | CUDA graphs to 1,024 + FP8 KV cache + H200 MoE kernel settings, 1,024 requests at once (job 4156080) | 2,858 | 1.09× |
-| Qwen3-235B-A22B (FP8) | 1,134 | vLLM defaults, 512 requests at once (job 4156073); other settings TBD | TBD | TBD |
+| Qwen3-235B-A22B (FP8) | 1,389 | CUDA graphs + FP8 KV cache, 512 requests at once (job 4171842) | TBD | TBD |
 
 ![Unoptimised server against the best setting, both at 512 requests at once](img/serve_peak_ratio.svg)
 
@@ -588,17 +607,23 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 `Qwen/Qwen3-235B-A22B-FP8` (239 GB, 128 experts of width 1,536, 8 active per token, 22 billion active parameters) is the largest model we serve and the same fine-grained family as Qwen3-30B-A3B. Under TP=4 its expert slices are 384 wide, a multiple of the 128-wide FP8 blocks, so stock vLLM loads it (Qwen3-30B-A3B's FP8 checkpoint does not, see Precision). The checkpoint is downloaded to scratch in a job first (`bench/serve/download.sbatch`, 86 s). The first server start took 8 minutes.
 
-Job 4156073, vLLM's defaults (CUDA graphs, TP=4), 2 repeats:
+Job 4171842, all settings in one job, 2 repeats (the first attempt, job 4156073, ran only vLLM's defaults: 409, 1,110 and 1,134, within 2% of the numbers below):
 
-| Requests at once | Tokens/s per GPU | Median time to first token | Median time per token |
-|---|---|---|---|
-| 32 | 409 | 0.8 s | 17.8 ms |
-| 256 | 1,110 | 1.4 s | 54.0 ms |
-| 512 | 1,134 | 7.0 s | 88.1 ms |
+![Qwen3-235B: levers](img/serve_235b.svg)
 
-- **Throughput stops growing at about 256 requests at once because the KV cache is full**: the weights leave 28 GiB per GPU, room for 377 requests of 1,664 tokens. At 512 the rest wait, and the first-token wait rises to 7 s.
-- vLLM runs its MoE layers with the Triton FP8 kernel and again has no tuned settings for the GH200 (`E=128,N=384,...,fp8_w8a8,block_shape=[128,128]`); vLLM ships them for the H200, now in `results/moe_configs/h200/`.
-- The FP8 KV cache, the H200 kernel settings, EP and the unoptimised server are rerunning (the first job lost them to a quoting error in the submit command). TBD.
+| Setting | 32 at once | 256 at once | 512 at once | Median time per token at 512 |
+|---|---|---|---|---|
+| Unoptimised (eager) | 70 | 491 (1 repeat) | TBD | – |
+| vLLM defaults (CUDA graphs) | 405 | 1,099 | 1,122 | 89.4 ms |
+| FP8 KV cache | 401 | 1,118 (+2%) | **1,389 (+24%)** | 87.0 ms |
+| FP8 KV cache + H200 kernel settings | 371 | 1,118 (+2%) | 1,392 (+24%) | 86.8 ms |
+| EP | 374 (−8%) | 1,074 (−2%) | 1,120 (−0%) | 89.3 ms |
+
+- **The FP8 KV cache is worth 24% at 512 requests at once**, far more than on the smaller models (+4% for Qwen3-30B-A3B). The weights leave 28 GiB per GPU for the cache, room for 377 requests of 1,664 tokens; with vLLM's defaults throughput stops growing above 256 and the rest wait (median first-token wait 7 s). FP8 halves each request's cache, so all 512 run at once.
+- **CUDA graphs are worth 5.8× at 32 and 2.2× at 256 requests at once** over the eager server, which spends 113–125 ms per token.
+- **EP costs little here** (−2% at 256, −0% at 512, −8% at 32), much less than for Qwen3-30B-A3B (−7%). Each GPU holds 32 whole experts of width 1,536, so the expert GEMMs stay large.
+- vLLM runs the MoE layers with its Triton FP8 kernel, again without GH200 settings (`E=128,N=384,...,fp8_w8a8,block_shape=[128,128]`). vLLM's H200 settings for that shape change nothing (+0.2%).
+- Each server start reads 239 GB from scratch: 8 minutes for the first, and several preemptions each cost a restart.
 
 ## Dead ends kept in the logs
 
@@ -609,9 +634,7 @@ Job 4156073, vLLM's defaults (CUDA graphs, TP=4), 2 repeats:
 
 ## Next steps
 
-1. Finish tuning the last shape (Mixtral EP), rerun TP and EP with the tuned GH200 settings, and contribute the files upstream.
-2. Qwen3-235B-A22B with the FP8 KV cache, kernel settings, EP and unoptimised.
-3. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
-4. Serving section of `report.md`.
+1. Serving section of `report.md`.
+2. FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128, together with Alexandros's GPUs-per-copy runs.
 
 Raw logs are in `results/logs` (`serve-<job>_<i>.out` per point, `serve-<job>_<setting>_c<conc>_r<rep>.out` from job 4113448 on, `vllm-server-<job>_<setting>.log`, `gpu-<job>_<setting>.csv`), all serving runs in `results/serve.csv`.
