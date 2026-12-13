@@ -37,7 +37,7 @@ Combine levers with commas. Report each lever alone against baseline, then the b
 
 Whole grid in one go: `bench/sweep.sh baseline 1 2 4 8` (skips combinations with fewer experts than GPUs).
 
-## Serving (vLLM, one node, random prompts, `vllm bench serve`)
+## Serving (vLLM, `vllm bench serve`)
 
 ```bash
 bench/submit.sh serve HF_MODEL LEVER [GPUS]
@@ -119,7 +119,7 @@ python3 bench/serve/make_placement.py results/logs/load-<job>_cudagraph+ep+ebal+
 DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph cudagraph,ep cudagraph,ep,placerr cudagraph,ep,placegreedy cudagraph,ep,eplb" 00:40:00
 ```
 
-Serving results are written up in `docs/serving.md`; `python3 bench/plot_serve.py` redraws its charts in `docs/img/` from `results/serve.csv`.
+Serving results are written up in `docs/serving.md`. After `python3 bench/parse.py`, `python3 bench/plot_serve.py` redraws every chart in `docs/img/` from `results/serve.csv`; points not yet measured are drawn as dashed TBD boxes.
 
 ## Network
 
