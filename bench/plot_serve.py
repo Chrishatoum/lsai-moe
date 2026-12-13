@@ -1,4 +1,7 @@
-import csv, os, collections, math
+import csv, os, collections, math, sys
+
+sys.path.insert(0, "theory")
+import serve_comm
 
 # Serving charts for docs/serving.md, plain SVG, no dependencies. Missing points are drawn as dashed TBD placeholders,
 # so rerunning `python3 bench/plot_serve.py` after `bench/parse.py` fills them in.
@@ -10,9 +13,11 @@ NAME = {Q: "Qwen3-30B-A3B", M: "Mixtral-8x7B", G: "gpt-oss-120b", B: "Qwen3-235B
 MINUS = "−"
 
 R = collections.defaultdict(list)  # (job, lever, concurrency) -> rows of the repeats
+RG = collections.defaultdict(list)
 for r in csv.DictReader(open("results/serve.csv")):
     if r["status"] == "ok" and r.get("conc"):
         R[r["job"].split("-")[1].split("_")[0], r["lever"], int(r["conc"])].append(r)
+        RG[r["model"], r["lever"], int(r.get("nodes") or 1), int(r["conc"])].append(r)  # by model, for the g1..g16 sweep
 
 def vals(job, lever, conc, col="out_tok_s_gpu"):
     return [float(r[col]) for r in R[job, lever, conc]]
@@ -362,6 +367,82 @@ def batching():
          "Throughput and time per token as the number of concurrent requests doubles", b,
          "TP=4, CUDA graphs, real-text prompts, means of 2 repeats (jobs 4088845, 4092025, 4108483). The two Qwen3 repeats at 512 differ by 15% (4,498 and 3,866).")
 
+# ---------- granularity sweep and the exchange model ----------
+
+GS = ["g1", "g2", "g4", "g8", "g16"]
+
+def gmean(m, lever, nodes, conc, col="out_tok_s_gpu"):
+    v = [float(r[col]) for r in RG[m, lever, nodes, conc]]
+    return sum(v) / len(v) if v else None
+
+def comm_fit():
+    alpha, pts = serve_comm.fit_alpha()
+    g = [((m, "%d requests per engine" % b), [(d, [d]), (bw, [bw]), (n * alpha + bw, [n * alpha + bw])], "") for m, b, n, d, bw in pts]
+    bars("serve_comm_fit", "Across nodes, vLLM's exchange costs a fixed latency per MoE layer, not bytes",
+         "Extra median time per token on 2 nodes against 1 node, DP attention + EP at the same requests per engine; bars: measured and two models",
+         [("measured", BLUE), ("bytes / measured bandwidth (40 GB/s)", GREY), ("+ %.2f ms per exchange, 2 per MoE layer (fitted)" % alpha, ORANGE)], g,
+         "Milliseconds per decode step. Qwen3-30B-A3B has 48 MoE layers, Mixtral-8x7B 32. One parameter fitted on all six points (theory/serve_comm.py); "
+         "jobs 4144953/4144954 (1 node) and 4156069/4156070 (2 nodes).", W=1060)
+
+def granularity():
+    alpha, _ = serve_comm.fit_alpha()
+    W, H, top, bot, pw = 1060, 470, 140, 362, 420
+    b = ""
+    # left: extra time per step on 2 nodes, measured against the two predictions
+    x0 = 80
+    xs = lambda i: x0 + 30 + i * (pw - 60) / 4.0
+    meas = []
+    for gm in GS:
+        one, two = gmean(gm, "cudagraph,uniform,dp,ep", 1, 512, "p50_tpot_ms"), gmean(gm, "cudagraph,uniform,dp,ep", 2, 1024, "p50_tpot_ms")
+        meas.append(two - one if one and two else None)
+    pv = [serve_comm.extra_ms("vllm", 2048, 16, int(gm[1:]), 128, 2, alpha) for gm in GS]
+    ps = [serve_comm.extra_ms("sparse", 2048, 16, int(gm[1:]), 128, 2, alpha) for gm in GS]
+    ymax = 5 * math.ceil(max([v for v in meas if v] + pv + ps) * 1.25 / 5)
+    ys = lambda v: bot - (bot - top) * v / ymax
+    b += text(x0, top - 18, "Extra time per decode step on 2 nodes, ms", fill=INK, size=13, weight=650)
+    b += yaxis(x0, x0 + pw, top, bot, ymax, 5)
+    for i, gm in enumerate(GS):
+        b += text(xs(i), bot + 20, gm, "middle", fill=INK, size=12, weight=600)
+        v = meas[i]
+        if v is None:
+            b += '<rect x="%.1f" y="%.1f" width="34" height="40" rx="4" fill="none" stroke="%s" stroke-dasharray="4 3"/>' % (xs(i) - 17, bot - 40, INK3)
+            b += text(xs(i), bot - 15, "TBD", "middle", fill=INK3, size=10, weight=650)
+        else:
+            b += bar(xs(i) - 17, 34, ys(v), bot, BLUE, "%s: measured +%.1f ms per step" % (gm, v)) + text(xs(i), ys(v) - 6, "%.1f" % v, "middle", size=10.5)
+    for vals_, col, dash, lab in ((pv, ORANGE, "", "vLLM's exchange (prediction)"), (ps, AQUA, ' stroke-dasharray="6 4"', "sparse exchange (prediction)")):
+        b += '<polyline fill="none" stroke="%s" stroke-width="2"%s points="%s"/>' % (col, dash, " ".join("%.1f,%.1f" % (xs(i), ys(v)) for i, v in enumerate(vals_)))
+        for i, v in enumerate(vals_):
+            b += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (xs(i), ys(v), col, SURF, tip("%s, %s: %.1f ms" % (GS[i], lab, v)))
+    b += text(x0 + pw / 2, bot + 40, "granularity: g experts per token, each 1/g as wide", "middle", fill=INK3, size=11.5)
+    # right: tokens/s per GPU per setting
+    x1 = x0 + pw + 110
+    xr = lambda i: x1 + 30 + i * (pw - 60) / 4.0
+    series = [("1 GPU, no communication", "cudagraph,uniform,gpu1", 1, 128, GREY), ("TP=4", "cudagraph,uniform", 1, 512, LBLUE),
+              ("DP attention + EP, 1 node", "cudagraph,uniform,dp,ep", 1, 512, BLUE), ("DP attention + EP, 2 nodes", "cudagraph,uniform,dp,ep", 2, 1024, ORANGE)]
+    tv = [[gmean(gm, lv, n, c) for gm in GS] for _, lv, n, c, _ in series]
+    ymax2 = max([v for row in tv for v in row if v] or [10000])
+    st = nice(ymax2 / 5.0)
+    ymax2 = st * math.ceil(ymax2 * 1.1 / st)
+    ys2 = lambda v: bot - (bot - top) * v / ymax2
+    b += text(x1, top - 18, "Generated tokens/s per GPU, 128 requests per GPU", fill=INK, size=13, weight=650) + yaxis(x1, x1 + pw, top, bot, ymax2, st)
+    for i, gm in enumerate(GS):
+        b += text(xr(i), bot + 20, gm, "middle", fill=INK, size=12, weight=600)
+    for (lab, _, _, _, col), row in zip(series, tv):
+        pts = [(xr(i), ys2(v)) for i, v in enumerate(row) if v]
+        if len(pts) > 1:
+            b += '<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (col, " ".join("%.1f,%.1f" % q for q in pts))
+        for i, v in enumerate(row):
+            if v:
+                b += '<circle cx="%.1f" cy="%.1f" r="4.5" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (xr(i), ys2(v), col, SURF, tip("%s, %s: %s" % (GS[i], lab, num(v))))
+    if not any(v for row in tv for v in row):
+        b += text(x1 + pw / 2, (top + bot) / 2, "TBD: granularity sweep pending", "middle", fill=INK3, size=13, weight=650)
+    b += text(x1 + pw / 2, bot + 40, "granularity", "middle", fill=INK3, size=11.5)
+    b += legend([("measured, 2 nodes − 1 node", BLUE), ("vLLM's exchange, predicted", ORANGE), ("sparse exchange, predicted", AQUA), ("1 GPU", GREY), ("TP=4", LBLUE)])
+    save("serve_granularity", W, H + 20, "Granularity sweep: same work per token, experts from 8 × 8,192 (g1) to 128 × 512 (g16)",
+         "Training's g1–g16 shapes served by vLLM with random weights and uniform routing; right: DP attention + EP in blue (1 node) and orange (2 nodes)", b,
+         "Prediction made before the sweep from the Qwen3 and Mixtral points (%.2f ms per inter-node exchange + bytes at 40 GB/s, theory/serve_comm.py), "
+         "at 128 requests per engine: vLLM sends every token to every GPU, so its cost is the same for every g; a sparse exchange grows with the experts per token." % alpha)
+
 # ---------- per-lever change charts ----------
 
 def levers(name, job, rows, title, sub="Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", concs=(32, 256), reps=2):
@@ -401,7 +482,7 @@ def levers(name, job, rows, title, sub="Each serving lever on its own, on top of
     save(name, W, y0 + n * rh + 56, title, sub, b,
          "Change in generated tokens/s per GPU against TP + CUDA graphs in the same job (%s). Bars are means of %d repeats, whiskers their range." % (job, reps))
 
-headline(); matrix()
+headline(); matrix(); comm_fit(); granularity()
 cudagraph(); tp_ep(); batching(); best(); peak(); peak_ratio(); gptoss(); big(); cg1024(); nodes(); dp()
 LEVERS = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,ep", "EP, BF16 weights"), ("cudagraph,ep,fp8w", "EP + FP8 weights"),
           ("cudagraph,ep,int4w", "EP + INT4 weights"), ("cudagraph,chunk2048", "prefill budget 2,048"), ("cudagraph,chunk32768", "prefill budget 32,768")]

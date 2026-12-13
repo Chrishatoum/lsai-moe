@@ -6,7 +6,7 @@ Serving work by Theo unless marked otherwise. Every chart is drawn from `results
 
 **Question:** how fast can one Clariden node (4 GH200 GPUs) serve a released MoE model, which optimisations help, and how does that depend on expert granularity? We compare a fine-grained model (Qwen3-30B-A3B, 128 small experts) with a coarse one (Mixtral-8x7B, 8 large experts), and add two larger fine-grained models (gpt-oss-120b, Qwen3-235B-A22B).
 
-**Contents:** [Summary](#summary) · [How we optimised](#how-we-optimised) · [Setup](#setup) · [1. CUDA graphs](#1-cuda-graphs) · [2. Load](#2-load-how-many-requests-at-once) · [3. Precision](#3-precision-kv-cache-and-weights) · [4. Long prompts](#4-long-prompts) · [5. Where the experts live](#5-where-the-experts-live-tp-ep-and-one-engine-per-gpu) · [6. EP over two nodes](#6-ep-over-two-nodes) · [7. Kernels](#7-kernels) · [8. Chunked prefill](#8-chunked-prefill) · [9. Larger models](#9-larger-models) · [Unoptimised and best numbers](#unoptimised-and-best-numbers) · [Pending results](#pending-results) · [Measurement notes](#measurement-notes) · [Progress log](#progress-log)
+**Contents:** [Summary](#summary) · [How we optimised](#how-we-optimised) · [Setup](#setup) · [1. CUDA graphs](#1-cuda-graphs) · [2. Load](#2-load-how-many-requests-at-once) · [3. Precision](#3-precision-kv-cache-and-weights) · [4. Long prompts](#4-long-prompts) · [5. Where the experts live](#5-where-the-experts-live-tp-ep-and-one-engine-per-gpu) · [6. EP over two nodes](#6-ep-over-two-nodes) · [7. Kernels](#7-kernels) · [8. Chunked prefill](#8-chunked-prefill) · [9. Larger models](#9-larger-models) · [10. Granularity sweep](#10-granularity-sweep-with-the-training-models) · [Unoptimised and best numbers](#unoptimised-and-best-numbers) · [Pending results](#pending-results) · [Measurement notes](#measurement-notes) · [Progress log](#progress-log)
 
 ## Summary
 
@@ -26,7 +26,7 @@ Jobs 4156079, 4156080, 4108483 (gpt-oss-120b at 1,024; 4113254 at 512) and 41718
 - **CUDA graphs are by far the largest lever**: 1.7–7.4× on the fine-grained models and 1.1–3.4× on Mixtral, largest at low load. The gain shrinks as the load grows, because the cost they remove is fixed per step.
 - **The FP8 KV cache is the only other lever that helps on three of the four models, and it works through memory, not speed**: +3–4% at 512 requests at once on Qwen3-30B-A3B and Mixtral, +6–11% with 16k-token prompts, +24% on Qwen3-235B, whose weights leave room for only 377 requests. It does not help gpt-oss-120b (−5%).
 - **Where the experts live matters more than any kernel setting.** On one node EP never beats TP, and the coarse model loses more (Mixtral −17%, Qwen3 −1 to −7%). At high load one engine per GPU for attention, with the experts still sliced across the 4 GPUs (DP attention), gives Qwen3's best number, +10% over TP.
-- **The network is where granularity bites.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%: per unit of work, Qwen3 sends about 3× more bytes. This is the serving side of our research question.
+- **The network is where it hurts.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%. The cost is a fixed latency of about 0.2 ms per exchange, two per MoE layer, not bytes: Qwen3 loses more because it has more layers and less work per step. Whether granularity itself matters is tested with the training models (section 10): TBD.
 - **Many levers do not help, and we kept the evidence**: vLLM's expert load balancing (−3% against EP), our load-aware placement (+2–4% over EP, still behind TP), FP8 weights under TP through our plugin (−13%), our GH200-tuned MoE kernel settings (−14% to +5% against vLLM's fallback, mostly slower), other attention kernels and prefill budgets.
 
 ![Every serving lever on every model](img/serve_matrix.svg)
@@ -442,10 +442,30 @@ The research question is when the network starts to dominate. Lever `dp,ep` with
 | Mixtral-8x7B | 64 | 1,967 | 1,213 | −38% | 27.5 → 45.7 ms |
 | Mixtral-8x7B | 128 | 2,346 | 1,613 | −31% | 49.5 → 71.2 ms |
 
-- **Crossing the network halves Qwen3's throughput per GPU and costs Mixtral a third.** The fine-grained model loses more, as the research question predicts: per token, vLLM's exchange moves one hidden vector per MoE layer each way (48 × 2,048 values for Qwen3, 32 × 4,096 for Mixtral), while Qwen3 does a quarter of Mixtral's work per token (3.3 against 12.9 billion active parameters). That is about 3× more bytes per FLOP for Qwen3.
+- **Crossing the network halves Qwen3's throughput per GPU and costs Mixtral a third.**
 - **Mixtral's loss shrinks with load** (−45% → −31%): larger batches give each GPU more expert work to hide the exchange behind. Qwen3's stays above 50%.
 - **vLLM's exchange is not a sparse all-to-all.** The logs show `AgRsAll2AllManager`: every GPU gathers all tokens from all 8 engines, then the results are reduce-scattered, so traffic does not shrink with top-k routing. DeepEP and pplx-style kernels send each token only to its experts' GPUs, but need NVSHMEM over InfiniBand (IBGDA), which Slingshot does not offer. These numbers are what vLLM gets on Clariden today.
 - No failed requests; one server start per job (232 s and 185 s for 8 engines).
+
+### What the network costs: a latency per exchange, not bytes
+
+`theory/serve_comm.py` models the extra time per decode step on 2 nodes. vLLM's exchange gathers every token's hidden vector (BF16) on every GPU and reduce-scatters the outputs, so per MoE layer a GPU receives and sends 2 × 2h bytes for every token on the other node; at the measured 40 GB/s per GPU between nodes (`results/logs/a2a-*.out`) that is the "bytes" model. Adding one fitted latency per inter-node exchange, two exchanges per MoE layer, gives the second model:
+
+![Measured extra time per step against the bytes model and the latency model](img/serve_comm_fit.svg)
+
+| Model | Requests per engine | Measured, ms per step | Bytes only | 0.21 ms per exchange + bytes |
+|---|---|---|---|---|
+| Qwen3-30B-A3B | 32 | 15.6 | 1.3 | 21.6 |
+| Qwen3-30B-A3B | 64 | 23.9 | 2.5 | 22.8 |
+| Qwen3-30B-A3B | 128 | 27.9 | 5.0 | 25.3 |
+| Mixtral-8x7B | 32 | 16.0 | 1.7 | 15.2 |
+| Mixtral-8x7B | 64 | 18.2 | 3.3 | 16.9 |
+| Mixtral-8x7B | 128 | 21.7 | 6.7 | 20.2 |
+
+- **Bytes explain at most a third of the cost** (8–31%). One parameter, 0.21 ms per inter-node exchange, plus the bytes reproduces five of the six points within 10%; it overestimates Qwen3 at 32 requests per engine (21.6 against 15.6 ms).
+- **So Qwen3 loses more than Mixtral because it has more MoE layers** (48 against 32, so 96 against 64 exchanges per step) **and less work per step to hide them behind**, not because it moves more data: it moves fewer bytes per step (201 against 268 MB at 128 requests per engine). Our first explanation, about 3× more bytes per unit of work for Qwen3, is correct arithmetic but not the cause.
+- 0.21 ms is far above the network's raw latency (a few µs), so it likely includes the collectives' synchronisation across 8 engines and the step-to-step lockstep vLLM imposes on DP engines (not profiled).
+- Whether granularity matters at all, once layers and work per token are fixed, is what the sweep in [section 10](#10-granularity-sweep-with-the-training-models) tests.
 
 ## 7. Kernels
 
@@ -620,6 +640,26 @@ Job 4171842, all settings in one job, 2 repeats (the first attempt, job 4156073,
 - vLLM runs the MoE layers with its Triton FP8 kernel, again without GH200 settings (`E=128,N=384,...,fp8_w8a8,block_shape=[128,128]`). vLLM's H200 settings for that shape change nothing (+0.2%).
 - Each server start reads 239 GB from scratch: 8 minutes for the first, and several preemptions each cost a restart.
 
+## 10. Granularity sweep with the training models
+
+Qwen3-30B-A3B and Mixtral-8x7B differ in much more than expert size (layers, hidden size, work per token), so they cannot answer the research question alone. Here we serve the training sweep's models (`bench/train/models.sh`): hidden size 2,048, 16 layers, 16 heads, 8g experts of width 8,192/g, g of them per token. Every model does the same expert work per token and holds the same expert parameters; only the granularity changes. vLLM loads them with random weights (`--load-format dummy`, configs from `bench/serve/gmodel.py`) and uniform routing, like training's forced load balancing; this is a measurement of speed, so no trained weights are needed. Random-token prompts, 1,024 in, 512 out, 3 repeats.
+
+Settings per model: one GPU alone, without any communication (lever `gpu1`, a quarter of the requests, so the load per GPU is the same); TP=4; DP attention with sliced experts; DP attention + EP on 1 node; DP attention + EP on 2 nodes. 64 and 128 requests per GPU.
+
+**Prediction, written down on 13 Dec 2026 before the sweep ran:** with vLLM's exchange every token goes to every GPU, so the extra time per step on 2 nodes depends on the layers and the requests per engine, not on g: **about 8.4 ms at 128 requests per engine, for every model g1 to g16** (7.6 ms at 64). A sparse exchange, as in Megatron or DeepEP, would grow with the experts per token: 6.9 ms for g1 to 9.3 ms for g16. On one node, the 1-GPU control shows how much the kernels alone lose as experts get smaller.
+
+![Granularity sweep: measured against predicted](img/serve_granularity.svg)
+
+| Model | Experts × width, per token | 1 GPU | TP=4 | DP attention, sliced | DP attention + EP, 1 node | DP attention + EP, 2 nodes | Extra ms per step on 2 nodes (predicted 8.4) |
+|---|---|---|---|---|---|---|---|
+| g1 | 8 × 8,192, 1 | TBD | TBD | TBD | TBD | TBD | TBD |
+| g2 | 16 × 4,096, 2 | TBD | TBD | TBD | TBD | TBD | TBD |
+| g4 | 32 × 2,048, 4 | TBD | TBD | TBD | TBD | TBD | TBD |
+| g8 | 64 × 1,024, 8 | TBD | TBD | TBD | TBD | TBD | TBD |
+| g16 | 128 × 512, 16 | TBD | TBD | TBD | TBD | TBD | TBD |
+
+Tokens/s per GPU at 128 requests per GPU. Jobs 4173527–4173532 (1 node: g1, g2, g4, g8, g16) and 4173533–4173537 (2 nodes), running.
+
 ## Unoptimised and best numbers
 
 ### Final numbers
@@ -667,6 +707,15 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 ## Pending results
 
 Templates for results not yet measured; rerun `python3 bench/parse.py` and `python3 bench/plot_serve.py` when they land, then copy the numbers in.
+
+**Running now:** the granularity sweep (section 10); Mixtral and Qwen3-235B with DP attention, which we had wrongly skipped:
+
+| Model | Setting | 512 at once | 1,024 at once | Against the previous best | Job |
+|---|---|---|---|---|---|
+| Mixtral-8x7B | DP attention | TBD | TBD | TBD | 4173481 |
+| Mixtral-8x7B | DP attention + FP8 KV cache | TBD | TBD | TBD | 4173481 |
+| Mixtral-8x7B | DP attention + FP8 KV cache + H200 MoE settings | TBD | TBD | TBD | 4173481 |
+| Qwen3-235B-A22B | DP attention + FP8 KV cache | TBD (256: TBD) | – | TBD | 4173483 |
 
 **Workloads beyond fixed 1,024/512 requests** *(Alexandros, branch `feat/serving-workloads`)*:
 
