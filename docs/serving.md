@@ -668,6 +668,14 @@ Tokens/s per GPU at 128 requests per GPU, means of 3 repeats (repeats within 6% 
 - **For a model this small, every GPU-to-GPU exchange is the cost.** TP=4 runs at 51–62% of the speed of one GPU alone, because it exchanges after every layer for little work. One engine per GPU (DP attention) gets back to within 1–9% of the single GPU, with or without EP. Going to two nodes costs 39–45% of that, for every g.
 - **For serving, the answer to the research question is "not with vLLM's exchange".** Finer experts do not hit a communication cliff, because vLLM sends every token to every GPU whatever the granularity; the network cost is set by the number of exchanges (layers) and their latency. Finer experts even help EP inside a node, by balancing the load. A sparse exchange would make the network cost grow with g, which is the regime training is in.
 
+**Prediction for 4 nodes, written down on 13 Dec 2026 before the run** (g1, g4 and g16, DP attention + EP over 16 GPUs, against 1 node at the same requests per GPU): with vLLM's exchange a GPU moves 3× the bytes it moves on 2 nodes (it receives every token from 12 GPUs on other nodes instead of 4), while the latency term stays at 6.8 ms. That gives **14.8 ms extra per step at 128 requests per GPU (10.8 at 64), the same for every g**, if the bandwidth per GPU falls to 25 GB/s on 4 nodes, or 11.8 ms (9.3) if it stays at the 40 GB/s measured on 2 nodes. A 4-node all-to-all in the same night measures which. A sparse exchange would give 7.2 ms (g1) to 12.8 ms (g16). If the cost is flat in g again and lands in the vLLM range, the model holds out of sample twice; if it grows with g, the model misses something.
+
+| Model | DP attention + EP, 4 nodes, tokens/s per GPU | Extra ms per step on 4 nodes, 128 per GPU | At 64 per GPU | Job |
+|---|---|---|---|---|
+| g1 | TBD | TBD | TBD | TBD |
+| g4 | TBD | TBD | TBD | TBD |
+| g16 | TBD | TBD | TBD | TBD |
+
 ## Unoptimised and best numbers
 
 ### Final numbers
