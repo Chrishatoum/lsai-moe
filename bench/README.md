@@ -149,6 +149,24 @@ The job prints mean generated tokens/s per copy and per active GPU and writes
 configurations still run. Check its .log and .server files for the cause before
 attributing a missing measurement to model fit.
 
+### Qwen3 FP8 weights per copy
+
+With the same corpus, EDF and log directory, submit
+`sbatch bench/serve/tp/fp8_tp1.sbatch` for TP1.
+The released `Qwen/Qwen3-30B-A3B-FP8` checkpoint uses 128-wide blocks.
+TP1 keeps the full 768-wide experts. The job stages the checkpoint in the
+shared Hugging Face cache before timing and reruns the BF16 control on the
+same node. It uses the distinct workload above, the base tokenizer, CUDA
+graphs, default KV precision and no expert parallelism or prefix caching.
+Each arm gets a fresh server. Seed 1 runs BF16 then FP8 and seed 2 reverses
+the order.
+
+Regenerate `results/fp8-tpN-JOB-a0.csv` with
+`python3 -m bench.serve.tp.fp8 N JOB` (add `--attempt A` for a retry).
+The summary checks the engine settings, warmup, request counts and token
+totals. It reports throughput per copy and active GPU, p50/p99 latency and
+paired FP8/BF16 throughput ratios. A ratio above one favours FP8.
+
 ### Speculative decoding with EAGLE-3
 
 Submit `sbatch bench/serve/spec/run.sbatch qwen` and

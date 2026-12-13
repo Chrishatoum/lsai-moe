@@ -70,20 +70,23 @@ def run(temp):
     run_case(temp, model, mode, workload, cache, 4, index, job, attempt, f"prefix-{job}_{index}-a{attempt}")
 
 
-def run_case(temp, model, mode, workload, cache, tp, index, job, attempt, stem):
+def run_case(temp, model, mode, workload, cache, tp, index, job, attempt, stem, *, repeat=None, fp8_weights=None):
     smoke = mode == "smoke"
     count = 16 if smoke else 512
     out = 32 if smoke else 512
     warm_count = 4 if smoke else 256
     root = Path("results/logs")
-    for rep in range(1, (1 if smoke else REPEATS) + 1):
+    repeats = [repeat] if repeat is not None else range(1, (1 if smoke else REPEATS) + 1)
+    for rep in repeats:
         # A fresh server prevents cached requests from leaking between repeats.
         warm, measured = prompts(model, Path(os.environ["TEXT"]), temp, workload, count, warm_count, rep)
         label = f"{stem}-r{rep}"
         with (root / (label + ".server")).open("w") as log:
-            command = ["vllm", "serve", model, "--tensor-parallel-size", str(tp),
+            command = ["vllm", "serve", fp8_weights or model, "--tensor-parallel-size", str(tp),
                        "--max-model-len", str(1024 + out + 128),
                        "--enable-prefix-caching" if cache else "--no-enable-prefix-caching"]
+            if fp8_weights:
+                command += ["--tokenizer", model, "--served-model-name", model]
             server = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             try:
                 wait_ready(server)
@@ -104,6 +107,9 @@ def run_case(temp, model, mode, workload, cache, tp, index, job, attempt, stem):
                 meta = dict(kind="serve", model=model, lever="cudagraph,prefix" if cache else "cudagraph",
                             gpus=tp, workload=workload, cache=int(cache), rate="inf", rep=rep, n=count,
                             mode=mode, point=index, batch=job, attempt=attempt, **{"in": 1024, "out": out})
+                if fp8_weights:
+                    meta["lever"] += ",fp8w"
+                    meta["checkpoint"] = fp8_weights
                 with (root / (label + ".out")).open("w") as result:
                     print("SMOKE" if smoke else "BENCH", *(f"{k}={v}" for k, v in meta.items()),
                           file=result, flush=True)
