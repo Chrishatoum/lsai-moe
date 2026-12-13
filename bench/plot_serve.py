@@ -408,7 +408,7 @@ def granularity():
             b += '<rect x="%.1f" y="%.1f" width="34" height="40" rx="4" fill="none" stroke="%s" stroke-dasharray="4 3"/>' % (xs(i) - 17, bot - 40, INK3)
             b += text(xs(i), bot - 15, "TBD", "middle", fill=INK3, size=10, weight=650)
         else:
-            b += bar(xs(i) - 17, 34, ys(v), bot, BLUE, "%s: measured +%.1f ms per step" % (gm, v)) + text(xs(i), ys(v) + 16, "%.1f" % v, "middle", fill=SURF, size=10.5, weight=650)
+            b += bar(xs(i) - 17, 34, ys(v), bot, BLUE, "%s: measured +%.1f ms per step" % (gm, v)) + text(xs(i), bot - 10, "%.1f" % v, "middle", fill=SURF, size=11, weight=650)
     for vals_, col, dash, lab in ((pv, INK, "", "vLLM's exchange (prediction)"), (ps, AQUA, ' stroke-dasharray="6 4"', "sparse exchange (prediction)")):
         b += '<polyline fill="none" stroke="%s" stroke-width="2"%s points="%s"/>' % (col, dash, " ".join("%.1f,%.1f" % (xs(i), ys(v)) for i, v in enumerate(vals_)))
         for i, v in enumerate(vals_):

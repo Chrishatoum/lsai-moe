@@ -1,4 +1,4 @@
-import glob, re
+import glob, random, re
 
 # Serving-side exchange per decode step, per GPU, for MoE expert parallelism over n nodes of 4 GPUs.
 # vLLM (AgRsAll2AllManager): every MoE layer all-gathers all tokens' hidden vectors (BF16) on every GPU and
@@ -42,6 +42,18 @@ def fit_alpha():
 def extra_ms(kind, h, layers, k, b, nodes, alpha):
     return 2 * layers * alpha + 1e3 * step_bytes(kind, h, layers, k, b, nodes) / bandwidth(4 * nodes)
 
+def imbalance(g, per_gpu, gpus=4, trials=2000):
+    # EP with uniform routing: extra load on the busiest GPU against the mean, which sets the step time
+    E, k, n, tot = 8 * g, g, per_gpu * gpus, 0.0
+    rnd = random.Random(0)
+    for _ in range(trials):
+        c = [0] * gpus
+        for _ in range(n):
+            for e in rnd.sample(range(E), k):
+                c[e * gpus // E] += 1
+        tot += max(c) / (n * k / gpus) - 1
+    return 100 * tot / trials
+
 if __name__ == "__main__":
     alpha, pts = fit_alpha()
     print("B = %.1f GB/s per GPU (2 nodes, measured all-to-all); fitted alpha = %.3f ms per inter-node collective\n" % (bandwidth(8) / 1e9, alpha))
@@ -53,3 +65,6 @@ if __name__ == "__main__":
     for m, (h, L, k) in MODELS.items():
         for b in (64, 128):
             print("%-14s %5d %14.1f %14.1f" % (m, b, extra_ms("vllm", h, L, k, b, 2, alpha), extra_ms("sparse", h, L, k, b, 2, alpha)))
+    print("\nEP on 1 node, uniform routing: busiest GPU's extra expert load, %")
+    for b in (64, 128):
+        print("%5d per GPU  " % b + "  ".join("g%d %.1f" % (g, imbalance(g, b, trials=500)) for g in (1, 2, 4, 8, 16)))
