@@ -297,7 +297,7 @@ def big():
     bars("serve_235b_ladder", "Qwen3-235B-A22B (FP8): CUDA graphs carry low load, the FP8 KV cache high load",
          "Unoptimised server, vLLM's defaults and the FP8 KV cache, TP=4, all in job 4171842, real-text prompts; above: best against unoptimised",
          [("unoptimised (eager)", GREY), ("CUDA graphs", LBLUE), ("CUDA graphs + FP8 KV cache", BLUE)], g,
-         "Generated tokens/s per GPU, means of 2 repeats, whiskers their range. Unoptimised at 256: 1 repeat so far.", W=880)
+         "Generated tokens/s per GPU, means of 2 repeats, whiskers their range.", W=880)
 
 def cg1024():
     g = []

@@ -17,13 +17,13 @@ Serving work by Theo unless marked otherwise. Every chart is drawn from `results
 | Qwen3-30B-A3B | **5,133** | 4 copies (one per GPU) + FP8 KV cache | 512 | 2,371 | 2.2× | 4,193 | +22% | 21.8 ms |
 | Mixtral-8x7B | **3,105** | CUDA graphs to batch 1,024 + FP8 KV cache + H200 MoE kernel settings | 1,024 | 2,858 | 1.09× | 2,859 | +9% | 64.7 ms |
 | gpt-oss-120b | **3,752** | vLLM defaults (no lever beat them) | 1,024 | not measured (1,784 at 512) | 2.0× at 512 | 3,752 | – | 56 ms |
-| Qwen3-235B-A22B (FP8) | **1,389** | FP8 KV cache | 512 | TBD | TBD | 1,122 | +24% | 87.0 ms |
+| Qwen3-235B-A22B (FP8) | **1,389** | FP8 KV cache | 512 | 642 | 2.2× | 1,122 | +24% | 87.0 ms |
 
 Jobs 4156079, 4156080, 4108483 (gpt-oss-120b at 1,024; 4113254 at 512) and 4171842. Means of 2–3 repeats.
 
 **What we found**
 
-- **CUDA graphs are by far the largest lever**: 1.8–7.4× on the fine-grained models and 1.1–3.4× on Mixtral, largest at low load. The gain shrinks as the load grows, because the cost they remove is fixed per step.
+- **CUDA graphs are by far the largest lever**: 1.7–7.4× on the fine-grained models and 1.1–3.4× on Mixtral, largest at low load. The gain shrinks as the load grows, because the cost they remove is fixed per step.
 - **The FP8 KV cache is the only other lever that helps on three of the four models, and it works through memory, not speed**: +3–4% at 512 requests at once on Qwen3-30B-A3B and Mixtral, +6–11% with 16k-token prompts, +24% on Qwen3-235B, whose weights leave room for only 377 requests. It does not help gpt-oss-120b (−5%).
 - **Where the experts live matters more than any kernel setting.** On one node EP never beats TP, and the coarse model loses more (Mixtral −17%, Qwen3 −1 to −7%). At high load one engine per GPU wins for Qwen3: 4 independent copies give its best number, +10% over TP.
 - **The network is where granularity bites.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%: per unit of work, Qwen3 sends about 3× more bytes. This is the serving side of our research question.
@@ -37,7 +37,7 @@ Each step was measured on its own against the previous one, in the same job, bef
 
 ```mermaid
 flowchart TD
-    A["<b>Unoptimised vLLM</b><br/>eager mode, TP=4<br/>Qwen3 2,371 · Mixtral 2,521 · 235B TBD<br/>at 512 requests at once"]
+    A["<b>Unoptimised vLLM</b><br/>eager mode, TP=4<br/>Qwen3 2,371 · Mixtral 2,521 · 235B 642<br/>at 512 requests at once"]
     B["<b>CUDA graphs</b> (vLLM's default)<br/>1.1× to 7.4×"]
     C["<b>Load: 512 to 1,024 requests at once</b><br/>+2–42% over 256"]
     D["<b>FP8 KV cache</b><br/>+3–4% · long prompts +6–11% · 235B +24%"]
@@ -607,14 +607,14 @@ Job 4171842, all settings in one job, 2 repeats (the first attempt, job 4156073,
 
 | Setting | 32 at once | 256 at once | 512 at once | Median time per token at 512 |
 |---|---|---|---|---|
-| Unoptimised (eager) | 70 | 491 (1 of 2 repeats) | TBD | TBD |
+| Unoptimised (eager) | 70 | 506 | 642 | 140.1 ms |
 | vLLM defaults (CUDA graphs) | 405 | 1,099 | 1,122 | 89.4 ms |
 | FP8 KV cache | 401 | 1,118 (+2%) | **1,389 (+24%)** | 87.0 ms |
 | FP8 KV cache + H200 kernel settings | 371 | 1,118 (+2%) | 1,392 (+24%) | 86.8 ms |
 | EP | 374 (−8%) | 1,074 (−2%) | 1,120 (−0%) | 89.3 ms |
 
 - **The FP8 KV cache is worth 24% at 512 requests at once**, far more than on the smaller models (+4% for Qwen3-30B-A3B). The weights leave 28 GiB per GPU for the cache, room for 377 requests of 1,664 tokens; with vLLM's defaults throughput stops growing above 256 and the rest wait (median first-token wait 7 s). FP8 halves each request's cache, so all 512 run at once.
-- **CUDA graphs are worth 5.8× at 32 and 2.2× at 256 requests at once** over the eager server, which spends 113–125 ms per token.
+- **CUDA graphs are worth 5.8× at 32, 2.2× at 256 and 1.7× at 512 requests at once** over the eager server, which spends 107–141 ms per token. With the FP8 KV cache the best setting is 2.2× the unoptimised server at 512 (1,389 against 642), the same ratio as Qwen3-30B-A3B's (2.2×).
 - **EP costs little here** (−2% at 256, −0% at 512, −8% at 32), much less than for Qwen3-30B-A3B (−7%). Each GPU holds 32 whole experts of width 1,536, so the expert GEMMs stay large.
 - vLLM runs the MoE layers with its Triton FP8 kernel, again without GH200 settings (`E=128,N=384,...,fp8_w8a8,block_shape=[128,128]`). vLLM's H200 settings for that shape change nothing (+0.2%).
 - Each server start reads 239 GB from scratch: 8 minutes for the first, and several preemptions each cost a restart.
@@ -665,15 +665,7 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 ## Pending results
 
-These fill in automatically in the charts and the lever overview when the runs land in `results/serve.csv`; the tables below need the numbers copied in.
-
-**Qwen3-235B-A22B, unoptimised server** (job 4171842, requeued; last points of the job):
-
-| Requests at once | Unoptimised (eager) | vLLM defaults | Best (FP8 KV cache) | Best against unoptimised |
-|---|---|---|---|---|
-| 32 | 70 | 405 | 401 | 5.7× |
-| 256 | 491 (1 of 2 repeats) | 1,099 | 1,118 | 2.3× |
-| 512 | TBD | 1,122 | 1,389 | TBD |
+Templates for results not yet measured; rerun `python3 bench/parse.py` and `python3 bench/plot_serve.py` when they land, then copy the numbers in.
 
 **Workloads beyond fixed 1,024/512 requests** *(Alexandros, branch `feat/serving-workloads`)*:
 
@@ -737,14 +729,13 @@ The cause is not kernel compilation: the compile warnings in the server logs are
 | done | Final numbers in one job per model | Qwen3 5,133 (4 copies + FP8 KV cache, 512 at once), 2.2× unoptimised; Mixtral 3,105 (1,024 at once), 1.09× |
 | done | Largest model: Qwen3-235B-A22B (FP8, 239 GB) | loads with TP=4 in stock vLLM; 1,389 tokens/s per GPU at 512 at once with the FP8 KV cache (+24%); EP and kernel settings change nothing |
 | done | GH200 MoE kernel tuning with vLLM's method | the tuned settings are 4–14% slower in serving than vLLM's fallback; the H200's gain Mixtral 6%. Not contributed upstream |
-| running | Qwen3-235B-A22B unoptimised server at 512 requests at once | job 4171842, requeued; see [Pending results](#pending-results) |
+| done | Qwen3-235B-A22B unoptimised server | 642 at 512 requests at once: best setting 2.2×, CUDA graphs 1.7× |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
 ## Next steps
 
-1. Fill in the Qwen3-235B unoptimised point at 512 when job 4171842 finishes: rerun `python3 bench/parse.py` and `python3 bench/plot_serve.py`, then copy the numbers into the Summary and Pending tables.
-2. Serving section of `report.md`, built from the Summary, the lever overview and sections 5–6.
-3. Alexandros's workloads (GPUs per copy, prefix caching, latency target) into [Pending results](#pending-results).
+1. Serving section of `report.md`, built from the Summary, the lever overview and sections 5–6.
+2. Alexandros's workloads (GPUs per copy, prefix caching, latency target) into [Pending results](#pending-results).
 
 Raw logs are in `results/logs` (`serve-<job>_<i>.out` per point, `serve-<job>_<setting>_c<conc>_r<rep>.out` from job 4113448 on, `vllm-server-<job>_<setting>.log`, `gpu-<job>_<setting>.csv`), all serving runs in `results/serve.csv`.

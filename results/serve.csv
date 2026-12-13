@@ -667,9 +667,11 @@ serve-4171841_cudagraph_c512_r1,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,10
 serve-4171841_cudagraph_c512_r2,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,1024,512,1024,inf,ok,2814,0.0,1037.56,9308.15,11384.45,42.19,42.6,43.74,25.05,50.07,172.11,512,2,text,mistralai/Mixtral-8x7B-v0.1,1
 serve-4171841_cudagraph_c512_r3,serve,mistralai/Mixtral-8x7B-v0.1,cudagraph,4,1024,512,1024,inf,ok,2815,0.0,1038.5,9148.96,11342.38,42.23,42.67,43.78,25.08,50.38,171.91,512,3,text,mistralai/Mixtral-8x7B-v0.1,1
 serve-4171842_baseline_c256_r1,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,512,inf,ok,491,0.0,1436.33,9524.7,11656.54,125.22,125.43,126.15,110.62,113.29,358.18,256,1,text,Qwen/Qwen3-235B-A22B-FP8,1
-serve-4171842_baseline_c256_r2,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,512,inf,failed,,,,,,,,,,,,256,2,text,Qwen/Qwen3-235B-A22B-FP8,1
+serve-4171842_baseline_c256_r2,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,512,inf,ok,520,0.0,1414.93,9261.83,11356.91,116.18,117.07,119.93,103.06,107.65,352.79,256,2,text,Qwen/Qwen3-235B-A22B-FP8,1
 serve-4171842_baseline_c32_r1,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,64,inf,ok,66,0.0,947.63,1474.26,1552.44,119.02,129.3,129.72,112.66,143.16,159.33,32,1,text,Qwen/Qwen3-235B-A22B-FP8,1
 serve-4171842_baseline_c32_r2,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,64,inf,ok,73,0.0,994.0,1581.95,1583.16,107.02,107.96,108.24,106.53,107.37,108.32,32,2,text,Qwen/Qwen3-235B-A22B-FP8,1
+serve-4171842_baseline_c512_r1,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,1024,inf,ok,642,0.0,5805.55,18797.06,23097.03,139.51,147.21,189.89,110.78,167.0,362.96,512,1,text,Qwen/Qwen3-235B-A22B-FP8,1
+serve-4171842_baseline_c512_r2,serve,Qwen/Qwen3-235B-A22B-FP8,baseline,4,1024,512,1024,inf,ok,641,0.0,6098.29,19361.24,23660.68,140.6,146.27,191.01,110.99,181.9,362.77,512,2,text,Qwen/Qwen3-235B-A22B-FP8,1
 serve-4171842_cudagraph+ep_c256_r1,serve,Qwen/Qwen3-235B-A22B-FP8,"cudagraph,ep",4,1024,512,512,inf,ok,1077,0.0,1358.79,8842.1,10857.49,55.73,56.19,58.45,39.32,40.79,339.08,256,1,text,Qwen/Qwen3-235B-A22B-FP8,1
 serve-4171842_cudagraph+ep_c256_r2,serve,Qwen/Qwen3-235B-A22B-FP8,"cudagraph,ep",4,1024,512,512,inf,ok,1071,0.0,1360.06,9042.8,11059.79,56.18,56.39,58.33,39.5,40.96,339.63,256,2,text,Qwen/Qwen3-235B-A22B-FP8,1
 serve-4171842_cudagraph+ep_c32_r1,serve,Qwen/Qwen3-235B-A22B-FP8,"cudagraph,ep",4,1024,512,64,inf,ok,374,0.0,912.65,1413.97,1489.06,19.78,20.38,21.07,18.66,19.11,19.45,32,1,text,Qwen/Qwen3-235B-A22B-FP8,1
