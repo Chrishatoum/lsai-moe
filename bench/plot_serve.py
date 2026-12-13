@@ -146,7 +146,7 @@ def groups(jobs, a, b, above, concs=(32, 256)):
 # ---------- overview ----------
 
 def headline():
-    rows = [(Q, "4156079", 512, "cudagraph,dp,fp8kv", "4 copies + FP8 KV cache"), (M, "4156080", 1024, "cudagraph,cg1024,fp8kv,moecfgh200", "graphs to 1,024 + FP8 KV + H200 MoE settings"),
+    rows = [(Q, "4156079", 512, "cudagraph,dp,fp8kv", "DP attention + FP8 KV cache"), (M, "4156080", 1024, "cudagraph,cg1024,fp8kv,moecfgh200", "graphs to 1,024 + FP8 KV + H200 MoE settings"),
             (G, "4113254", 512, "cudagraph", "vLLM defaults"), (B, "4171842", 512, "cudagraph,fp8kv", "FP8 KV cache")]
     g = []
     for m, job, c, best, how in rows:
@@ -173,10 +173,9 @@ def matrix():
                                                         G: same("4113254", "cudagraph,ep", 512), B: same("4171842", "cudagraph,ep", 512)}),
         ("", "EP + load-aware placement (ours)", {Q: same("4143538", "cudagraph,ep,placegreedy", 256), M: "not run: uniform routing showed nothing to gain"}),
         ("", "EP + vLLM's EPLB", {Q: same("4113371", "cudagraph,ep,eplb", 256), M: same("4113372", "cudagraph,ep,eplb", 256)}),
-        ("", "4 full copies, one per GPU", {Q: same("4144953", "cudagraph,dp", 512), M: "does not fit: 93 GB of weights on one GPU",
-                                            G: "does not fit on one GPU", B: "does not fit on one GPU"}),
-        ("", "4 engines + EP (all-to-all)", {Q: same("4144953", "cudagraph,dp,ep", 512), M: same("4144954", "cudagraph,dp,ep", 512)}),
-        ("", "8 engines + EP over 2 nodes", {Q: ("4156069", "cudagraph,dp,ep", 1024, "4144953", "cudagraph,dp,ep", 512),
+        ("", "DP attention, experts sliced", {Q: same("4144953", "cudagraph,dp", 512)}),
+        ("", "DP attention + EP", {Q: same("4144953", "cudagraph,dp,ep", 512), M: same("4144954", "cudagraph,dp,ep", 512)}),
+        ("", "DP attention + EP over 2 nodes", {Q: ("4156069", "cudagraph,dp,ep", 1024, "4144953", "cudagraph,dp,ep", 512),
                                              M: ("4156070", "cudagraph,dp,ep", 1024, "4144954", "cudagraph,dp,ep", 512)}),
         ("Weights", "FP8 weights, EP", {Q: same("4115850", "cudagraph,ep,fp8w", 512), M: noq, G: "ships in MXFP4", B: "the checkpoint is FP8"}),
         ("", "FP8 weights, TP (our plugin)", {Q: same("4115850", "cudagraph,fp8tp", 512), M: noq, G: "ships in MXFP4", B: "the checkpoint is FP8; loads in stock vLLM"}),
@@ -236,7 +235,7 @@ def matrix():
         y += ch
     save("serve_matrix", W, y + 58, "Every serving lever on every model, in one view",
          "Change in generated tokens/s per GPU against vLLM's defaults (TP=4, CUDA graphs) in the same job, at 512 requests at once",
-         b, "\"at 256\" or \"at 1,024\": the job measured that load instead of 512. 2-node row: against 4 engines on 1 node at the same requests per engine. "
+         b, "\"at 256\" or \"at 1,024\": the job measured that load instead of 512. 2-node row: against DP attention + EP on 1 node at the same requests per engine. "
             "– : not run or does not apply (hover for the reason). Values are means of 2 or 3 repeats; within ±3% is inside the run-to-run noise.")
 
 # ---------- per-topic bar charts ----------
@@ -325,14 +324,14 @@ def dp():
     g = []
     for c in (128, 256, 512):
         v = [pt("4144953", l, c) for l in ("cudagraph", "cudagraph,dp,ep", "cudagraph,dp")]
-        g.append(((NAME[Q], "%d requests at once" % c), v, "copies " + change(v[0], v[2])))
+        g.append(((NAME[Q], "%d requests at once" % c), v, "DP attn " + change(v[0], v[2])))
     for c in (128, 256, 512):
         v = [pt("4144954", l, c) for l in ("cudagraph", "cudagraph,dp,ep")]
         g.append(((NAME[M], "%d requests at once" % c), v, "EP " + change(v[0], v[1])))
-    bars("serve_dp", "At high load one engine per GPU overtakes TP on Qwen3, never on Mixtral",
-         "TP=4 against one engine per GPU, with EP (all-to-all) or as 4 independent copies, CUDA graphs, real-text prompts",
-         [("TP=4", BLUE), ("4 engines + EP", ORANGE), ("4 full copies", AQUA)], g,
-         "Generated tokens/s per GPU, means of 3 repeats, whiskers their range (jobs 4144953, 4144954). Mixtral's 93 GB do not fit on one GPU, so it has no copies.", W=1060)
+    bars("serve_dp", "At high load DP attention overtakes TP on Qwen3; with EP it never does on Mixtral",
+         "TP=4 against one engine per GPU for attention (DP), experts placed whole (EP) or sliced as in TP, CUDA graphs, real-text prompts",
+         [("TP=4", BLUE), ("DP attention + EP", ORANGE), ("DP attention, experts sliced", AQUA)], g,
+         "Generated tokens/s per GPU, means of 3 repeats, whiskers their range (jobs 4144953, 4144954). Mixtral was not run with sliced experts.", W=1060)
 
 def batching():
     W, H, top, bot, pw = 880, 440, 132, 352, 330
@@ -411,7 +410,7 @@ ATT = [("cudagraph,attnflashinfer", "FlashInfer"), ("cudagraph,attntriton_attn",
 MOE = [("cudagraph,moecfgh200", "H200 settings"), ("cudagraph,moecfggh200", "GH200-tuned settings"), ("cudagraph,ep", "EP"), ("cudagraph,ep,moecfggh200", "EP, GH200-tuned settings")]
 LONG = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,chunk32768", "prefill budget 32,768")]
 UNI = [("cudagraph,uniform", "TP, uniform routing"), ("cudagraph,ep", "EP"), ("cudagraph,ep,uniform", "EP, uniform routing"),
-       ("cudagraph,dp", "4 copies, one per GPU"), ("cudagraph,dp,ep", "4 engines + EP (all-to-all)")]
+       ("cudagraph,dp", "DP attention, experts sliced"), ("cudagraph,dp,ep", "DP attention + EP")]
 UNISUB = "Against TP with CUDA graphs; uniform routing replaces the router with random experts (text is meaningless, cost is not)"
 MOESUB = "Against TP with CUDA graphs and vLLM's fallback MoE kernel settings, real-text prompts"
 levers("serve_levers", "4088844", LEVERS, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load")
