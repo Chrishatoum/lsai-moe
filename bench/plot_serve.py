@@ -195,7 +195,18 @@ def batching():
     save("serve_batching", W, H, "Throughput levels off by 512 requests at once on all three models",
          "Throughput and time per token as the number of concurrent requests doubles", b)
 
-cudagraph(); tp_ep(); batching(); best(); peak(); peak_ratio(); gptoss(); cg1024()
+def nodes():
+    g = []
+    for m, one, two in ((Q, "4144953", "4156069"), (M, "4144954", "4156070")):
+        for c in (128, 256, 512):
+            a, b = mean(one, "cudagraph,dp,ep", c), mean(two, "cudagraph,dp,ep", 2 * c)
+            g.append(((NAME[m], "%d per engine" % (c // 4)), [a, b], ("%+.0f%%" % (100 * (b / a - 1))).replace("-", "\u2212")))
+    bars("serve_nodes", "EP over two nodes: Qwen3 loses 53\u201360%, Mixtral 31\u201345% against one node",
+         "One engine per GPU with EP, same requests per engine; vLLM's all-to-all (all-gather + reduce-scatter) over Slingshot",
+         [("1 node, 4 GPUs", BLUE), ("2 nodes, 8 GPUs", ORANGE)], g,
+         "Generated tokens/s per GPU, real-text prompts, mean of 3 repeats. Jobs 4144953/4144954 (1 node) and 4156069/4156070 (2 nodes).")
+
+cudagraph(); tp_ep(); batching(); best(); peak(); peak_ratio(); gptoss(); cg1024(); nodes()
 levers("serve_levers", "4088844", LEVERS, "Qwen3-30B-A3B: only the FP8 KV cache beats the reference at high load")
 levers("serve_levers_mixtral", "4092024", [LEVERS[0]] + LEVERS[4:], "Mixtral-8x7B: no setting beats the reference by more than the noise")
 levers("serve_attn", "4108474", [("cudagraph,attnflashinfer", "FlashInfer"), ("cudagraph,attntriton_attn", "Triton")],
