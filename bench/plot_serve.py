@@ -408,8 +408,8 @@ def granularity():
             b += '<rect x="%.1f" y="%.1f" width="34" height="40" rx="4" fill="none" stroke="%s" stroke-dasharray="4 3"/>' % (xs(i) - 17, bot - 40, INK3)
             b += text(xs(i), bot - 15, "TBD", "middle", fill=INK3, size=10, weight=650)
         else:
-            b += bar(xs(i) - 17, 34, ys(v), bot, BLUE, "%s: measured +%.1f ms per step" % (gm, v)) + text(xs(i), ys(v) - 6, "%.1f" % v, "middle", size=10.5)
-    for vals_, col, dash, lab in ((pv, ORANGE, "", "vLLM's exchange (prediction)"), (ps, AQUA, ' stroke-dasharray="6 4"', "sparse exchange (prediction)")):
+            b += bar(xs(i) - 17, 34, ys(v), bot, BLUE, "%s: measured +%.1f ms per step" % (gm, v)) + text(xs(i), ys(v) + 16, "%.1f" % v, "middle", fill=SURF, size=10.5, weight=650)
+    for vals_, col, dash, lab in ((pv, INK, "", "vLLM's exchange (prediction)"), (ps, AQUA, ' stroke-dasharray="6 4"', "sparse exchange (prediction)")):
         b += '<polyline fill="none" stroke="%s" stroke-width="2"%s points="%s"/>' % (col, dash, " ".join("%.1f,%.1f" % (xs(i), ys(v)) for i, v in enumerate(vals_)))
         for i, v in enumerate(vals_):
             b += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (xs(i), ys(v), col, SURF, tip("%s, %s: %.1f ms" % (GS[i], lab, v)))
@@ -419,6 +419,7 @@ def granularity():
     xr = lambda i: x1 + 30 + i * (pw - 60) / 4.0
     series = [("1 GPU, no communication", "cudagraph,uniform,gpu1", 1, 128, GREY), ("TP=4", "cudagraph,uniform", 1, 512, LBLUE),
               ("DP attention + EP, 1 node", "cudagraph,uniform,dp,ep", 1, 512, BLUE), ("DP attention + EP, 2 nodes", "cudagraph,uniform,dp,ep", 2, 1024, ORANGE)]
+    b += legend([(l.replace("DP attention", "DP").replace(", no communication", ""), c) for l, _, _, _, c in series], x1, 86)
     tv = [[gmean(gm, lv, n, c) for gm in GS] for _, lv, n, c, _ in series]
     ymax2 = max([v for row in tv for v in row if v] or [10000])
     st = nice(ymax2 / 5.0)
@@ -437,9 +438,9 @@ def granularity():
     if not any(v for row in tv for v in row):
         b += text(x1 + pw / 2, (top + bot) / 2, "TBD: granularity sweep pending", "middle", fill=INK3, size=13, weight=650)
     b += text(x1 + pw / 2, bot + 40, "granularity", "middle", fill=INK3, size=11.5)
-    b += legend([("measured, 2 nodes − 1 node", BLUE), ("vLLM's exchange, predicted", ORANGE), ("sparse exchange, predicted", AQUA), ("1 GPU", GREY), ("TP=4", LBLUE)])
+    b += legend([("measured", BLUE), ("vLLM exchange, predicted", INK), ("sparse, predicted", AQUA)], x0, 86)
     save("serve_granularity", W, H + 20, "Granularity sweep: same work per token, experts from 8 × 8,192 (g1) to 128 × 512 (g16)",
-         "Training's g1–g16 shapes served by vLLM with random weights and uniform routing; right: DP attention + EP in blue (1 node) and orange (2 nodes)", b,
+         "Training's g1–g16 shapes served by vLLM with random weights and uniform routing, 128 requests per GPU; 2 nodes minus 1 node on the left", b,
          "Prediction made before the sweep from the Qwen3 and Mixtral points (%.2f ms per inter-node exchange + bytes at 40 GB/s, theory/serve_comm.py), "
          "at 128 requests per engine: vLLM sends every token to every GPU, so its cost is the same for every g; a sparse exchange grows with the experts per token." % alpha)
 

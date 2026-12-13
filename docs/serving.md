@@ -26,7 +26,7 @@ Jobs 4156079, 4156080, 4108483 (gpt-oss-120b at 1,024; 4113254 at 512) and 41718
 - **CUDA graphs are by far the largest lever**: 1.7–7.4× on the fine-grained models and 1.1–3.4× on Mixtral, largest at low load. The gain shrinks as the load grows, because the cost they remove is fixed per step.
 - **The FP8 KV cache is the only other lever that helps on three of the four models, and it works through memory, not speed**: +3–4% at 512 requests at once on Qwen3-30B-A3B and Mixtral, +6–11% with 16k-token prompts, +24% on Qwen3-235B, whose weights leave room for only 377 requests. It does not help gpt-oss-120b (−5%).
 - **Where the experts live matters more than any kernel setting.** On one node EP never beats TP, and the coarse model loses more (Mixtral −17%, Qwen3 −1 to −7%). At high load one engine per GPU for attention, with the experts still sliced across the 4 GPUs (DP attention), gives Qwen3's best number, +10% over TP.
-- **The network is where it hurts.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%. The cost is a fixed latency of about 0.2 ms per exchange, two per MoE layer, not bytes: Qwen3 loses more because it has more layers and less work per step. Whether granularity itself matters is tested with the training models (section 10): TBD.
+- **The network is where it hurts.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%. The cost is a fixed latency of about 0.2 ms per exchange, two per MoE layer, not bytes: Qwen3 loses more because it has more layers and less work per step. With the training models (section 10), the same 0.2 ms per exchange predicted the two-node cost within 5–14% for every granularity, and going from g4 to g16 (4× more experts per token) raised it by only 11%.
 - **Many levers do not help, and we kept the evidence**: vLLM's expert load balancing (−3% against EP), our load-aware placement (+2–4% over EP, still behind TP), FP8 weights under TP through our plugin (−13%), our GH200-tuned MoE kernel settings (−14% to +5% against vLLM's fallback, mostly slower), other attention kernels and prefill budgets.
 
 ![Every serving lever on every model](img/serve_matrix.svg)
@@ -652,13 +652,21 @@ Settings per model: one GPU alone, without any communication (lever `gpu1`, a qu
 
 | Model | Experts × width, per token | 1 GPU | TP=4 | DP attention, sliced | DP attention + EP, 1 node | DP attention + EP, 2 nodes | Extra ms per step on 2 nodes (predicted 8.4) |
 |---|---|---|---|---|---|---|---|
-| g1 | 8 × 8,192, 1 | TBD | TBD | TBD | TBD | TBD | TBD |
-| g2 | 16 × 4,096, 2 | TBD | TBD | TBD | TBD | TBD | TBD |
-| g4 | 32 × 2,048, 4 | TBD | TBD | TBD | TBD | TBD | TBD |
-| g8 | 64 × 1,024, 8 | TBD | TBD | TBD | TBD | TBD | TBD |
-| g16 | 128 × 512, 16 | TBD | TBD | TBD | TBD | TBD | TBD |
+| g1 | 8 × 8,192, 1 | 8,709 | TBD | TBD | TBD | TBD | TBD |
+| g2 | 16 × 4,096, 2 | 9,142 | TBD | TBD | TBD | 4,651 | TBD |
+| g4 | 32 × 2,048, 4 | 8,913 | 4,945 | 8,694 | 8,436 | 4,837 | **7.2** |
+| g8 | 64 × 1,024, 8 | 9,029 | 4,609 | 8,446 | 8,194 | 4,992 | **7.5** |
+| g16 | 128 × 512, 16 | 8,799 | 5,417 | 8,355 | 8,437 | 4,893 | **8.0** |
 
-Tokens/s per GPU at 128 requests per GPU. Jobs 4173527–4173532 (1 node: g1, g2, g4, g8, g16) and 4173533–4173537 (2 nodes), running.
+Tokens/s per GPU at 128 requests per GPU, means of 3 repeats (repeats within 6% of each other, up to 12% for TP=4). Extra time per step = median time per token on 2 nodes at 1,024 requests at once minus 1 node at 512. At 64 requests per GPU the extra time is 7.1, 7.1 and 7.9 ms (predicted 7.6). Jobs 4173529, 4173530, 4173532 (1 node: g4, g8, g16) and 4173534–4173537 (2 nodes: g2, g4, g8, g16). g1 and g2 on 1 node (4173527, 4173528) and g1 on 2 nodes (4173533) were preempted five times within minutes of starting and are queued again; their few finished points are in the table.
+
+**What it shows**
+
+- **The prediction holds.** Two nodes add 7.2–8.0 ms per step, against 8.4 ms predicted from the Qwen3 and Mixtral points alone, 5–14% below. The model was fitted on two real models with 32 and 48 layers and predicted a third shape with 16 layers that it had never seen.
+- **Granularity barely moves the network cost.** From g4 to g16 the experts per token go up 4×, and the extra time rises by 0.8 ms (+11%). A sparse exchange would rise by 1.9 ms (+26%); vLLM's exchange predicts no rise. The cost is a fixed latency per exchange: 2 per layer × 16 layers × 0.21 ms = 6.8 ms of the 7.2–8.0.
+- **Granularity does not cost the kernels either.** Alone on one GPU, g1 to g16 stay within 8,709–9,142 tokens/s per GPU (±3%, the noise). At 128 requests per GPU the expert GEMMs are small and memory-bound for every g, so slicing them finer changes little.
+- **For a model this small, every GPU-to-GPU exchange is the cost.** TP=4 runs at 51–62% of the speed of one GPU alone, because it exchanges after every layer for little work. One engine per GPU (DP attention) gets back to within 2–9% of the single GPU, with or without EP. Going to two nodes costs 39–43% of that, for every g.
+- **For serving, the answer to the research question is "not with vLLM's exchange".** Finer experts do not hit a communication cliff, because vLLM sends every token to every GPU whatever the granularity. The network cost is set by the number of exchanges (layers) and their latency, not by the experts per token. A sparse exchange would make the cost grow with g, which is the regime training is in.
 
 ## Unoptimised and best numbers
 
@@ -708,7 +716,7 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 Templates for results not yet measured; rerun `python3 bench/parse.py` and `python3 bench/plot_serve.py` when they land, then copy the numbers in.
 
-**Running now:** the granularity sweep (section 10); Mixtral and Qwen3-235B with DP attention, which we had wrongly skipped:
+**Running now:** g1 and g2 of the granularity sweep (section 10); Mixtral and Qwen3-235B with DP attention, which we had wrongly skipped:
 
 | Model | Setting | 512 at once | 1,024 at once | Against the previous best | Job |
 |---|---|---|---|---|---|
@@ -780,6 +788,9 @@ The cause is not kernel compilation: the compile warnings in the server logs are
 | done | Largest model: Qwen3-235B-A22B (FP8, 239 GB) | loads with TP=4 in stock vLLM; 1,389 tokens/s per GPU at 512 at once with the FP8 KV cache (+24%); EP and kernel settings change nothing |
 | done | GH200 MoE kernel tuning with vLLM's method | the tuned settings are 4–14% slower in serving than vLLM's fallback; the H200's gain Mixtral 6%. Not contributed upstream |
 | done | Qwen3-235B-A22B unoptimised server | 642 at 512 requests at once: best setting 2.2×, CUDA graphs 1.7× |
+| done | Network cost model (`theory/serve_comm.py`) | 0.21 ms per inter-node exchange, 2 per MoE layer, fits Qwen3 and Mixtral on 2 nodes; bytes explain 8–31% |
+| done | Granularity sweep g4–g16, training shapes, 1 and 2 nodes | two nodes add 7.2–8.0 ms per step against 8.4 predicted before the run; 1 GPU flat across g (±3%) |
+| running | Granularity sweep g1–g2 | preempted five times, queued again (4173527, 4173528, 4173533) |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
 
