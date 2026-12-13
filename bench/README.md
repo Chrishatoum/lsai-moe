@@ -192,3 +192,42 @@ Each job writes `results/spec-graph-{a,b}-JOBID-a0.csv`. Regenerate with
 Compare five drafts with default and extended capture within each seed.
 If coverage recovers at 96 and 128 but throughput does not, graph fallback
 alone cannot explain the slowdown.
+
+### Prefix routing across replicas
+
+From the repository root with the same EDF and corpus as the prefix experiment:
+
+```bash
+mkdir -p results/logs
+for seed in 1 2; do sbatch --job-name="route-$seed" bench/serve/traffic/routing.sbatch "$seed"; done
+```
+
+Each seed compares Qwen3 TP4 with four independent TP1 servers on one GH200
+node. Prefix caching is on, with 24 GiB of KV cache per GPU in both layouts.
+The 512 prefixes of 768 tokens occupy 393,216 positions before suffixes and
+outputs. This intentionally puts pressure on a single replica's cache.
+Use the server logs for actual capacity. At most 256 requests are in flight
+across the node. Each prompt ends in a distinct 256-token window of War and
+Peace and generates 512 tokens greedily. The client sends exact token IDs.
+
+For each seed and demand pattern, all policies see the same request sequence.
+Uniform demand samples all keys equally. Hot demand sends 35% to key zero
+and samples the others uniformly. Round-robin and fewest outstanding requests
+ignore keys. Hash routes key k to server k mod 4. Bounded routing keeps this
+assignment unless the home has at least eight more outstanding requests than
+the least busy replica. TP4 has a single shared cache. Seed 2 reverses the
+order of the layouts and the points within each layout.
+
+A fresh cache salt per point prevents reuse from preceding workloads. Warm
+768 requests, drain, then measure 1,536 more. The non-streaming client checks
+the returned token counts. Server TTFT includes queue plus prefill. TPOT is
+the server's mean gap per request. Throughput includes client overhead and
+drain, divided by four GPUs. Cache hit percentage counts reused prompt tokens.
+Full-prefix percentage counts requests reusing at least 768 tokens. Imbalance
+is peak over mean replica request count or time-integrated in-flight load.
+These timings are distinct from the client-side streaming experiment.
+
+The server logs and per-request records are in `results/logs/routing-*`.
+Rebuild a job CSV with `python3 -m bench.serve.traffic.routing routing-JOB-a0 SEED report`.
+Compare policies within the same seed and pattern. Check hit rates and load
+imbalance alongside throughput and p99 latency.
