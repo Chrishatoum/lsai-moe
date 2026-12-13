@@ -231,3 +231,37 @@ The server logs and per-request records are in `results/logs/routing-*`.
 Rebuild a job CSV with `python3 -m bench.serve.traffic.routing routing-JOB-a0 SEED report`.
 Compare policies within the same seed and pattern. Check hit rates and load
 imbalance alongside throughput and p99 latency.
+
+### Mixed prompt lengths and streaming interference
+
+```bash
+mkdir -p results/logs
+for seed in 1 2; do sbatch --job-name="mixed-$seed" bench/serve/traffic/mixed.sbatch "$seed"; done
+```
+
+Each Qwen3 TP4 job starts a fresh server for each chunked prefill budget
+(2,048, 8,192 and 32,768 total scheduled tokens per step). Prefix caching is
+off. The client generates a trace of 800 arrivals with exponentially spaced
+gaps rescaled to 12 requests/s. At 0%, 5%, 10% and 25% long prompts, the same
+arrivals are replayed without waiting for earlier requests. Short inputs
+contain 256 tokens. For nested subsets of arrivals, extend the same text to
+16,384 tokens. All responses generate exactly 128 tokens. Each point warms
+up separately on 32 short and 4 long requests. Seed 2 reverses both orders.
+
+The primary comparison is short-request p99 inter-token latency (ITL) against
+the all-short control at the same budget and seed. Also compare budgets at
+fixed mix. Changing the mix changes total prefill work. Long-only tail
+estimates are especially noisy at 5% (40 requests). ITL pools individual
+client-observed token gaps within a class. TPOT averages gaps per request.
+The p99 maximum gap uses each request's single longest pause. The client
+validates every streamed token, records scheduling lag separately, and times
+TTFT from dispatch. Throughput includes drain. At this fixed arrival rate it
+measures delivered traffic, not peak capacity. The node totals are repeated
+on both class rows. Do not add those columns together.
+
+Per-request gaps in microseconds and arrival times in seconds are in
+`results/logs/mixed-*.jsonl.gz`. To verify arrival pairing and regenerate
+the 21 class rows per seed, run
+`python3 -m bench.serve.traffic.mixed mixed-JOB-a0 SEED report`.
+Run the workload tests with Python 3.12 and aiohttp using
+`python3 -m unittest bench.serve.traffic.test_routing bench.serve.traffic.test_mixed`.
