@@ -329,7 +329,8 @@ vLLM can replace the router with uniformly random experts (`VLLM_MOE_ROUTING_SIM
 | Mixtral-8x7B | real | 2,377 | 1,970 | −17% |
 | Mixtral-8x7B | uniform | 2,380 | 1,996 | −16% |
 
-- **Uneven load is not the main cost of EP.** With perfectly even routing EP still loses 4% on Qwen3 and 16% on Mixtral. On Qwen3, even load closes about 3 of the 7 points; on Mixtral, whose load is already fairly even (0.88), it closes none.
+- **The skew of real routing is not the main cost of EP.** With routing that is even on average, EP still loses 4% on Qwen3 and 16% on Mixtral. On Qwen3, even routing closes about 3 of the 7 points; on Mixtral, whose load is already fairly even (0.88), it closes none.
+- **But even routing is uneven step by step.** Each decode step draws its experts at random, so the busiest GPU still gets more than the mean: 4.4% on Qwen3 and 8.5% on Mixtral at 256 requests at once (24% for Mixtral at 32; simulated as in [section 10](#10-granularity-sweep-with-the-training-models), where this imbalance explains EP's penalty across g1–g16). That could account for all of Qwen3's remaining 4% and about half of Mixtral's 16%. Coarse experts are hit harder because a step has fewer token-expert pairs to average over.
 - **Uniform routing slows Qwen3 itself**: −8% with TP at 256 requests at once and −24% at 32. A likely reason, not yet checked: real routing sends a batch's tokens to fewer distinct experts than random routing, so fewer expert weights are read per step. Mixtral, where a batch touches all 8 experts either way, is unaffected.
 - What remains is how EP splits the work: with TP each GPU runs a slice of every expert, with EP whole experts on a quarter of the GPUs. Both run vLLM's Triton MoE kernel with untuned settings (see [Kernels](#moe-kernel-settings-vllm-has-none-for-gh200)), so part of the gap may come from those settings fitting one shape better than the other.
 
@@ -805,7 +806,7 @@ The cause is not kernel compilation: the compile warnings in the server logs are
 | done | EPLB, Mixtral (#10) | EP −16% against TP at 256 requests at once; EPLB moved experts 11 times and changed nothing |
 | done | Long prompts (16,384 tokens), Qwen3 (#12) | 444 tokens/s per GPU at 256 requests at once; FP8 KV cache +11% and the first-token wait falls from 20 s to 2.2 s |
 | done | CUDA graphs up to batch 1,024, Mixtral (#8) | +3% at 1,024 requests at once; 2,954 is Mixtral's best so far |
-| done | Uniform-routing control (#9) | EP still trails TP with perfectly even routing (Qwen3 −4%, Mixtral −16%): uneven load is not the main cost |
+| done | Uniform-routing control (#9) | EP still trails TP with routing even on average (Qwen3 −4%, Mixtral −16%); the step-by-step imbalance left by random routing (4.4% and 8.5%) may explain all of Qwen3's gap and half of Mixtral's |
 | done | Four engines with an all-to-all (DP + EP) (#9) | Qwen3 −5%, Mixtral −18% against TP at 256 requests at once; level with vLLM's default EP |
 | done | Per-expert load and load-aware placement maps (#10) | Qwen3's busiest GPU carries 1.4× the average expert load; our placement brings it to 1.07× on unseen steps |
 | done | FP8 weights under TP=4 through our vLLM plugin (#11) | loads and gives coherent text, but 13–15% slower than BF16 TP |
