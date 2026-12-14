@@ -284,9 +284,9 @@ def peak_ratio():
         a, b = pt(base, "baseline", 512), pt(top, "cudagraph,fp8kv", 512)
         g.append(((NAME[m], "512 requests at once"), [a, b], ratio(a, b)))
     bars("serve_peak_ratio", "At 512 requests at once the gain over the unoptimised server shrinks",
-         "Unoptimised server (eager, TP=4) against CUDA graphs + FP8 KV cache, both at 512 requests at once, real-text prompts",
+         "Unoptimised server (eager, TP=4) against CUDA graphs + FP8 KV cache, real-text prompts",
          [("unoptimised (eager)", GREY), ("CUDA graphs + FP8 KV cache", BLUE)], g,
-         "Generated tokens/s per GPU, whiskers the range of the repeats. Unoptimised: 2 repeats (jobs 4113255, 4113256); best: 3 (4108481, 4108485).", W=600)
+         "Generated tokens/s per GPU, whiskers the range of the repeats. Unoptimised: 2 repeats (jobs 4113255, 4113256); best: 3 (4108481, 4108485).", W=880)
 
 def gptoss():
     g = [((NAME[G], "%d requests at once" % c), [pt("4113254", "baseline", c), pt("4113254", "cudagraph", c)],
@@ -294,7 +294,7 @@ def gptoss():
     bars("serve_gptoss", "gpt-oss-120b: CUDA graphs give 2.9× at 256 and 2.0× at 512 requests at once",
          "Unoptimised server against CUDA graphs, TP=4, MXFP4 weights, real-text prompts",
          [("unoptimised (eager)", GREY), ("CUDA graphs", BLUE)], g,
-         "Generated tokens/s per GPU, means of 3 repeats, whiskers their range (job 4113254).", W=600)
+         "Generated tokens/s per GPU, means of 3 repeats, whiskers their range (job 4113254).", W=880)
 
 def big():
     job, L = "4171842", ("baseline", "cudagraph", "cudagraph,fp8kv")
@@ -311,7 +311,7 @@ def cg1024():
             v = [pt(job, l, c) for l in ("cudagraph", "cudagraph,cg1024", "cudagraph,cg1024,fp8kv")]
             g.append(((NAME[m], "{:,} requests at once".format(c)), v, change(v[0], v[1])))
     bars("serve_cg1024", "Graphs up to batch 1,024 recover the drop at 1,024 requests on Qwen3 (+23%), little on Mixtral (+3%)",
-         "TP=4 with CUDA graphs captured up to batch 512 (vLLM's default) or 1,024, real-text prompts; above each group: graphs to 1,024 against to 512",
+         "TP=4, CUDA graphs captured up to batch 512 (vLLM's default) or 1,024, real-text prompts; above: graphs to 1,024 against to 512",
          [("graphs up to 512 (default)", BLUE), ("graphs up to 1,024", ORANGE), ("graphs up to 1,024 + FP8 KV cache", AQUA)], g,
          "Generated tokens/s per GPU, means of 3 repeats, whiskers their range; Qwen3 in job 4115844, Mixtral in job 4115845.")
 
@@ -320,7 +320,7 @@ def nodes():
     for m, one, two in ((Q, "4144953", "4156069"), (M, "4144954", "4156070")):
         for c in (128, 256, 512):
             a, b = pt(one, "cudagraph,dp,ep", c), pt(two, "cudagraph,dp,ep", 2 * c)
-            g.append(((NAME[m], "%d requests per engine" % (c // 4)), [a, b], change(a, b)))
+            g.append(((NAME[m], "%d per engine" % (c // 4)), [a, b], change(a, b)))
     bars("serve_nodes", "EP over two nodes: Qwen3 loses 53–60%, Mixtral 31–45% against one node",
          "One engine per GPU with EP at the same requests per engine; vLLM's all-to-all (all-gather + reduce-scatter) over Slingshot",
          [("1 node, 4 GPUs", BLUE), ("2 nodes, 8 GPUs", ORANGE)], g,
@@ -337,7 +337,7 @@ def dp():
     bars("serve_dp", "At high load DP attention overtakes TP on Qwen3; with EP it never does on Mixtral",
          "TP=4 against one engine per GPU for attention (DP), experts placed whole (EP) or sliced as in TP, CUDA graphs, real-text prompts",
          [("TP=4", BLUE), ("DP attention + EP", ORANGE), ("DP attention, experts sliced", AQUA)], g,
-         "Generated tokens/s per GPU, means of 3 repeats, whiskers their range (jobs 4144953, 4144954). Mixtral was not run with sliced experts.", W=1060)
+         "Generated tokens/s per GPU, means of 3 repeats, whiskers their range (jobs 4144953, 4144954). Mixtral with sliced experts, run later at 512 and 1,024: +1% and +10% over TP (job 4174778, section 5).", W=1060)
 
 def batching():
     W, H, top, bot, pw = 880, 440, 132, 352, 330
@@ -387,7 +387,7 @@ def comm_fit():
 
 def granularity():
     alpha, _ = serve_comm.fit_alpha()
-    W, H, top, bot, pw = 1060, 470, 140, 362, 420
+    W, H, top, bot, pw = 1060, 425, 140, 362, 420
     b = ""
     # left: extra time per step on 2 nodes, measured against the two predictions
     x0 = 80
@@ -449,12 +449,85 @@ def granularity():
          "vLLM sends every token to every GPU, so its cost is the same for every g; a sparse exchange grows with the experts per token. 4 nodes cost more than predicted: the latency per exchange grows with the GPUs. "
          "* g1 on 4 nodes: 8 experts on 16 GPUs, half hold none." % alpha)
 
+def imbalance():
+    pts = []
+    for b, kind in ((64, "fit"), (128, "fit"), (32, "test")):
+        for gm in GS:
+            dp, ep = gmean(gm, "cudagraph,uniform,dp", 1, 4 * b), gmean(gm, "cudagraph,uniform,dp,ep", 1, 4 * b)
+            if dp and ep:
+                pts.append((gm, b, kind, serve_comm.imbalance(int(gm[1:]), b, trials=300), 100 * (1 - ep / dp)))
+    fit = [p for p in pts if p[2] == "fit"]
+    f = sum(x * y for *_, x, y in fit) / sum(x * x for *_, x, y in fit)
+    W, x0, x1, top, bot = 880, 90, 840, 130, 420
+    lim = 5 * math.ceil(max(max(p[3], p[4]) for p in pts) * 1.1 / 5)
+    X = lambda v: x0 + (x1 - x0) * v / lim
+    Y = lambda v: bot - (bot - top) * v / lim
+    b = yaxis(x0, x1, top, bot, lim, 5, "{:.0f}%")
+    for t in range(0, lim + 1, 5):
+        b += text(X(t), bot + 18, "%d%%" % t, "middle", fill=INK3, size=11)
+    b += text((x0 + x1) / 2, bot + 38, "busiest GPU's extra expert load under uniform routing, simulated", "middle", fill=INK3, size=11.5)
+    b += text(x0, top - 14, "EP's loss against sliced experts, measured", fill=INK, size=13, weight=650)
+    b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-dasharray="2 3"/>' % (X(0), Y(0), X(lim), Y(lim), AXIS)
+    b += text(X(lim * 0.93), Y(lim * 0.93) - 8, "if the whole step were expert work", "end", fill=INK3, size=10.5)
+    b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2" stroke-dasharray="6 4"/>' % (X(0), Y(0), X(lim), Y(f * lim), INK)
+    b += text(X(lim * 0.97), Y(f * lim * 0.97) - 12, "measured = %.2f × simulated" % f, "end", fill=INK, size=11, weight=650)
+    b += text(X(4.8), Y(0.9), "unlabelled: g4 to g16, and g2 at 128 per GPU", fill=INK3, size=10.5)
+    col = {32: AQUA, 64: ORANGE, 128: BLUE}
+    for gm, bb, kind, x, y in pts:
+        c = col[bb]
+        b += '<circle cx="%.1f" cy="%.1f" r="5.5" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (X(x), Y(y), c if kind == "test" else SURF, c, tip(
+            "%s, %d requests per GPU: simulated %.1f%%, measured %.1f%%%s" % (gm, bb, x, y, ", predicted before the run" if kind == "test" else "")))
+        if x > 7:
+            b += text(X(x) + 9, Y(y) + 4, gm, fill=INK2, size=10.5)
+    b += legend([("64 per GPU, fitted", None), ("128 per GPU, fitted", None), ("32 per GPU, predicted before the run", AQUA)])
+    b = b.replace('fill="%s" stroke="%s" stroke-dasharray="3 2"/>' % (SURF, INK3), 'fill="%s" stroke="%s" stroke-width="2"/>' % (SURF, ORANGE), 1).replace(
+        'fill="%s" stroke="%s" stroke-dasharray="3 2"/>' % (SURF, INK3), 'fill="%s" stroke="%s" stroke-width="2"/>' % (SURF, BLUE), 1)
+    save("serve_imbalance", W, bot + 84, "With EP, the busiest GPU sets the step: coarse experts lose more, as the load imbalance predicts",
+         "Training's g1–g16 shapes on 1 node, uniform routing; EP (whole experts per GPU) against DP attention with experts sliced, at the same requests per GPU", b,
+         "Simulation in theory/serve_comm.py (imbalance). Line: least squares through zero on the hollow points, fitted after the 64 and 128 points were measured; the 32-per-GPU points (g1, g2, g16) were predicted before they ran. "
+         "256 per GPU is left out: the servers are past their peak there and repeats spread up to 25%.")
+
+def scaling():
+    alpha, _ = serve_comm.fit_alpha()
+    W, top, bot, pw = 1060, 140, 380, 420
+    b = ""
+    for p, per in enumerate((64, 128)):
+        x0 = 80 + p * (pw + 110)
+        xs = lambda n: x0 + 40 + (pw - 130) * {1: 0, 2: 0.5, 4: 1}[n]
+        pre = {n: serve_comm.extra_ms("vllm", 2048, 16, 4, per, n, alpha) if n > 1 else 0 for n in (1, 2, 4)}
+        ring = {n: serve_comm.extra_ms_ring("vllm", 2048, 16, 4, per, n, alpha) if n > 1 else 0 for n in (1, 2, 4)}
+        meas = [(gm, n, gmean(gm, "cudagraph,uniform,dp,ep", n, 4 * per * n, "p50_tpot_ms") - gmean(gm, "cudagraph,uniform,dp,ep", 1, 4 * per, "p50_tpot_ms"))
+                for gm in GS for n in (2, 4) if gmean(gm, "cudagraph,uniform,dp,ep", n, 4 * per * n) and gmean(gm, "cudagraph,uniform,dp,ep", 1, 4 * per)]
+        ymax = 5 * math.ceil(max([v for *_, v in meas] + list(ring.values())) * 1.15 / 5)
+        ys = lambda v: bot - (bot - top) * v / ymax
+        b += text(x0, top - 18, "%d requests per GPU" % per, fill=INK, size=13, weight=650) + yaxis(x0, x0 + pw, top, bot, ymax, 5)
+        for n in (1, 2, 4):
+            b += text(xs(n), bot + 20, "%d node%s, %d GPUs" % (n, "s" if n > 1 else "", 4 * n), "middle", fill=INK, size=12, weight=600)
+        for d, col, dash, lab in ((pre, INK, "", "predicted before the run"), (ring, ORANGE, ' stroke-dasharray="6 4"', "latency per exchange grows with the ring, fitted after")):
+            b += '<polyline fill="none" stroke="%s" stroke-width="2"%s points="%s"/>' % (col, dash, " ".join("%.1f,%.1f" % (xs(n), ys(d[n])) for n in (1, 2, 4)))
+            b += text(x0 + pw - 2, ys(d[4]) + 4, "%.1f" % d[4], "end", fill=col, size=11, weight=650)
+        for i, (gm, n, v) in enumerate(meas):
+            j = GS.index(gm) - 2
+            off = gm == "g1" and n == 4
+            b += '<circle cx="%.1f" cy="%.1f" r="5" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (xs(n) + 12 * j, ys(v), SURF if off else BLUE, BLUE if off else SURF, tip(
+                "%s, %d nodes: +%.1f ms per step%s" % (gm, n, v, " (8 experts on 16 GPUs: half hold none)" if off else "")))
+            if n == 4:
+                cx = xs(n) + 12 * j
+                b += {"g1": text(cx - 9, ys(v) + 4, gm, "end", fill=INK2, size=10.5), "g4": text(cx, ys(v) + 19, gm, "middle", fill=INK2, size=10.5),
+                      "g16": text(cx + 9, ys(v) + 4, gm, fill=INK2, size=10.5)}.get(gm, "")
+        b += text(x0 + pw / 2, bot + 40, "", "middle")
+    b += legend([("measured, g1 to g16", BLUE), ("predicted before the run (0.21 ms per exchange + bytes)", INK), ("latency growing with the GPUs, fitted after", ORANGE)])
+    save("serve_scaling", W, bot + 62, "The cost of each added node: two nodes as predicted, four nodes more than predicted",
+         "Extra median time per decode step against 1 node, training's g1–g16 shapes, DP attention + EP, uniform routing", b,
+         "Predicted line: the model fitted on Qwen3 and Mixtral (2 nodes) with the measured all-to-all bandwidth (40 GB/s on 8 GPUs, 25 GB/s on 16). Dashed: the same with the latency per exchange "
+         "scaled by the ring steps (15 on 16 GPUs against 7 on 8), an explanation found after the 4-node run. On 2 nodes the dots run g1 to g16 from left to right. Hollow: g1 on 4 nodes, where half the GPUs hold no expert.")
+
 # ---------- per-lever change charts ----------
 
 def levers(name, job, rows, title, sub="Each serving lever on its own, on top of TP=4 with CUDA graphs, real-text prompts", concs=(32, 256), reps=2):
     W, rh, y0, x00, pw, n = 880, 32, 150, 230, 286, len(rows)
     ds = [100 * (v / mean(job, "cudagraph", c) - 1) for c in concs for lv, _ in rows for v in vals(job, lv, c)]
-    lo, hi = min(-10, 10 * math.floor((min(ds) - 4) / 10)), max(10, 10 * math.ceil((max(ds) + 4) / 10))
+    lo, hi = min(-10, 10 * math.floor((min(ds) - 7) / 10)), max(10, 10 * math.ceil((max(ds) + 7) / 10))
     b = legend([("faster", BLUE), ("slower", RED), ("within ±3%, the run-to-run noise", GREY)])
     for p, c in enumerate(concs):
         x0 = x00 + p * (pw + 44)
@@ -488,7 +561,7 @@ def levers(name, job, rows, title, sub="Each serving lever on its own, on top of
     save(name, W, y0 + n * rh + 56, title, sub, b,
          "Change in generated tokens/s per GPU against TP + CUDA graphs in the same job (%s). Bars are means of %d repeats, whiskers their range." % (job, reps))
 
-headline(); matrix(); comm_fit(); granularity()
+headline(); matrix(); comm_fit(); granularity(); imbalance(); scaling()
 cudagraph(); tp_ep(); batching(); best(); peak(); peak_ratio(); gptoss(); big(); cg1024(); nodes(); dp()
 LEVERS = [("cudagraph,fp8kv", "FP8 KV cache"), ("cudagraph,ep", "EP, BF16 weights"), ("cudagraph,ep,fp8w", "EP + FP8 weights"),
           ("cudagraph,ep,int4w", "EP + INT4 weights"), ("cudagraph,chunk2048", "prefill budget 2,048"), ("cudagraph,chunk32768", "prefill budget 32,768")]
@@ -515,7 +588,7 @@ levers("serve_long", "4113447", LONG, "Qwen3-30B-A3B, 16,384-token prompts: the 
 levers("serve_long_mixtral", "4139688", LONG, "Mixtral-8x7B, 16,384-token prompts: the FP8 KV cache gains 6% and cuts the first-token wait 13-fold",
        "Each lever on its own, on top of TP=4 with CUDA graphs, 16,384 tokens in, 512 out, real-text prompts")
 levers("serve_uniform", "4115846", UNI, "Qwen3-30B-A3B: with uniform routing EP still trails TP (−4% at 256)", UNISUB)
-levers("serve_uniform_mixtral", "4115847", UNI[:3] + UNI[4:], "Mixtral-8x7B: uniform routing changes nothing, so uneven load explains none of EP's loss", UNISUB)
+levers("serve_uniform_mixtral", "4115847", UNI[:3] + UNI[4:], "Mixtral-8x7B: routing even on average still leaves EP 16% behind TP", UNISUB)
 levers("serve_fp8tp", "4115850", [("cudagraph,fp8tp", "FP8 weights, TP (our plugin)"), ("cudagraph,fp8tp,fp8kv", "FP8 weights, TP + FP8 KV"),
        ("cudagraph,ep,fp8w", "FP8 weights, EP")], "Qwen3-30B-A3B: FP8 weights now load under TP=4, but run 13–15% slower than BF16",
        "Against BF16 TP with CUDA graphs, real-text prompts; FP8 under TP uses the Triton kernel with 64×64 blocks", (256, 512), 3)
