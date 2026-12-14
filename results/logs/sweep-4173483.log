@@ -32,3 +32,19 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 srun: error: nid006069: task 0: Terminated
 srun: Terminating StepId=4173483.0
 srun: Force Terminated StepId=4173483.0
+sweep model=Qwen/Qwen3-235B-A22B-FP8 levers=[cudagraph,fp8kv cudagraph,dp,fp8kv] concs=[256 512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-235B-A22B-FP8-1024.jsonl: 758 prompts of 1024 tokens
+22:30:48 start cudagraph,fp8kv:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+22:35:19 server up=1 after 271s
+22:35:20 cudagraph,fp8kv conc=256 rep=2 -> results/logs/serve-4173483_cudagraph+fp8kv_c256_r2.out
+22:37:03 cudagraph,fp8kv conc=512 rep=1 -> results/logs/serve-4173483_cudagraph+fp8kv_c512_r1.out
+22:39:38 cudagraph,fp8kv conc=512 rep=2 -> results/logs/serve-4173483_cudagraph+fp8kv_c512_r2.out
+22:41:28 start cudagraph,dp,fp8kv:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+22:49:20 server up=1 after 472s
+22:49:21 cudagraph,dp,fp8kv conc=256 rep=1 -> results/logs/serve-4173483_cudagraph+dp+fp8kv_c256_r1.out
+22:50:58 cudagraph,dp,fp8kv conc=256 rep=2 -> results/logs/serve-4173483_cudagraph+dp+fp8kv_c256_r2.out
+22:52:07 cudagraph,dp,fp8kv conc=512 rep=1 -> results/logs/serve-4173483_cudagraph+dp+fp8kv_c512_r1.out
+22:54:36 cudagraph,dp,fp8kv conc=512 rep=2 -> results/logs/serve-4173483_cudagraph+dp+fp8kv_c512_r2.out
+22:56:24 done, 7 points run
