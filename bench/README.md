@@ -279,6 +279,13 @@ TTFT from dispatch. Throughput includes drain. At this fixed arrival rate it
 measures delivered traffic, not peak capacity. The node totals are repeated
 on both class rows. Do not add those columns together.
 
+vLLM can deliver several token IDs in one streaming event even at a stream
+interval of one. All tokens in that event share the client arrival time.
+The raw `bundles` pairs give the zero-based first token index and bundle
+size. The CSV counts the resulting zero-length gaps in `bundled_gaps`.
+Compare `p99_itl_ms` with `p99_event_gap_ms`, which excludes gaps within
+the same event. Older successful runs required one token per event.
+
 Per-request gaps in microseconds and arrival times in seconds are in
 `results/logs/mixed-*.jsonl.gz`. To verify arrival pairing and regenerate
 the 21 class rows per seed, run

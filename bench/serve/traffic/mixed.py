@@ -36,6 +36,7 @@ def body(tokens):
 async def request(client, url, index, due, length, data):
     sent = time.perf_counter()
     arrivals = []
+    bundles = []
     usage = None
     done = False
     async with client.post(url, data=data) as response:
@@ -55,14 +56,15 @@ async def request(client, url, index, due, length, data):
             usage = event.get("usage") or usage
             for choice in event.get("choices", []):
                 tokens = choice.get("token_ids") or []
+                # vLLM can merge pending deltas even with stream_interval=1.
+                # Only the arrival of the whole event is observable by the client.
                 if len(tokens) > 1:
-                    raise ValueError("Bundled output tokens would distort inter-token latency")
-                if tokens:
-                    arrivals.append(now)
+                    bundles.append((len(arrivals), len(tokens)))
+                arrivals.extend([now] * len(tokens))
     if (not done or not usage or usage["prompt_tokens"] != length
             or usage["completion_tokens"] != OUTPUT or len(arrivals) != OUTPUT):
         raise ValueError(f"Bad stream {index}: {usage}, received {len(arrivals)} tokens")
-    return dict(index=index, length=length, lag_ms=1000*(sent-due),
+    return dict(index=index, length=length, lag_ms=1000*(sent-due), bundles=bundles,
                 ttft_ms=1000*(arrivals[0]-sent), end_s=time.perf_counter()-due,
                 gaps_us=[round((b-a)*1e6) for a, b in zip(arrivals, arrivals[1:])])
 
@@ -92,7 +94,13 @@ def summarize(rows, seed, budget, mix):
         group = [r for r in rows if r["length"] == length]
         if not group:
             continue
-        gaps = [gap/1000 for r in group for gap in r["gaps_us"]]
+        gaps, event_gaps = [], []
+        for row in group:
+            # Old, single-token-only logs have no bundles field.
+            within = {i for start, size in row.get("bundles", [])
+                      for i in range(start, start + size - 1)}
+            gaps.extend(gap/1000 for gap in row["gaps_us"])
+            event_gaps.extend(gap/1000 for i, gap in enumerate(row["gaps_us"]) if i not in within)
         tpots = [mean(r["gaps_us"])/1000 for r in group]
         worst = [max(r["gaps_us"])/1000 for r in group]
         yield dict(seed=seed, budget=budget, long_pct=mix, kind=label, count=len(group),
@@ -101,6 +109,8 @@ def summarize(rows, seed, budget, mix):
                    class_tok_s_gpu=round(len(group)*OUTPUT/duration/4, 2),
                    p99_launch_lag_ms=percentile([r["lag_ms"] for r in group], 99),
                    p99_max_gap_ms=percentile(worst, 99),
+                   bundled_gaps=len(gaps)-len(event_gaps),
+                   p99_event_gap_ms=percentile(event_gaps, 99) if event_gaps else None,
                    **{f"p{p}_{key}_ms": percentile(values, p)
                       for key, values in (("ttft", [r["ttft_ms"] for r in group]),
                                           ("tpot", tpots), ("itl", gaps)) for p in (50, 99)})

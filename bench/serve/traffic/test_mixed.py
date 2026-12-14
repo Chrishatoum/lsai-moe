@@ -25,6 +25,8 @@ class MixedTest(unittest.TestCase):
                          lag_ms=0, ttft_ms=20, gaps_us=[1000*(i+1)]*(m.OUTPUT-1)) for i in range(4)]
             short, long = m.summarize(rows, 1, 2048, 25)
             self.assertEqual(short["p99_itl_ms"], 4)
+            self.assertEqual(short["bundled_gaps"], 0)
+            self.assertEqual(short["p99_event_gap_ms"], short["p99_itl_ms"])
             self.assertEqual(long["p99_itl_ms"], 1)
             self.assertEqual(short["class_tok_s_gpu"] + long["class_tok_s_gpu"],
                              short["total_tok_s_gpu"])
@@ -41,6 +43,13 @@ class StreamTest(unittest.IsolatedAsyncioTestCase):
             body = await request.json()
             tokens = body["max_tokens"]
             parts = [{"choices": [{"token_ids": [1]}]} for _ in range(tokens)]
+            if body["prompt"][0] == 2:
+                parts[4:7] = [{"choices": [{"token_ids": [1, 2, 3]}]}]
+                parts[:2] = [{"choices": [{"token_ids": [4, 5]}]}]
+            elif body["prompt"][0] == 3:
+                parts.pop()
+            elif body["prompt"][0] == 4:
+                parts[0] = {"choices": [{"token_ids": [1, 2]}]}
             parts.append({"usage": {"prompt_tokens": len(body["prompt"]), "completion_tokens": tokens}})
             stream = "".join("data: " + json.dumps(p) + "\n\n" for p in parts)
             if body["prompt"][0]:
@@ -50,11 +59,17 @@ class StreamTest(unittest.IsolatedAsyncioTestCase):
         app = web.Application()
         app.router.add_post("/", generate)
         async with TestServer(app) as server, ClientSession() as client:
-            for i in (1, 0):
+            for i in (1, 2, 0, 3, 4):
                 item = [(0., m.SHORT, m.body([i]*m.SHORT))]
-                if i:
+                if i in (1, 2):
                     rows = await m.replay(client, server.make_url("/"), item)
                     self.assertEqual(len(rows[0]["gaps_us"]), m.OUTPUT-1)
+                    self.assertEqual(rows[0]["bundles"], [(0, 2), (4, 3)] if i == 2 else [])
+                    if i == 2:
+                        self.assertEqual([rows[0]["gaps_us"][j] for j in (0, 4, 5)], [0, 0, 0])
+                        with patch.object(m, "COUNT", 1):
+                            summary, = m.summarize(rows, 2, 32768, 0)
+                            self.assertEqual(summary["bundled_gaps"], 3)
                 else:
                     with self.assertRaises(ValueError):
                         await m.replay(client, server.make_url("/"), item)
