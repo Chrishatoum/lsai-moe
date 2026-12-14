@@ -20,6 +20,8 @@ job="routing-$SLURM_JOB_ID-a${SLURM_RESTART_COUNT:-0}"
 for mode in $order; do
   srun --environment="${VLLM_ENV:-vllm}" bash -ec '
     cd "$SLURM_SUBMIT_DIR"
+    # Idle replicas must outlive the 15 s aiohttp pool while the hot replica drains.
+    export VLLM_HTTP_TIMEOUT_KEEP_ALIVE=60
     python3 -u -m bench.serve.traffic.routing "$@"
   ' bash "$job" "$1" "$mode"
 done
