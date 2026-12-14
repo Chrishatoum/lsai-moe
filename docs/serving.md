@@ -698,6 +698,8 @@ Tokens/s per GPU at 128 requests per GPU, means of 3 repeats, 6 where g1, g2 and
 - **On 4 nodes granularity starts to show.** g16 costs 1.8 ms more per step than g4 at 64 requests per GPU and 5.1 ms more at 128; a sparse exchange would predict 2.3 and 4.5 ms more. Load imbalance cannot explain it, since g4 has fewer experts per GPU and would be the more imbalanced one. We have one job per model on 4 nodes; on 2 nodes repeats agreed within 0.5 ms.
 - **Four nodes keep 28–30% of one node's throughput per GPU** (2,357–2,532 against 8,113–8,436 tokens/s per GPU).
 
+![Extra time per decode step against node count: measured, predicted before the run, and with the latency growing with the GPUs](img/serve_scaling.svg)
+
 **Prediction for the EP load imbalance, written down on 13 Dec 2026 before the run.** The imbalance explanation above was fitted after the fact, so we test it at loads it has not seen: g1, g2 and g16 on 1 node at 32 and 256 requests per GPU. The simulated extra load on the busiest GPU is 18.5, 12.6 and 4.4% at 32 per GPU and 6.7, 4.4 and 1.6% at 256. With the same factor of three quarters, EP should lose against sliced experts **about 14, 9 and 3% at 32 per GPU, and 5, 3 and 1% at 256**: larger for coarser experts at every load, and smaller as the load grows. The same jobs repeat the 128-per-GPU points, and g2 and g16 are measured again on 2 nodes, to see how much of the spread in the extra time per step (7.2–8.5 ms) is node-to-node noise.
 
 | Model | EP against sliced, 32 per GPU (predicted) | 128 per GPU, repeat (first run) | 256 per GPU (predicted) | 1 GPU at 32 and 256 per GPU | Extra ms on 2 nodes, repeat (first run) | Job |
@@ -708,6 +710,8 @@ Tokens/s per GPU at 128 requests per GPU, means of 3 repeats, 6 where g1, g2 and
 
 - **Partly confirmed.** At 32 requests per GPU g1 and g16 land on the prediction (−14.7 and −3.6% against −14 and −3%); g2 loses less than predicted (−5.3 against −9%). Coarser experts lose more at 32 and at 128 requests per GPU, in both runs, and g1's penalty halves from 32 to 128 per GPU, as the simulated imbalance does.
 - **256 requests per GPU does not measure it**: the four-engine servers are past their peak there (g1 with sliced experts falls from 8,705 at 128 to 8,083 tokens/s per GPU) and repeats spread up to 25% (g16 sliced: 6,336–8,138), more than the penalties.
+
+![EP's measured loss against the simulated load imbalance, g1 to g16 at 32, 64 and 128 requests per GPU](img/serve_imbalance.svg)
 
 ## Unoptimised and best numbers
 

@@ -42,6 +42,10 @@ def fit_alpha():
 def extra_ms(kind, h, layers, k, b, nodes, alpha):
     return 2 * layers * alpha + 1e3 * step_bytes(kind, h, layers, k, b, nodes) / bandwidth(4 * nodes)
 
+def extra_ms_ring(kind, h, layers, k, b, nodes, alpha):
+    # after the 4-node miss: latency per exchange grows with the ring steps, fitted alpha is for 8 GPUs (7 steps)
+    return 2 * layers * alpha * (4 * nodes - 1) / 7 + 1e3 * step_bytes(kind, h, layers, k, b, nodes) / bandwidth(4 * nodes)
+
 def imbalance(g, per_gpu, gpus=4, trials=2000):
     # EP with uniform routing: extra load on the busiest GPU against the mean, which sets the step time
     E, k, n, tot = 8 * g, g, per_gpu * gpus, 0.0
