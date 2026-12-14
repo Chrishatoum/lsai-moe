@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+wrote /iopsstor/scratch/cscs/course_00674/gmodels/g4 {'num_experts': 32, 'num_experts_per_tok': 4, 'moe_intermediate_size': 2048, 'num_hidden_layers': 16}
+sweep model=g4 levers=[cudagraph,uniform,dp,ep] concs=[1024 2048] waves=2 reps=3 in=1024 out=512 data=random tag=BENCH
+18:27:20 start cudagraph,uniform,dp,ep: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 16 --data-parallel-size-local 4 --data-parallel-address nid006832 --data-parallel-rpc-port 13345 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 2048
+18:27:20 node 2 headless cudagraph,uniform,dp,ep: vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 16 --data-parallel-size-local 4 --data-parallel-address nid006832 --data-parallel-rpc-port 13345 --headless --data-parallel-start-rank 8 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 2048
+18:27:20 node 1 headless cudagraph,uniform,dp,ep: vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 16 --data-parallel-size-local 4 --data-parallel-address nid006832 --data-parallel-rpc-port 13345 --headless --data-parallel-start-rank 4 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 2048
+18:27:20 node 3 headless cudagraph,uniform,dp,ep: vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 16 --data-parallel-size-local 4 --data-parallel-address nid006832 --data-parallel-rpc-port 13345 --headless --data-parallel-start-rank 12 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 2048
+18:30:21 server up=1 after 181s
+18:30:21 cudagraph,uniform,dp,ep conc=1024 rep=1 -> results/logs/serve-4179962_cudagraph+uniform+dp+ep_c1024_r1.out
+18:31:32 cudagraph,uniform,dp,ep conc=1024 rep=2 -> results/logs/serve-4179962_cudagraph+uniform+dp+ep_c1024_r2.out
+18:32:30 cudagraph,uniform,dp,ep conc=1024 rep=3 -> results/logs/serve-4179962_cudagraph+uniform+dp+ep_c1024_r3.out
+18:33:28 cudagraph,uniform,dp,ep conc=2048 rep=1 -> results/logs/serve-4179962_cudagraph+uniform+dp+ep_c2048_r1.out
+18:35:22 cudagraph,uniform,dp,ep conc=2048 rep=2 -> results/logs/serve-4179962_cudagraph+uniform+dp+ep_c2048_r2.out
+18:36:52 cudagraph,uniform,dp,ep conc=2048 rep=3 -> results/logs/serve-4179962_cudagraph+uniform+dp+ep_c2048_r3.out
+18:38:28 done, 0 points run
+18:38:28 done, 6 points run
+18:38:28 done, 0 points run
+18:38:29 done, 0 points run
