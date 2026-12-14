@@ -1,0 +1,36 @@
+sweep model=openai/gpt-oss-120b levers=[baseline cudagraph cudagraph,ep cudagraph,fp8kv] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-gpt-oss-120b-1024.jsonl: 751 prompts of 1024 tokens
+01:12:12 start baseline:  vllm serve openai/gpt-oss-120b --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 512
+01:13:53 server up=1 after 101s
+01:14:00 baseline conc=256 rep=1 -> results/logs/serve-4113254_0.out
+01:16:06 baseline conc=256 rep=2 -> results/logs/serve-4113254_1.out
+01:17:26 baseline conc=256 rep=3 -> results/logs/serve-4113254_2.out
+01:18:43 baseline conc=512 rep=1 -> results/logs/serve-4113254_3.out
+01:21:03 baseline conc=512 rep=2 -> results/logs/serve-4113254_4.out
+01:22:30 baseline conc=512 rep=3 -> results/logs/serve-4113254_5.out
+01:24:05 start cudagraph:  vllm serve openai/gpt-oss-120b --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+01:26:00 server up=1 after 115s
+01:26:01 cudagraph conc=256 rep=1 -> results/logs/serve-4113254_6.out
+01:26:50 cudagraph conc=256 rep=2 -> results/logs/serve-4113254_7.out
+01:27:27 cudagraph conc=256 rep=3 -> results/logs/serve-4113254_8.out
+01:28:05 cudagraph conc=512 rep=1 -> results/logs/serve-4113254_9.out
+01:29:17 cudagraph conc=512 rep=2 -> results/logs/serve-4113254_10.out
+01:30:11 cudagraph conc=512 rep=3 -> results/logs/serve-4113254_11.out
+01:31:06 start cudagraph,ep:  vllm serve openai/gpt-oss-120b --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+01:32:56 server up=1 after 110s
+01:32:57 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4113254_12.out
+01:33:48 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4113254_13.out
+01:34:28 cudagraph,ep conc=256 rep=3 -> results/logs/serve-4113254_14.out
+01:35:09 cudagraph,ep conc=512 rep=1 -> results/logs/serve-4113254_15.out
+01:36:24 cudagraph,ep conc=512 rep=2 -> results/logs/serve-4113254_16.out
+01:37:20 cudagraph,ep conc=512 rep=3 -> results/logs/serve-4113254_17.out
+01:38:15 start cudagraph,fp8kv:  vllm serve openai/gpt-oss-120b --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+01:40:16 server up=1 after 121s
+01:40:16 cudagraph,fp8kv conc=256 rep=1 -> results/logs/serve-4113254_18.out
+01:41:06 cudagraph,fp8kv conc=256 rep=2 -> results/logs/serve-4113254_19.out
+01:41:47 cudagraph,fp8kv conc=256 rep=3 -> results/logs/serve-4113254_20.out
+01:42:24 cudagraph,fp8kv conc=512 rep=1 -> results/logs/serve-4113254_21.out
+01:43:42 cudagraph,fp8kv conc=512 rep=2 -> results/logs/serve-4113254_22.out
+01:44:40 cudagraph,fp8kv conc=512 rep=3 -> results/logs/serve-4113254_23.out
+01:45:36 done, 24 result files

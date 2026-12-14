@@ -1,0 +1,17 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph,dp,ep] concs=[256 512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+13:33:16 node 1 headless cudagraph,dp,ep: vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 8 --data-parallel-size-local 4 --data-parallel-address nid006963 --data-parallel-rpc-port 13345 --headless --data-parallel-start-rank 4 --no-enable-prefix-caching --max-num-seqs 1024
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+13:33:34 start cudagraph,dp,ep:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 8 --data-parallel-size-local 4 --data-parallel-address nid006963 --data-parallel-rpc-port 13345 --no-enable-prefix-caching --max-num-seqs 1024
+13:36:39 server up=1 after 185s
+13:36:40 cudagraph,dp,ep conc=256 rep=1 -> results/logs/serve-4156070_cudagraph+dp+ep_c256_r1.out
+13:37:55 cudagraph,dp,ep conc=256 rep=2 -> results/logs/serve-4156070_cudagraph+dp+ep_c256_r2.out
+13:38:50 cudagraph,dp,ep conc=256 rep=3 -> results/logs/serve-4156070_cudagraph+dp+ep_c256_r3.out
+13:39:44 cudagraph,dp,ep conc=512 rep=1 -> results/logs/serve-4156070_cudagraph+dp+ep_c512_r1.out
+13:41:20 cudagraph,dp,ep conc=512 rep=2 -> results/logs/serve-4156070_cudagraph+dp+ep_c512_r2.out
+13:42:29 cudagraph,dp,ep conc=512 rep=3 -> results/logs/serve-4156070_cudagraph+dp+ep_c512_r3.out
+13:43:38 cudagraph,dp,ep conc=1024 rep=1 -> results/logs/serve-4156070_cudagraph+dp+ep_c1024_r1.out
+13:45:56 cudagraph,dp,ep conc=1024 rep=2 -> results/logs/serve-4156070_cudagraph+dp+ep_c1024_r2.out
+13:47:32 cudagraph,dp,ep conc=1024 rep=3 -> results/logs/serve-4156070_cudagraph+dp+ep_c1024_r3.out
+13:49:12 done, 9 points run
+13:49:14 done, 0 points run

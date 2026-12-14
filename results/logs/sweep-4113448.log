@@ -1,0 +1,12 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,fp8kv cudagraph,chunk32768] concs=[32 256] waves=2 reps=2 in=16384 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-16384.jsonl: 52 prompts of 16384 tokens
+17:33:17 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 17024 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:35:07 server up=1 after 110s
+17:35:08 cudagraph conc=32 rep=1 -> results/logs/serve-4113448_cudagraph_c32_r1.out
+17:36:19 cudagraph conc=32 rep=2 -> results/logs/serve-4113448_cudagraph_c32_r2.out
+17:37:11 cudagraph conc=256 rep=1 -> results/logs/serve-4113448_cudagraph_c256_r1.out
+[2026-12-08T17:38:57.041] error: *** STEP 4113448.0 ON nid007021 CANCELLED AT 2026-12-08T17:38:57 DUE to SIGNAL Terminated ***
+srun: error: nid007021: task 0: Terminated
+srun: Terminating StepId=4113448.0
+srun: Force Terminated StepId=4113448.0

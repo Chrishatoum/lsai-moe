@@ -1,0 +1,47 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,ep cudagraph,uniform cudagraph,ep,uniform cudagraph,dp cudagraph,dp,ep cudagraph,ep,ebal,pbal] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+17:33:14 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:35:05 server up=1 after 111s
+17:35:05 cudagraph conc=32 rep=1 -> results/logs/serve-4115846_cudagraph_c32_r1.out
+17:35:30 cudagraph conc=32 rep=2 -> results/logs/serve-4115846_cudagraph_c32_r2.out
+17:35:50 cudagraph conc=256 rep=1 -> results/logs/serve-4115846_cudagraph_c256_r1.out
+17:36:29 cudagraph conc=256 rep=2 -> results/logs/serve-4115846_cudagraph_c256_r2.out
+17:37:02 start cudagraph,ep:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+17:38:27 server up=1 after 85s
+17:38:28 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4115846_cudagraph+ep_c32_r1.out
+17:38:52 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4115846_cudagraph+ep_c32_r2.out
+17:39:14 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4115846_cudagraph+ep_c256_r1.out
+17:39:55 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4115846_cudagraph+ep_c256_r2.out
+17:40:28 start cudagraph,uniform: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:42:09 server up=1 after 101s
+17:42:09 cudagraph,uniform conc=32 rep=1 -> results/logs/serve-4115846_cudagraph+uniform_c32_r1.out
+17:42:36 cudagraph,uniform conc=32 rep=2 -> results/logs/serve-4115846_cudagraph+uniform_c32_r2.out
+17:42:59 cudagraph,uniform conc=256 rep=1 -> results/logs/serve-4115846_cudagraph+uniform_c256_r1.out
+17:43:40 cudagraph,uniform conc=256 rep=2 -> results/logs/serve-4115846_cudagraph+uniform_c256_r2.out
+17:44:14 start cudagraph,ep,uniform: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+17:45:50 server up=1 after 96s
+17:45:50 cudagraph,ep,uniform conc=32 rep=1 -> results/logs/serve-4115846_cudagraph+ep+uniform_c32_r1.out
+17:46:18 cudagraph,ep,uniform conc=32 rep=2 -> results/logs/serve-4115846_cudagraph+ep+uniform_c32_r2.out
+17:46:41 cudagraph,ep,uniform conc=256 rep=1 -> results/logs/serve-4115846_cudagraph+ep+uniform_c256_r1.out
+17:47:24 cudagraph,ep,uniform conc=256 rep=2 -> results/logs/serve-4115846_cudagraph+ep+uniform_c256_r2.out
+17:47:59 start cudagraph,dp:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching
+17:50:05 server up=1 after 126s
+17:50:05 cudagraph,dp conc=32 rep=1 -> results/logs/serve-4115846_cudagraph+dp_c32_r1.out
+17:50:34 cudagraph,dp conc=32 rep=2 -> results/logs/serve-4115846_cudagraph+dp_c32_r2.out
+17:50:58 cudagraph,dp conc=256 rep=1 -> results/logs/serve-4115846_cudagraph+dp_c256_r1.out
+17:51:36 cudagraph,dp conc=256 rep=2 -> results/logs/serve-4115846_cudagraph+dp_c256_r2.out
+17:52:10 start cudagraph,dp,ep:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching
+17:55:16 server up=1 after 186s
+17:55:16 cudagraph,dp,ep conc=32 rep=1 -> results/logs/serve-4115846_cudagraph+dp+ep_c32_r1.out
+17:55:49 cudagraph,dp,ep conc=32 rep=2 -> results/logs/serve-4115846_cudagraph+dp+ep_c32_r2.out
+17:56:13 cudagraph,dp,ep conc=256 rep=1 -> results/logs/serve-4115846_cudagraph+dp+ep_c256_r1.out
+17:56:54 cudagraph,dp,ep conc=256 rep=2 -> results/logs/serve-4115846_cudagraph+dp+ep_c256_r2.out
+17:57:29 start cudagraph,ep,ebal,pbal: MOE_LOAD_DUMP=results/logs/load-4115846_cudagraph+ep+ebal+pbal.jsonl PYTHONPATH=/users/course_00674/a16/bench/serve/overlay MOE_PATCHES=bal vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.step_interval 1000000000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:59:09 server up=1 after 100s
+17:59:10 cudagraph,ep,ebal,pbal conc=32 rep=1 -> results/logs/serve-4115846_cudagraph+ep+ebal+pbal_c32_r1.out
+17:59:35 cudagraph,ep,ebal,pbal conc=32 rep=2 -> results/logs/serve-4115846_cudagraph+ep+ebal+pbal_c32_r2.out
+17:59:57 cudagraph,ep,ebal,pbal conc=256 rep=1 -> results/logs/serve-4115846_cudagraph+ep+ebal+pbal_c256_r1.out
+18:00:39 cudagraph,ep,ebal,pbal conc=256 rep=2 -> results/logs/serve-4115846_cudagraph+ep+ebal+pbal_c256_r2.out
+18:01:13 done, 28 points run

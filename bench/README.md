@@ -37,7 +37,7 @@ Combine levers with commas. Report each lever alone against baseline, then the b
 
 Whole grid in one go: `bench/sweep.sh baseline 1 2 4 8` (skips combinations with fewer experts than GPUs).
 
-## Serving (vLLM, one node, random prompts, `vllm bench serve`)
+## Serving (vLLM, `vllm bench serve`)
 
 ```bash
 bench/submit.sh serve HF_MODEL LEVER [GPUS]
@@ -60,11 +60,14 @@ Workload via env: `IN`, `OUT`, `N`, `RATE` (default 1024/512/512/inf). FP8 or MX
 ```bash
 bench/submit.sh sweep HF_MODEL ["LEVER LEVER ..."] [TIME]
 SMOKE=1 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "baseline ep"        # short check on debug, not parsed
+NODES=2 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph,dp,ep" 00:40:00  # 8 engines over 2 nodes, EP all-to-all over Slingshot (dp levers only)
+bench/submit.sh sweep g4 "cudagraph,uniform,gpu1 cudagraph,uniform,dp,ep"     # training granularity models g1..g16 (bench/serve/gmodel.py), random weights
+sbatch bench/serve/download.sbatch Qwen/Qwen3-235B-A22B-FP8                     # large checkpoints (239 GB): download first, in a job
 bench/submit.sh sweep Qwen/Qwen3-30B-A3B "" 00:45:00                  # baseline, ep, cudagraph, cudagraph,ep
 bench/submit.sh sweep mistralai/Mixtral-8x7B-v0.1 "" 01:20:00
 ```
 
-One allocation, one server start per lever set, then closed-loop load at each concurrency (`CONCS`, default `32 256`): `conc` requests warm up, then `WAVES`×`conc` requests are measured (default 2), repeated `REPS` times (default 2) with a different prompt seed. The same seeds are used for every lever set, so runs pair up. Each point is its own `results/logs/serve-<job>_<i>.out`; a lever set whose server fails to start is recorded as failed and the job continues.
+One allocation, one server start per lever set, then closed-loop load at each concurrency (`CONCS`, default `32 256`): `conc` requests warm up, then `WAVES`×`conc` requests are measured (default 2), repeated `REPS` times (default 2) with a different prompt seed. The same seeds are used for every lever set, so runs pair up. Each point is its own `results/logs/serve-<job>_<setting>_c<conc>_r<rep>.out`; a lever set whose server fails to start is recorded as failed and the job continues. Jobs go to the `preemptable` partition with `--requeue`: a preempted job restarts and skips the points it already finished.
 
 `DATA=text` replaces the random-token prompts with `IN`-token chunks of War and Peace (downloaded once to scratch, cut by `bench/serve/prompts.py` with the model's tokenizer), since random tokens may not route to experts like real text. Each lever set also writes `results/logs/gpu-<job>_<lever>.csv` (timestamp, GPU, utilisation %, power W, memory MiB, once a second).
 
@@ -80,6 +83,24 @@ Extra sweep levers, each meant to be combined with `cudagraph`:
 | int4w | released INT4 weights (`RedHatAI/Qwen3-30B-A3B-quantized.w4a16`) |
 | chunk`N` | chunked-prefill budget `--max-num-batched-tokens N` (vLLM default here: 8192) |
 | attn`NAME` | attention kernel `--attention-backend NAME`: `attnflashinfer`, `attntriton_attn` (vLLM default here: `flash_attn`) |
+| rr | with `ep`: `--expert-placement-strategy round_robin`. In vLLM 0.27.1 it falls back to contiguous blocks for models without expert groups (all three of ours), so it measures plain EP; use `placerr` |
+| ebal | with `ep`: log vLLM's `balancedness` every 50 steps in the server log, experts never moved. As coded in 0.27.1 it is each GPU's mean load over the MoE layers divided by its load in its busiest layer, summed over GPUs: 1.0 only if every layer splits the tokens the same way |
+| cg`N` | CUDA graphs captured up to batch `N` (`--max-cudagraph-capture-size`; default 512, larger batches run without graphs) |
+| dp | one engine per GPU for attention (`--data-parallel-size 4 --tensor-parallel-size 1`) behind one port; the MoE layers stay shared: experts sliced as in TP, or placed whole with `ep`, tokens exchanged (all-gather + reduce-scatter) in every MoE layer. Not a full copy per GPU |
+| gpu1 | one GPU only (TP=1), no communication; requests at once scaled to a quarter so the load per GPU matches |
+| pbal | with `ep,ebal`: our plugin logs per-layer balancedness (`EPLB[fixed]` lines) and dumps per-layer, per-expert load to `results/logs/load-<job>_<lever>.jsonl` |
+| place`NAME` | with `ep`: experts placed on GPUs from `results/placement/<model>-NAME.json` by our plugin (`placerr`: true round-robin; `placegreedy`: balanced on measured load) |
+| fp8tp | FP8 weights under TP=4 through our plugin (block scales refined from 128 to 64, backported from vLLM main), with `--moe-backend triton` |
+| uniform | router replaced by uniform random experts (`VLLM_MOE_ROUTING_SIMULATION_STRATEGY`): routing even on average (each step still random), throughput only, output is garbage |
+| moecfg`NAME` | Triton MoE kernel settings from `results/moe_configs/NAME/` (`VLLM_TUNED_CONFIG_FOLDER`); vLLM 0.27.1 has none for GH200. `h200`: vLLM's H200 files renamed for GH200; `gh200`: tuned here (below). Recorded as failed if the server log does not show the file was used |
+| eplb | with `ep`: expert load balancing, experts moved between GPUs every `EPLB_STEPS` steps (default 500), balancedness logged |
+
+Tuning the MoE kernel settings on the GH200 (vLLM's `benchmark_moe.py` from v0.27.1 does the timing; our driver splits the settings over the 4 GPUs and saves after each one, so a preempted job resumes). Shapes are `E,N,H,TOPK` with N the expert width per GPU; raw timings go to `results/moe_tune/`, the fastest settings to `results/moe_configs/gh200/`:
+```
+SMOKE=1 sbatch --partition=debug --time=00:20:00 bench/serve/tune.sbatch "8,3584,4096,2"   # 4 settings x 2 batch sizes per GPU
+sbatch --time=01:30:00 bench/serve/tune.sbatch "128,192,2048,8 8,3584,4096,2"               # Qwen3 and Mixtral at TP=4
+sbatch --time=01:30:00 bench/serve/tune.sbatch "32,768,2048,8 2,14336,4096,2"               # Qwen3 and Mixtral at EP=4
+```
 
 Batching: set `CONCS`; above 256 the server gets `--max-num-seqs`. Above about 380 concurrent requests the 758 to 838 text prompts are reused within a run (prefix caching is off, so a repeat costs the same).
 
@@ -92,7 +113,15 @@ DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph cudagraph,attnflas
 
 TP vs EP: with `ep` on one engine vLLM keeps attention tensor-parallel and gives each GPU whole experts (Qwen3-30B-A3B: 32 of 128, width 768; Mixtral-8x7B: 2 of 8, width 14336) instead of a quarter-width slice of every expert. Tokens are already on every GPU, so there is no all-to-all; the cost of EP is uneven load when routing is skewed.
 
-Serving results are written up in `docs/serving.md`; `python3 bench/plot_serve.py` redraws its charts in `docs/img/` from `results/serve.csv`.
+Levers `pbal`, `place<NAME>` and `fp8tp` patch vLLM at run time through a plugin in `bench/serve/overlay/` (put on `PYTHONPATH`, enabled per lever with `MOE_PATCHES`); nothing in the container is changed. A lever whose patch does not report `MOE_PATCH applied` in the server log is recorded as failed. Greedy maps come from a load dump:
+
+```bash
+DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B cudagraph,ep,ebal,pbal 00:20:00
+python3 bench/serve/make_placement.py results/logs/load-<job>_cudagraph+ep+ebal+pbal.jsonl --out results/placement/Qwen3-30B-A3B
+DATA=text bench/submit.sh sweep Qwen/Qwen3-30B-A3B "cudagraph cudagraph,ep cudagraph,ep,placerr cudagraph,ep,placegreedy cudagraph,ep,eplb" 00:40:00
+```
+
+Serving results are written up in `docs/serving.md`. After `python3 bench/parse.py`, `python3 bench/plot_serve.py` redraws every chart in `docs/img/` from `results/serve.csv`; points not yet measured are drawn as dashed TBD boxes.
 
 ## Network
 

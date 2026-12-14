@@ -1,0 +1,56 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,moecfgh200 cudagraph,moecfggh200 cudagraph,ep cudagraph,ep,moecfggh200] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+11:19:54 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:21:29 server up=1 after 95s
+11:21:30 cudagraph conc=256 rep=1 -> results/logs/serve-4171837_cudagraph_c256_r1.out
+11:22:10 cudagraph conc=256 rep=2 -> results/logs/serve-4171837_cudagraph_c256_r2.out
+11:22:41 cudagraph conc=256 rep=3 -> results/logs/serve-4171837_cudagraph_c256_r3.out
+11:23:12 cudagraph conc=512 rep=1 -> results/logs/serve-4171837_cudagraph_c512_r1.out
+11:24:13 cudagraph conc=512 rep=2 -> results/logs/serve-4171837_cudagraph_c512_r2.out
+11:24:58 cudagraph conc=512 rep=3 -> results/logs/serve-4171837_cudagraph_c512_r3.out
+[2026-12-13T11:25:40.242] error: *** STEP 4171837.0 ON nid006817 CANCELLED AT 2026-12-13T11:25:40 DUE to SIGNAL Terminated ***
+srun: error: nid006817: task 0: Terminated
+srun: Terminating StepId=4171837.0
+srun: Force Terminated StepId=4171837.0
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,moecfgh200 cudagraph,moecfggh200 cudagraph,ep cudagraph,ep,moecfggh200] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+11:29:03 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:30:44 server up=1 after 101s
+11:30:44 cudagraph conc=512 rep=3 -> results/logs/serve-4171837_cudagraph_c512_r3.out
+11:31:47 start cudagraph,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:33:38 server up=1 after 111s
+11:33:38 cudagraph,moecfgh200 conc=256 rep=1 -> results/logs/serve-4171837_cudagraph+moecfgh200_c256_r1.out
+11:34:19 cudagraph,moecfgh200 conc=256 rep=2 -> results/logs/serve-4171837_cudagraph+moecfgh200_c256_r2.out
+11:34:50 cudagraph,moecfgh200 conc=256 rep=3 -> results/logs/serve-4171837_cudagraph+moecfgh200_c256_r3.out
+11:35:23 cudagraph,moecfgh200 conc=512 rep=1 -> results/logs/serve-4171837_cudagraph+moecfgh200_c512_r1.out
+11:36:27 cudagraph,moecfgh200 conc=512 rep=2 -> results/logs/serve-4171837_cudagraph+moecfgh200_c512_r2.out
+11:37:14 cudagraph,moecfgh200 conc=512 rep=3 -> results/logs/serve-4171837_cudagraph+moecfgh200_c512_r3.out
+11:38:03 start cudagraph,moecfggh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/gh200 vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:39:53 server up=1 after 110s
+11:39:54 cudagraph,moecfggh200 conc=256 rep=1 -> results/logs/serve-4171837_cudagraph+moecfggh200_c256_r1.out
+11:40:41 cudagraph,moecfggh200 conc=256 rep=2 -> results/logs/serve-4171837_cudagraph+moecfggh200_c256_r2.out
+11:41:15 cudagraph,moecfggh200 conc=256 rep=3 -> results/logs/serve-4171837_cudagraph+moecfggh200_c256_r3.out
+11:41:46 cudagraph,moecfggh200 conc=512 rep=1 -> results/logs/serve-4171837_cudagraph+moecfggh200_c512_r1.out
+11:42:49 cudagraph,moecfggh200 conc=512 rep=2 -> results/logs/serve-4171837_cudagraph+moecfggh200_c512_r2.out
+11:43:36 cudagraph,moecfggh200 conc=512 rep=3 -> results/logs/serve-4171837_cudagraph+moecfggh200_c512_r3.out
+11:44:24 start cudagraph,ep:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:46:05 server up=1 after 101s
+11:46:05 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4171837_cudagraph+ep_c256_r1.out
+11:46:46 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4171837_cudagraph+ep_c256_r2.out
+11:47:19 cudagraph,ep conc=256 rep=3 -> results/logs/serve-4171837_cudagraph+ep_c256_r3.out
+11:47:52 cudagraph,ep conc=512 rep=1 -> results/logs/serve-4171837_cudagraph+ep_c512_r1.out
+11:48:53 cudagraph,ep conc=512 rep=2 -> results/logs/serve-4171837_cudagraph+ep_c512_r2.out
+11:49:39 cudagraph,ep conc=512 rep=3 -> results/logs/serve-4171837_cudagraph+ep_c512_r3.out
+11:50:26 start cudagraph,ep,moecfggh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/gh200 vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:52:21 server up=1 after 115s
+11:52:22 cudagraph,ep,moecfggh200 conc=256 rep=1 -> results/logs/serve-4171837_cudagraph+ep+moecfggh200_c256_r1.out
+11:53:11 cudagraph,ep,moecfggh200 conc=256 rep=2 -> results/logs/serve-4171837_cudagraph+ep+moecfggh200_c256_r2.out
+11:53:45 cudagraph,ep,moecfggh200 conc=256 rep=3 -> results/logs/serve-4171837_cudagraph+ep+moecfggh200_c256_r3.out
+11:54:18 cudagraph,ep,moecfggh200 conc=512 rep=1 -> results/logs/serve-4171837_cudagraph+ep+moecfggh200_c512_r1.out
+11:55:19 cudagraph,ep,moecfggh200 conc=512 rep=2 -> results/logs/serve-4171837_cudagraph+ep+moecfggh200_c512_r2.out
+11:56:06 cudagraph,ep,moecfggh200 conc=512 rep=3 -> results/logs/serve-4171837_cudagraph+ep+moecfggh200_c512_r3.out
+11:56:55 done, 25 points run

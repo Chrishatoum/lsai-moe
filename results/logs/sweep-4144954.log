@@ -1,0 +1,26 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,dp,ep] concs=[128 256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+04:33:29 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+04:38:26 server up=1 after 297s
+04:38:26 cudagraph conc=128 rep=1 -> results/logs/serve-4144954_cudagraph_c128_r1.out
+04:39:11 cudagraph conc=128 rep=2 -> results/logs/serve-4144954_cudagraph_c128_r2.out
+04:39:43 cudagraph conc=128 rep=3 -> results/logs/serve-4144954_cudagraph_c128_r3.out
+04:40:15 cudagraph conc=256 rep=1 -> results/logs/serve-4144954_cudagraph_c256_r1.out
+04:41:11 cudagraph conc=256 rep=2 -> results/logs/serve-4144954_cudagraph_c256_r2.out
+04:41:52 cudagraph conc=256 rep=3 -> results/logs/serve-4144954_cudagraph_c256_r3.out
+04:42:34 cudagraph conc=512 rep=1 -> results/logs/serve-4144954_cudagraph_c512_r1.out
+04:44:00 cudagraph conc=512 rep=2 -> results/logs/serve-4144954_cudagraph_c512_r2.out
+04:45:01 cudagraph conc=512 rep=3 -> results/logs/serve-4144954_cudagraph_c512_r3.out
+04:46:05 start cudagraph,dp,ep:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+04:50:36 server up=1 after 271s
+04:50:37 cudagraph,dp,ep conc=128 rep=1 -> results/logs/serve-4144954_cudagraph+dp+ep_c128_r1.out
+04:51:25 cudagraph,dp,ep conc=128 rep=2 -> results/logs/serve-4144954_cudagraph+dp+ep_c128_r2.out
+04:52:00 cudagraph,dp,ep conc=128 rep=3 -> results/logs/serve-4144954_cudagraph+dp+ep_c128_r3.out
+04:52:35 cudagraph,dp,ep conc=256 rep=1 -> results/logs/serve-4144954_cudagraph+dp+ep_c256_r1.out
+04:53:40 cudagraph,dp,ep conc=256 rep=2 -> results/logs/serve-4144954_cudagraph+dp+ep_c256_r2.out
+04:54:27 cudagraph,dp,ep conc=256 rep=3 -> results/logs/serve-4144954_cudagraph+dp+ep_c256_r3.out
+04:55:14 cudagraph,dp,ep conc=512 rep=1 -> results/logs/serve-4144954_cudagraph+dp+ep_c512_r1.out
+04:56:52 cudagraph,dp,ep conc=512 rep=2 -> results/logs/serve-4144954_cudagraph+dp+ep_c512_r2.out
+04:58:03 cudagraph,dp,ep conc=512 rep=3 -> results/logs/serve-4144954_cudagraph+dp+ep_c512_r3.out
+04:59:16 done, 18 points run

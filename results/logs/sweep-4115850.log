@@ -1,0 +1,37 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,fp8tp cudagraph,ep,fp8w cudagraph,fp8tp,fp8kv] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+17:33:13 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+17:34:48 server up=1 after 95s
+17:34:49 cudagraph conc=256 rep=1 -> results/logs/serve-4115850_cudagraph_c256_r1.out
+17:35:29 cudagraph conc=256 rep=2 -> results/logs/serve-4115850_cudagraph_c256_r2.out
+17:36:01 cudagraph conc=256 rep=3 -> results/logs/serve-4115850_cudagraph_c256_r3.out
+17:36:32 cudagraph conc=512 rep=1 -> results/logs/serve-4115850_cudagraph_c512_r1.out
+17:37:31 cudagraph conc=512 rep=2 -> results/logs/serve-4115850_cudagraph_c512_r2.out
+17:38:15 cudagraph conc=512 rep=3 -> results/logs/serve-4115850_cudagraph_c512_r3.out
+17:39:02 start cudagraph,fp8tp: PYTHONPATH=/users/course_00674/a16/bench/serve/overlay MOE_PATCHES=fp8tp vllm serve Qwen/Qwen3-30B-A3B-FP8 --max-model-len 1664 --port 8000 --moe-backend triton --tensor-parallel-size 4 --no-enable-prefix-caching --served-model-name Qwen/Qwen3-30B-A3B --max-num-seqs 512
+17:40:53 server up=1 after 111s
+17:40:53 cudagraph,fp8tp conc=256 rep=1 -> results/logs/serve-4115850_cudagraph+fp8tp_c256_r1.out
+17:41:37 cudagraph,fp8tp conc=256 rep=2 -> results/logs/serve-4115850_cudagraph+fp8tp_c256_r2.out
+17:42:11 cudagraph,fp8tp conc=256 rep=3 -> results/logs/serve-4115850_cudagraph+fp8tp_c256_r3.out
+17:42:45 cudagraph,fp8tp conc=512 rep=1 -> results/logs/serve-4115850_cudagraph+fp8tp_c512_r1.out
+17:43:49 cudagraph,fp8tp conc=512 rep=2 -> results/logs/serve-4115850_cudagraph+fp8tp_c512_r2.out
+17:44:40 cudagraph,fp8tp conc=512 rep=3 -> results/logs/serve-4115850_cudagraph+fp8tp_c512_r3.out
+17:45:31 start cudagraph,ep,fp8w:  vllm serve Qwen/Qwen3-30B-A3B-FP8 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --served-model-name Qwen/Qwen3-30B-A3B --max-num-seqs 512
+17:47:01 server up=1 after 90s
+17:47:02 cudagraph,ep,fp8w conc=256 rep=1 -> results/logs/serve-4115850_cudagraph+ep+fp8w_c256_r1.out
+17:47:42 cudagraph,ep,fp8w conc=256 rep=2 -> results/logs/serve-4115850_cudagraph+ep+fp8w_c256_r2.out
+17:48:23 cudagraph,ep,fp8w conc=256 rep=3 -> results/logs/serve-4115850_cudagraph+ep+fp8w_c256_r3.out
+17:48:54 cudagraph,ep,fp8w conc=512 rep=1 -> results/logs/serve-4115850_cudagraph+ep+fp8w_c512_r1.out
+17:49:52 cudagraph,ep,fp8w conc=512 rep=2 -> results/logs/serve-4115850_cudagraph+ep+fp8w_c512_r2.out
+17:50:40 cudagraph,ep,fp8w conc=512 rep=3 -> results/logs/serve-4115850_cudagraph+ep+fp8w_c512_r3.out
+17:51:27 start cudagraph,fp8tp,fp8kv: PYTHONPATH=/users/course_00674/a16/bench/serve/overlay MOE_PATCHES=fp8tp vllm serve Qwen/Qwen3-30B-A3B-FP8 --max-model-len 1664 --port 8000 --moe-backend triton --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --served-model-name Qwen/Qwen3-30B-A3B --max-num-seqs 512
+17:53:48 server up=1 after 141s
+17:53:48 cudagraph,fp8tp,fp8kv conc=256 rep=1 -> results/logs/serve-4115850_cudagraph+fp8tp+fp8kv_c256_r1.out
+17:54:31 cudagraph,fp8tp,fp8kv conc=256 rep=2 -> results/logs/serve-4115850_cudagraph+fp8tp+fp8kv_c256_r2.out
+17:55:04 cudagraph,fp8tp,fp8kv conc=256 rep=3 -> results/logs/serve-4115850_cudagraph+fp8tp+fp8kv_c256_r3.out
+17:55:38 cudagraph,fp8tp,fp8kv conc=512 rep=1 -> results/logs/serve-4115850_cudagraph+fp8tp+fp8kv_c512_r1.out
+17:56:44 cudagraph,fp8tp,fp8kv conc=512 rep=2 -> results/logs/serve-4115850_cudagraph+fp8tp+fp8kv_c512_r2.out
+17:57:30 cudagraph,fp8tp,fp8kv conc=512 rep=3 -> results/logs/serve-4115850_cudagraph+fp8tp+fp8kv_c512_r3.out
+17:58:21 done, 24 points run

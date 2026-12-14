@@ -1,0 +1,28 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,moecfgh200 cudagraph,fp8kv,moecfgh200] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+17:45:30 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+17:54:34 server up=1 after 544s
+17:54:35 cudagraph conc=256 rep=1 -> results/logs/serve-4143612_cudagraph_c256_r1.out
+17:55:54 cudagraph conc=256 rep=2 -> results/logs/serve-4143612_cudagraph_c256_r2.out
+17:56:35 cudagraph conc=256 rep=3 -> results/logs/serve-4143612_cudagraph_c256_r3.out
+17:57:18 cudagraph conc=512 rep=1 -> results/logs/serve-4143612_cudagraph_c512_r1.out
+17:58:43 cudagraph conc=512 rep=2 -> results/logs/serve-4143612_cudagraph_c512_r2.out
+17:59:44 cudagraph conc=512 rep=3 -> results/logs/serve-4143612_cudagraph_c512_r3.out
+18:00:49 start cudagraph,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+18:03:46 server up=1 after 177s
+18:03:46 cudagraph,moecfgh200 conc=256 rep=1 -> results/logs/serve-4143612_cudagraph+moecfgh200_c256_r1.out
+18:04:49 cudagraph,moecfgh200 conc=256 rep=2 -> results/logs/serve-4143612_cudagraph+moecfgh200_c256_r2.out
+18:05:29 cudagraph,moecfgh200 conc=256 rep=3 -> results/logs/serve-4143612_cudagraph+moecfgh200_c256_r3.out
+18:06:11 cudagraph,moecfgh200 conc=512 rep=1 -> results/logs/serve-4143612_cudagraph+moecfgh200_c512_r1.out
+18:07:32 cudagraph,moecfgh200 conc=512 rep=2 -> results/logs/serve-4143612_cudagraph+moecfgh200_c512_r2.out
+18:08:33 cudagraph,moecfgh200 conc=512 rep=3 -> results/logs/serve-4143612_cudagraph+moecfgh200_c512_r3.out
+18:09:33 start cudagraph,fp8kv,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+18:13:55 server up=1 after 262s
+18:13:55 cudagraph,fp8kv,moecfgh200 conc=256 rep=1 -> results/logs/serve-4143612_cudagraph+fp8kv+moecfgh200_c256_r1.out
+18:14:54 cudagraph,fp8kv,moecfgh200 conc=256 rep=2 -> results/logs/serve-4143612_cudagraph+fp8kv+moecfgh200_c256_r2.out
+18:15:38 cudagraph,fp8kv,moecfgh200 conc=256 rep=3 -> results/logs/serve-4143612_cudagraph+fp8kv+moecfgh200_c256_r3.out
+18:16:18 cudagraph,fp8kv,moecfgh200 conc=512 rep=1 -> results/logs/serve-4143612_cudagraph+fp8kv+moecfgh200_c512_r1.out
+18:17:37 cudagraph,fp8kv,moecfgh200 conc=512 rep=2 -> results/logs/serve-4143612_cudagraph+fp8kv+moecfgh200_c512_r2.out
+18:18:34 cudagraph,fp8kv,moecfgh200 conc=512 rep=3 -> results/logs/serve-4143612_cudagraph+fp8kv+moecfgh200_c512_r3.out
+18:19:35 done, 18 points run

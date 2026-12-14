@@ -1,0 +1,34 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,fp8kv cudagraph,chunk32768] concs=[32 256] waves=2 reps=2 in=16384 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-16384.jsonl: 52 prompts of 16384 tokens
+07:56:41 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 17024 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+07:58:27 server up=1 after 106s
+07:58:27 cudagraph conc=32 rep=1 -> results/logs/serve-4139688_cudagraph_c32_r1.out
+07:59:38 cudagraph conc=32 rep=2 -> results/logs/serve-4139688_cudagraph_c32_r2.out
+08:00:30 cudagraph conc=256 rep=1 -> results/logs/serve-4139688_cudagraph_c256_r1.out
+08:07:01 cudagraph conc=256 rep=2 -> results/logs/serve-4139688_cudagraph_c256_r2.out
+08:11:25 start cudagraph,fp8kv:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 17024 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching
+08:13:01 server up=1 after 96s
+08:13:01 cudagraph,fp8kv conc=32 rep=1 -> results/logs/serve-4139688_cudagraph+fp8kv_c32_r1.out
+08:14:10 cudagraph,fp8kv conc=32 rep=2 -> results/logs/serve-4139688_cudagraph+fp8kv_c32_r2.out
+08:15:01 cudagraph,fp8kv conc=256 rep=1 -> results/logs/serve-4139688_cudagraph+fp8kv_c256_r1.out
+08:21:08 cudagraph,fp8kv conc=256 rep=2 -> results/logs/serve-4139688_cudagraph+fp8kv_c256_r2.out
+08:25:19 start cudagraph,chunk32768:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 17024 --port 8000 --max-num-batched-tokens 32768 --tensor-parallel-size 4 --no-enable-prefix-caching
+08:27:39 server up=1 after 140s
+08:27:40 cudagraph,chunk32768 conc=32 rep=1 -> results/logs/serve-4139688_cudagraph+chunk32768_c32_r1.out
+08:28:53 cudagraph,chunk32768 conc=32 rep=2 -> results/logs/serve-4139688_cudagraph+chunk32768_c32_r2.out
+08:29:44 cudagraph,chunk32768 conc=256 rep=1 -> results/logs/serve-4139688_cudagraph+chunk32768_c256_r1.out
+[2026-12-09T08:35:58.082] error: *** STEP 4139688.0 ON nid007536 CANCELLED AT 2026-12-09T08:35:58 DUE to SIGNAL Terminated ***
+srun: error: nid007536: task 0: Terminated
+srun: Terminating StepId=4139688.0
+srun: Force Terminated StepId=4139688.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,fp8kv cudagraph,chunk32768] concs=[32 256] waves=2 reps=2 in=16384 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-16384.jsonl: 52 prompts of 16384 tokens
+08:40:05 cudagraph already done
+08:40:05 cudagraph,fp8kv already done
+08:40:05 start cudagraph,chunk32768:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 17024 --port 8000 --max-num-batched-tokens 32768 --tensor-parallel-size 4 --no-enable-prefix-caching
+08:41:51 server up=1 after 106s
+08:41:51 cudagraph,chunk32768 conc=256 rep=1 -> results/logs/serve-4139688_cudagraph+chunk32768_c256_r1.out
+08:48:20 cudagraph,chunk32768 conc=256 rep=2 -> results/logs/serve-4139688_cudagraph+chunk32768_c256_r2.out
+08:52:44 done, 2 points run

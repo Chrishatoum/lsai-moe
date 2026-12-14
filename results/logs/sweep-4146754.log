@@ -1,0 +1,6 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph,dp,ep] concs=[8] waves=2 reps=1 in=1024 out=64 data=random tag=SMOKE
+07:27:19 start cudagraph,dp,ep:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1216 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 8 --data-parallel-size-local 4 --data-parallel-address nid006900 --data-parallel-rpc-port 13345 --no-enable-prefix-caching
+07:27:27 node 1 headless cudagraph,dp,ep: vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1216 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 8 --data-parallel-size-local 4 --data-parallel-address nid006900 --data-parallel-rpc-port 13345 --headless --data-parallel-start-rank 4 --no-enable-prefix-caching
+07:34:03 server up=0 after 404s
+07:34:06 done, 0 points run
+07:34:13 done, 0 points run

@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: moe-patches
+Version: 0.1
+Summary: Monkey-patch overlay for vLLM MoE serving experiments (loaded as a vLLM general plugin)

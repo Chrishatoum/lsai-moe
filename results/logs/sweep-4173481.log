@@ -1,0 +1,42 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,cg1024,fp8kv,moecfgh200 cudagraph,dp cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+16:07:14 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+16:09:10 server up=1 after 116s
+16:09:10 cudagraph conc=512 rep=1 -> results/logs/serve-4173481_cudagraph_c512_r1.out
+16:10:38 cudagraph conc=512 rep=2 -> results/logs/serve-4173481_cudagraph_c512_r2.out
+16:11:41 cudagraph conc=512 rep=3 -> results/logs/serve-4173481_cudagraph_c512_r3.out
+16:12:44 cudagraph conc=1024 rep=1 -> results/logs/serve-4173481_cudagraph_c1024_r1.out
+[2026-12-13T16:14:20.351] error: *** STEP 4173481.0 ON nid006315 CANCELLED AT 2026-12-13T16:14:20 DUE to SIGNAL Terminated ***
+srun: error: nid006315: task 0: Terminated
+srun: Terminating StepId=4173481.0
+srun: Force Terminated StepId=4173481.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,cg1024,fp8kv,moecfgh200 cudagraph,dp cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+[2026-12-13T16:17:25.875] error: *** STEP 4173481.0 ON nid006867 CANCELLED AT 2026-12-13T16:17:25 DUE to SIGNAL Terminated ***
+srun: error: nid006867: task 0: Terminated
+srun: Terminating StepId=4173481.0
+srun: Force Terminated StepId=4173481.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,cg1024,fp8kv,moecfgh200 cudagraph,dp cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+16:20:10 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-13T16:20:25.855] error: *** STEP 4173481.0 ON nid006858 CANCELLED AT 2026-12-13T16:20:25 DUE to SIGNAL Terminated ***
+srun: error: nid006858: task 0: Terminated
+srun: Terminating StepId=4173481.0
+srun: Force Terminated StepId=4173481.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,cg1024,fp8kv,moecfgh200 cudagraph,dp cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+16:23:17 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-13T16:23:28.176] error: *** STEP 4173481.0 ON nid006844 CANCELLED AT 2026-12-13T16:23:28 DUE to SIGNAL Terminated ***
+srun: error: nid006844: task 0: Terminated
+srun: Terminating StepId=4173481.0
+srun: Force Terminated StepId=4173481.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,cg1024,fp8kv,moecfgh200 cudagraph,dp cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+16:26:17 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-13T16:26:34.132] error: *** STEP 4173481.0 ON nid006806 CANCELLED AT 2026-12-13T16:26:34 DUE to SIGNAL Terminated ***
+srun: error: nid006806: task 0: Terminated
+srun: Terminating StepId=4173481.0
+srun: Force Terminated StepId=4173481.0

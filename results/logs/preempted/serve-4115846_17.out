@@ -1,0 +1,5 @@
+BENCH kind=serve model=Qwen/Qwen3-30B-A3B lever=cudagraph,dp gpus=4 in=1024 out=512 n=64 rate=inf conc=32 rep=2 data=text ckpt=Qwen/Qwen3-30B-A3B
+W1208 15:09:34.476000 160388 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:09:34.477000 160388 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:09:34.477000 160388 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

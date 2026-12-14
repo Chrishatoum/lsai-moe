@@ -1,0 +1,55 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline cudagraph cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+14:47:21 start baseline:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-11T14:47:29.685] error: *** STEP 4156079.0 ON nid007558 CANCELLED AT 2026-12-11T14:47:29 DUE to SIGNAL Terminated ***
+srun: error: nid007558: task 0: Terminated
+srun: Terminating StepId=4156079.0
+srun: Force Terminated StepId=4156079.0
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline cudagraph cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+14:50:27 start baseline:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-11T14:51:21.608] error: *** STEP 4156079.0 ON nid007474 CANCELLED AT 2026-12-11T14:51:21 DUE to SIGNAL Terminated ***
+srun: error: nid007474: task 0: Terminated
+srun: Terminating StepId=4156079.0
+srun: Force Terminated StepId=4156079.0
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline cudagraph cudagraph,dp,fp8kv cudagraph,dp,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+19:26:47 start baseline:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 1024
+19:28:23 server up=1 after 96s
+19:28:27 baseline conc=512 rep=1 -> results/logs/serve-4156079_baseline_c512_r1.out
+19:30:11 baseline conc=512 rep=2 -> results/logs/serve-4156079_baseline_c512_r2.out
+19:31:20 baseline conc=512 rep=3 -> results/logs/serve-4156079_baseline_c512_r3.out
+19:32:32 baseline conc=1024 rep=1 -> results/logs/serve-4156079_baseline_c1024_r1.out
+19:34:41 baseline conc=1024 rep=2 -> results/logs/serve-4156079_baseline_c1024_r2.out
+19:36:11 baseline conc=1024 rep=3 -> results/logs/serve-4156079_baseline_c1024_r3.out
+19:37:42 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+19:39:23 server up=1 after 101s
+19:39:23 cudagraph conc=512 rep=1 -> results/logs/serve-4156079_cudagraph_c512_r1.out
+19:40:22 cudagraph conc=512 rep=2 -> results/logs/serve-4156079_cudagraph_c512_r2.out
+19:41:09 cudagraph conc=512 rep=3 -> results/logs/serve-4156079_cudagraph_c512_r3.out
+19:41:57 cudagraph conc=1024 rep=1 -> results/logs/serve-4156079_cudagraph_c1024_r1.out
+19:44:09 cudagraph conc=1024 rep=2 -> results/logs/serve-4156079_cudagraph_c1024_r2.out
+19:45:42 cudagraph conc=1024 rep=3 -> results/logs/serve-4156079_cudagraph_c1024_r3.out
+19:47:16 start cudagraph,dp,fp8kv:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+19:50:42 server up=1 after 206s
+19:50:43 cudagraph,dp,fp8kv conc=512 rep=1 -> results/logs/serve-4156079_cudagraph+dp+fp8kv_c512_r1.out
+19:51:39 cudagraph,dp,fp8kv conc=512 rep=2 -> results/logs/serve-4156079_cudagraph+dp+fp8kv_c512_r2.out
+19:52:19 cudagraph,dp,fp8kv conc=512 rep=3 -> results/logs/serve-4156079_cudagraph+dp+fp8kv_c512_r3.out
+19:53:00 cudagraph,dp,fp8kv conc=1024 rep=1 -> results/logs/serve-4156079_cudagraph+dp+fp8kv_c1024_r1.out
+19:54:34 cudagraph,dp,fp8kv conc=1024 rep=2 -> results/logs/serve-4156079_cudagraph+dp+fp8kv_c1024_r2.out
+19:55:41 cudagraph,dp,fp8kv conc=1024 rep=3 -> results/logs/serve-4156079_cudagraph+dp+fp8kv_c1024_r3.out
+19:56:56 start cudagraph,dp,fp8kv,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+19:59:06 server up=1 after 130s
+19:59:07 cudagraph,dp,fp8kv,moecfgh200 conc=512 rep=1 -> results/logs/serve-4156079_cudagraph+dp+fp8kv+moecfgh200_c512_r1.out
+20:00:01 cudagraph,dp,fp8kv,moecfgh200 conc=512 rep=2 -> results/logs/serve-4156079_cudagraph+dp+fp8kv+moecfgh200_c512_r2.out
+20:00:41 cudagraph,dp,fp8kv,moecfgh200 conc=512 rep=3 -> results/logs/serve-4156079_cudagraph+dp+fp8kv+moecfgh200_c512_r3.out
+20:01:22 cudagraph,dp,fp8kv,moecfgh200 conc=1024 rep=1 -> results/logs/serve-4156079_cudagraph+dp+fp8kv+moecfgh200_c1024_r1.out
+20:03:07 cudagraph,dp,fp8kv,moecfgh200 conc=1024 rep=2 -> results/logs/serve-4156079_cudagraph+dp+fp8kv+moecfgh200_c1024_r2.out
+20:04:15 cudagraph,dp,fp8kv,moecfgh200 conc=1024 rep=3 -> results/logs/serve-4156079_cudagraph+dp+fp8kv+moecfgh200_c1024_r3.out
+20:05:32 done, 24 points run
