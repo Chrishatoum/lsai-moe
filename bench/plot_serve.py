@@ -152,15 +152,15 @@ def groups(jobs, a, b, above, concs=(32, 256)):
 
 def headline():
     rows = [(Q, "4156079", 512, "cudagraph,dp,fp8kv", "DP attention + FP8 KV cache"), (M, "4156080", 1024, "cudagraph,cg1024,fp8kv,moecfgh200", "graphs to 1,024 + FP8 KV + H200 MoE settings"),
-            (G, "4113254", 512, "cudagraph", "vLLM defaults"), (B, "4171842", 512, "cudagraph,fp8kv", "FP8 KV cache")]
+            (G, "4113254", 512, "cudagraph", "vLLM defaults"), (B, "4171842", 512, ("4173483", "cudagraph,dp,fp8kv"), "DP attention + FP8 KV cache")]
     g = []
     for m, job, c, best, how in rows:
-        v = [pt(job, "baseline", c), pt(job, "cudagraph", c), pt(job, best, c)]
+        v = [pt(job, "baseline", c), pt(job, "cudagraph", c), pt(*best, c) if isinstance(best, tuple) else pt(job, best, c)]
         g.append(((NAME[m], "{:,} requests at once\n{}".format(c, how)), v, ratio(v[0], v[2])))
     bars("serve_headline", "Best serving throughput per model on one GH200 node, against the unoptimised server",
-         "Generated tokens/s per GPU at each model's peak load, all three servers of a model in the same job; above each group: best against unoptimised",
+         "Generated tokens/s per GPU at each model's peak load, the three servers of a model in the same job (Qwen3-235B's best in its own); above: best against unoptimised",
          [("unoptimised (eager, TP=4)", GREY), ("vLLM defaults (CUDA graphs, TP=4)", LBLUE), ("our best setting", BLUE)], g,
-         "Bars are means, whiskers the range of the repeats (3 per point, 2 for Qwen3-235B). Jobs 4156079, 4156080, 4113254, 4171842. "
+         "Bars are means, whiskers the range of the repeats (3 per point, 2 for Qwen3-235B). Jobs 4156079, 4156080, 4113254, 4171842 and 4173483. "
          "gpt-oss-120b's best is vLLM's default: no lever beat it. Real-text prompts, 1,024 tokens in, 512 out.", W=1060)
 
 def matrix():
@@ -178,7 +178,8 @@ def matrix():
                                                         G: same("4113254", "cudagraph,ep", 512), B: same("4171842", "cudagraph,ep", 512)}),
         ("", "EP + load-aware placement (ours)", {Q: same("4143538", "cudagraph,ep,placegreedy", 256), M: "not run: uniform routing showed nothing to gain"}),
         ("", "EP + vLLM's EPLB", {Q: same("4113371", "cudagraph,ep,eplb", 256), M: same("4113372", "cudagraph,ep,eplb", 256)}),
-        ("", "DP attention, experts sliced", {Q: same("4144953", "cudagraph,dp", 512)}),
+        ("", "DP attention, experts sliced", {Q: same("4144953", "cudagraph,dp", 512), M: same("4174778", "cudagraph,dp", 1024),
+                                                 B: same("4173483", "cudagraph,dp,fp8kv", 512, "cudagraph,fp8kv")}),
         ("", "DP attention + EP", {Q: same("4144953", "cudagraph,dp,ep", 512), M: same("4144954", "cudagraph,dp,ep", 512)}),
         ("", "DP attention + EP over 2 nodes", {Q: ("4156069", "cudagraph,dp,ep", 1024, "4144953", "cudagraph,dp,ep", 512),
                                              M: ("4156070", "cudagraph,dp,ep", 1024, "4144954", "cudagraph,dp,ep", 512)}),
@@ -241,7 +242,7 @@ def matrix():
     save("serve_matrix", W, y + 58, "Every serving lever on every model, in one view",
          "Change in generated tokens/s per GPU against vLLM's defaults (TP=4, CUDA graphs) in the same job, at 512 requests at once",
          b, "\"at 256\" or \"at 1,024\": the job measured that load instead of 512. 2-node row: against DP attention + EP on 1 node at the same requests per engine. "
-            "– : not run or does not apply (hover for the reason). Values are means of 2 or 3 repeats; within ±3% is inside the run-to-run noise.")
+            "– : not run or does not apply (hover for the reason). Values are means of 2 or 3 repeats; within ±3% is inside the run-to-run noise. Qwen3-235B DP attention: both sides with the FP8 KV cache.")
 
 # ---------- per-topic bar charts ----------
 
@@ -391,35 +392,38 @@ def granularity():
     # left: extra time per step on 2 nodes, measured against the two predictions
     x0 = 80
     xs = lambda i: x0 + 30 + i * (pw - 60) / 4.0
-    meas = []
-    for gm in GS:
-        one, two = gmean(gm, "cudagraph,uniform,dp,ep", 1, 512, "p50_tpot_ms"), gmean(gm, "cudagraph,uniform,dp,ep", 2, 1024, "p50_tpot_ms")
-        meas.append(two - one if one and two else None)
-    pv = [serve_comm.extra_ms("vllm", 2048, 16, int(gm[1:]), 128, 2, alpha) for gm in GS]
+    ext = lambda gm, n: (lambda one, many: many - one if one and many else None)(gmean(gm, "cudagraph,uniform,dp,ep", 1, 512, "p50_tpot_ms"), gmean(gm, "cudagraph,uniform,dp,ep", n, 512 * n, "p50_tpot_ms"))
+    meas = {n: [ext(gm, n) for gm in GS] for n in (2, 4)}
+    pv = {n: serve_comm.extra_ms("vllm", 2048, 16, 1, 128, n, alpha) for n in (2, 4)}
     ps = [serve_comm.extra_ms("sparse", 2048, 16, int(gm[1:]), 128, 2, alpha) for gm in GS]
-    ymax = 5 * math.ceil(max([v for v in meas if v] + pv + ps) * 1.25 / 5)
+    ymax = 5 * math.ceil(max([v for n in meas for v in meas[n] if v] + list(pv.values()) + ps) * 1.15 / 5)
     ys = lambda v: bot - (bot - top) * v / ymax
-    b += text(x0, top - 18, "Extra time per decode step on 2 nodes, ms", fill=INK, size=13, weight=650)
+    b += text(x0, top - 18, "Extra time per decode step against 1 node, ms", fill=INK, size=13, weight=650)
     b += yaxis(x0, x0 + pw, top, bot, ymax, 5)
     for i, gm in enumerate(GS):
         b += text(xs(i), bot + 20, gm, "middle", fill=INK, size=12, weight=600)
-        v = meas[i]
-        if v is None:
-            b += '<rect x="%.1f" y="%.1f" width="34" height="40" rx="4" fill="none" stroke="%s" stroke-dasharray="4 3"/>' % (xs(i) - 17, bot - 40, INK3)
-            b += text(xs(i), bot - 15, "TBD", "middle", fill=INK3, size=10, weight=650)
-        else:
-            b += bar(xs(i) - 17, 34, ys(v), bot, BLUE, "%s: measured +%.1f ms per step" % (gm, v)) + text(xs(i), bot - 10, "%.1f" % v, "middle", fill=SURF, size=11, weight=650)
-    for vals_, col, dash, lab in ((pv, INK, "", "vLLM's exchange (prediction)"), (ps, AQUA, ' stroke-dasharray="6 4"', "sparse exchange (prediction)")):
-        b += '<polyline fill="none" stroke="%s" stroke-width="2"%s points="%s"/>' % (col, dash, " ".join("%.1f,%.1f" % (xs(i), ys(v)) for i, v in enumerate(vals_)))
-        for i, v in enumerate(vals_):
-            b += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (xs(i), ys(v), col, SURF, tip("%s, %s: %.1f ms" % (GS[i], lab, v)))
+        for n, dx, col in ((2, -15, ORANGE), (4, 15, RED)):
+            v = meas[n][i]
+            if v is None:
+                continue
+            note = " (8 experts on 16 GPUs: half hold none)" if n == 4 and gm == "g1" else ""
+            b += bar(xs(i) + dx - 13, 26, ys(v), bot, col, "%s, %d nodes: measured +%.1f ms per step%s" % (gm, n, v, note))
+            b += text(xs(i) + dx, bot - 10, "%.1f" % v, "middle", fill=SURF, size=10, weight=650)
+            if note:
+                b += text(xs(i) + dx, ys(v) - 6, "*", "middle", fill=INK, size=13, weight=650)
+    for n, dash in ((2, ""), (4, ' stroke-dasharray="2 3"')):
+        y = ys(pv[n])
+        b += '<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="2"%s>%s</line>' % (x0, x0 + pw, y, y, INK, dash, tip("%d nodes, vLLM exchange predicted: %.1f ms" % (n, pv[n])))
+        b += text(xs(1), y - 6, "%d nodes: %.1f predicted" % (n, pv[n]), "middle", fill=INK, size=10.5, weight=600)
+    b += '<polyline fill="none" stroke="%s" stroke-width="2" stroke-dasharray="6 4" points="%s"/>' % (AQUA, " ".join("%.1f,%.1f" % (xs(i), ys(v)) for i, v in enumerate(ps)))
+    for i, v in enumerate(ps):
+        b += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="2">%s</circle>' % (xs(i), ys(v), AQUA, SURF, tip("%s, sparse exchange on 2 nodes, predicted: %.1f ms" % (GS[i], v)))
     b += text(x0 + pw / 2, bot + 40, "granularity: g experts per token, each 1/g as wide", "middle", fill=INK3, size=11.5)
     # right: tokens/s per GPU per setting
     x1 = x0 + pw + 110
     xr = lambda i: x1 + 30 + i * (pw - 60) / 4.0
     series = [("1 GPU, no communication", "cudagraph,uniform,gpu1", 1, 128, GREY), ("TP=4", "cudagraph,uniform", 1, 512, LBLUE),
-              ("DP attention + EP, 1 node", "cudagraph,uniform,dp,ep", 1, 512, BLUE), ("DP attention + EP, 2 nodes", "cudagraph,uniform,dp,ep", 2, 1024, ORANGE)]
-    b += legend([(l.replace("DP attention", "DP").replace(", no communication", ""), c) for l, _, _, _, c in series], x1, 86)
+              ("DP attention + EP, 1 node", "cudagraph,uniform,dp,ep", 1, 512, BLUE), ("DP attention + EP, 2 nodes", "cudagraph,uniform,dp,ep", 2, 1024, ORANGE), ("DP attention + EP, 4 nodes", "cudagraph,uniform,dp,ep", 4, 2048, RED)]
     tv = [[gmean(gm, lv, n, c) for gm in GS] for _, lv, n, c, _ in series]
     ymax2 = max([v for row in tv for v in row if v] or [10000])
     st = nice(ymax2 / 5.0)
@@ -438,11 +442,12 @@ def granularity():
     if not any(v for row in tv for v in row):
         b += text(x1 + pw / 2, (top + bot) / 2, "TBD: granularity sweep pending", "middle", fill=INK3, size=13, weight=650)
     b += text(x1 + pw / 2, bot + 40, "granularity", "middle", fill=INK3, size=11.5)
-    b += legend([("measured", BLUE), ("vLLM exchange, predicted", INK), ("sparse, predicted", AQUA)], x0, 86)
+    b += legend([("1 GPU", GREY), ("TP=4", LBLUE), ("DP + EP: 1 node", BLUE), ("2 nodes", ORANGE), ("4 nodes", RED), ("sparse exchange, 2 nodes, predicted", AQUA)])
     save("serve_granularity", W, H + 20, "Granularity sweep: same work per token, experts from 8 × 8,192 (g1) to 128 × 512 (g16)",
-         "Training's g1–g16 shapes served by vLLM with random weights and uniform routing, 128 requests per GPU; 2 nodes minus 1 node on the left", b,
-         "Prediction made before the sweep from the Qwen3 and Mixtral points (%.2f ms per inter-node exchange + bytes at 40 GB/s, theory/serve_comm.py), "
-         "at 128 requests per engine: vLLM sends every token to every GPU, so its cost is the same for every g; a sparse exchange grows with the experts per token." % alpha)
+         "Training's g1–g16 shapes served by vLLM with random weights and uniform routing, 128 requests per GPU; left: n nodes minus 1 node, measured against predicted", b,
+         "Predictions made before each run from the Qwen3 and Mixtral points (%.2f ms per inter-node exchange + bytes at the measured 40 GB/s on 2 nodes, 25 GB/s on 4; theory/serve_comm.py): "
+         "vLLM sends every token to every GPU, so its cost is the same for every g; a sparse exchange grows with the experts per token. 4 nodes cost more than predicted: the latency per exchange grows with the GPUs. "
+         "* g1 on 4 nodes: 8 experts on 16 GPUs, half hold none." % alpha)
 
 # ---------- per-lever change charts ----------
 

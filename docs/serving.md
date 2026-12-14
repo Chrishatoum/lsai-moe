@@ -17,16 +17,16 @@ Serving work by Theo unless marked otherwise. Every chart is drawn from `results
 | Qwen3-30B-A3B | **5,133** | DP attention (one engine per GPU, experts sliced) + FP8 KV cache | 512 | 2,371 | 2.2× | 4,193 | +22% | 21.8 ms |
 | Mixtral-8x7B | **3,105** | CUDA graphs to batch 1,024 + FP8 KV cache + H200 MoE kernel settings | 1,024 | 2,858 | 1.09× | 2,859 | +9% | 64.7 ms |
 | gpt-oss-120b | **3,752** | vLLM defaults (no lever beat them) | 1,024 | not measured (1,784 at 512) | 2.0× at 512 | 3,752 | – | 56 ms |
-| Qwen3-235B-A22B (FP8) | **1,389** | FP8 KV cache | 512 | 642 | 2.2× | 1,122 | +24% | 87.0 ms |
+| Qwen3-235B-A22B (FP8) | **1,474** | DP attention + FP8 KV cache | 512 | 642 | 2.3× | 1,122 | +31% | 77.0 ms |
 
-Jobs 4156079, 4156080, 4108483 (gpt-oss-120b at 1,024; 4113254 at 512) and 4171842. Means of 2–3 repeats.
+Jobs 4156079, 4156080, 4108483 (gpt-oss-120b at 1,024; 4113254 at 512), 4171842 and 4173483 (Qwen3-235B's best; TP + FP8 KV cache gave 1,411 in that job against 1,389 in 4171842, so the two nodes match within 2%). Means of 2–3 repeats. Mixtral with DP attention + FP8 KV cache + H200 settings beat its best setting by 4% in a later job (3,038 against 2,931 at 512), but stays below the 3,105 above; see section 5.
 
 **What we found**
 
 - **CUDA graphs are by far the largest lever**: 1.7–7.4× on the fine-grained models and 1.1–3.4× on Mixtral, largest at low load. The gain shrinks as the load grows, because the cost they remove is fixed per step.
 - **The FP8 KV cache is the only other lever that helps on three of the four models, and it works through memory, not speed**: +3–4% at 512 requests at once on Qwen3-30B-A3B and Mixtral, +6–11% with 16k-token prompts, +24% on Qwen3-235B, whose weights leave room for only 377 requests. It does not help gpt-oss-120b (−5%).
-- **Where the experts live matters more than any kernel setting.** On one node EP never beats TP, and the coarse model loses more (Mixtral −17%, Qwen3 −1 to −7%). At high load one engine per GPU for attention, with the experts still sliced across the 4 GPUs (DP attention), gives Qwen3's best number, +10% over TP.
-- **The network is where it hurts.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%. The cost is a fixed latency of about 0.2 ms per exchange, two per MoE layer, not bytes: Qwen3 loses more because it has more layers and less work per step. With the training models (section 10), the same 0.2 ms per exchange predicted the two-node cost within 14% for every granularity g1 to g16 (8.4 ms predicted, 7.2–8.5 measured, no trend in g). Inside one node, finer experts help EP: its penalty against sliced experts falls from −7% at g1 to +1% at g16, following the load imbalance between GPUs.
+- **Where the experts live matters more than any kernel setting.** On one node EP never beats TP, and the coarse model loses more (Mixtral −17%, Qwen3 −1 to −7%). At high load one engine per GPU for attention, with the experts still sliced across the 4 GPUs (DP attention), gives Qwen3's best number, +10% over TP, and Qwen3-235B's (+5% over TP with the FP8 KV cache); Mixtral gains 10% from it at 1,024 requests at once.
+- **The network is where it hurts.** Spreading EP over two nodes costs Qwen3 53–60% of its throughput per GPU and Mixtral 31–45%. The cost is a fixed latency of about 0.2 ms per exchange, two per MoE layer, not bytes: Qwen3 loses more because it has more layers and less work per step. With the training models (section 10), the same 0.2 ms per exchange predicted the two-node cost within 14% for every granularity g1 to g16 (8.4 ms predicted, 7.2–8.3 measured, no trend in g). Four nodes cost more than the model predicted (17.6–24.4 against 10.8–14.8 ms), because the latency per exchange doubles from 8 to 16 GPUs; there g16 costs 2–5 ms more per step than g4, the first sign of granularity in the network cost. Inside one node finer experts help EP: against sliced experts it loses 15% at g1 and 4% at g16 at 32 requests per GPU, following the load imbalance between GPUs.
 - **Many levers do not help, and we kept the evidence**: vLLM's expert load balancing (−3% against EP), our load-aware placement (+2–4% over EP, still behind TP), FP8 weights under TP through our plugin (−13%), our GH200-tuned MoE kernel settings (−14% to +5% against vLLM's fallback, mostly slower), other attention kernels and prefill budgets.
 
 ![Every serving lever on every model](img/serve_matrix.svg)
@@ -43,8 +43,8 @@ flowchart TD
     D["<b>FP8 KV cache</b><br/>+3–4% · long prompts +6–11% · 235B +24%"]
     E{"Where do the<br/>experts live?"}
     F["<b>Qwen3-30B-A3B</b><br/>DP attention (+10%)<br/><b>5,133 tokens/s per GPU</b>"]
-    G["<b>Mixtral-8x7B</b><br/>TP + graphs to batch 1,024<br/>+ H200 MoE kernel settings (+6%)<br/><b>3,105 tokens/s per GPU</b>"]
-    H["<b>Qwen3-235B-A22B</b><br/>TP, FP8 weights<br/><b>1,389 tokens/s per GPU</b>"]
+    G["<b>Mixtral-8x7B</b><br/>TP + graphs to batch 1,024<br/>+ H200 MoE kernel settings (+6%)<br/><b>3,105 tokens/s per GPU</b><br/>DP attention +4% more, later job"]
+    H["<b>Qwen3-235B-A22B</b><br/>FP8 weights, DP attention (+5%)<br/><b>1,474 tokens/s per GPU</b>"]
     I["<b>gpt-oss-120b</b><br/>vLLM's defaults<br/><b>3,752 tokens/s per GPU</b>"]
     A --> B --> C --> D --> E
     E -->|"fine-grained,<br/>fits one GPU"| F
@@ -410,7 +410,20 @@ vLLM's `--data-parallel-size` runs one engine per GPU: each engine schedules its
 
 - **At high load DP attention + EP costs no more than vLLM's default EP** (Qwen3 +2%, Mixtral −1% against it), and still loses to TP.
 - **At low load every DP setting loses about a third**: each engine serves only 8 requests, so attention runs on small batches.
-- **DP attention with sliced experts matches TP at 256 requests at once** (+1%). We did not run it for Mixtral, wrongly believing it needed a full copy of the model per GPU; it needs only a quarter, as TP does.
+- **DP attention with sliced experts matches TP at 256 requests at once** (+1%). We first skipped it for Mixtral, wrongly believing it needed a full copy of the model per GPU; it needs only a quarter, as TP does.
+
+Mixtral with DP attention, run later at high load (job 4174778, 3 repeats, real text, against TP with CUDA graphs in the same job):
+
+| Setting | 512 at once | 1,024 at once | Median time per token at 1,024 |
+|---|---|---|---|
+| TP (vLLM defaults) | 2,730 | 2,719 | 73.8 ms |
+| TP + graphs to 1,024 + FP8 KV cache + H200 settings (the best setting so far) | 2,931 (+7%) | 2,893 (+6%) | 69.8 ms |
+| DP attention, experts sliced | 2,748 (+1%) | 2,991 (+10%) | 73.4 ms |
+| DP attention + FP8 KV cache | 2,837 (+4%) | **3,004 (+10%)** | 69.4 ms |
+| DP attention + FP8 KV cache + H200 settings | **3,038 (+11%)** | 2,990 (+10%) | 68.1 ms |
+
+- **DP attention helps Mixtral too**: +10% at 1,024 requests at once, and with the FP8 KV cache and H200 settings +4% over the previous best setting at 512 (3,038 against 2,931). Unlike EP, it keeps the experts sliced, so the coarse experts are not imbalanced across GPUs.
+- At 1,024 requests at once the previous best setting gave 2,893 here and 3,105 in job 4156080 (TP: 2,719 against 2,859), so that load varies by 5–7% between runs; none of the DP settings reach 3,105, which stays Mixtral's best number.
 - With DP the median time to first token at 256 requests at once rises (Mixtral 0.8 s → 2.6 s).
 
 ![TP against one engine per GPU at 128 to 512 requests at once](img/serve_dp.svg)
@@ -630,12 +643,14 @@ Job 4171842, all settings in one job, 2 repeats (the first attempt, job 4156073,
 |---|---|---|---|---|
 | Unoptimised (eager) | 70 | 506 | 642 | 140.1 ms |
 | vLLM defaults (CUDA graphs) | 405 | 1,099 | 1,122 | 89.4 ms |
-| FP8 KV cache | 401 | 1,118 (+2%) | **1,389 (+24%)** | 87.0 ms |
+| FP8 KV cache | 401 | 1,118 (+2%) | 1,389 (+24%) | 87.0 ms |
 | FP8 KV cache + H200 kernel settings | 371 | 1,118 (+2%) | 1,392 (+24%) | 86.8 ms |
+| DP attention + FP8 KV cache (job 4173483, against TP + FP8 KV cache there) | – | 1,204 (+7%) | **1,474 (+4%)** | 77.0 ms |
 | EP | 374 (−8%) | 1,074 (−2%) | 1,120 (−0%) | 89.3 ms |
 
 - **The FP8 KV cache is worth 24% at 512 requests at once**, far more than on the smaller models (+4% for Qwen3-30B-A3B). The weights leave 28 GiB per GPU for the cache, room for 377 requests of 1,664 tokens; with vLLM's defaults throughput stops growing above 256 and the rest wait (median first-token wait 7 s). FP8 halves each request's cache, so all 512 run at once.
-- **CUDA graphs are worth 5.8× at 32, 2.2× at 256 and 1.7× at 512 requests at once** over the eager server, which spends 107–141 ms per token. With the FP8 KV cache the best setting is 2.2× the unoptimised server at 512 (1,389 against 642), the same ratio as Qwen3-30B-A3B's (2.2×).
+- **CUDA graphs are worth 5.8× at 32, 2.2× at 256 and 1.7× at 512 requests at once** over the eager server, which spends 107–141 ms per token. With the FP8 KV cache alone the server is 2.2× the unoptimised one at 512 (1,389 against 642), the same ratio as Qwen3-30B-A3B's (2.2×).
+- **DP attention adds 4–7% on top of the FP8 KV cache** (job 4173483, 2 repeats, against TP + FP8 KV cache in the same job: 1,122 and 1,411 at 256 and 512). Each GPU holds a quarter of every expert and its own copy of the attention weights, and the 239 GB still fit. The best setting is 2.3× the unoptimised server at 512 requests at once.
 - **EP costs little here** (−2% at 256, −0% at 512, −8% at 32), much less than for Qwen3-30B-A3B (−7%). Each GPU holds 32 whole experts of width 1,536, so the expert GEMMs stay large.
 - vLLM runs the MoE layers with its Triton FP8 kernel, again without GH200 settings (`E=128,N=384,...,fp8_w8a8,block_shape=[128,128]`). vLLM's H200 settings for that shape change nothing (+0.2%).
 - Each server start reads 239 GB from scratch: 8 minutes for the first, and several preemptions each cost a restart.
@@ -652,37 +667,46 @@ Settings per model: one GPU alone, without any communication (lever `gpu1`, a qu
 
 | Model | Experts × width, per token | 1 GPU | TP=4 | DP attention, sliced | DP attention + EP, 1 node | DP attention + EP, 2 nodes | Extra ms per step on 2 nodes (predicted 8.4) |
 |---|---|---|---|---|---|---|---|
-| g1 | 8 × 8,192, 1 | 8,709 | 5,084 | 8,610 | 8,005 | 4,837 | 7.3 |
-| g2 | 16 × 4,096, 2 | 9,142 | 4,896 | 8,762 | 8,426 | 4,651 | 8.5 |
+| g1 | 8 × 8,192, 1 | 8,824 | 5,084 | 8,705 | 8,113 | 4,837 | 7.5 |
+| g2 | 16 × 4,096, 2 | 9,101 | 4,896 | 8,792 | 8,368 | 4,628 | 8.2 |
 | g4 | 32 × 2,048, 4 | 8,913 | 4,945 | 8,694 | 8,436 | 4,837 | 7.2 |
 | g8 | 64 × 1,024, 8 | 9,029 | 4,609 | 8,446 | 8,194 | 4,992 | 7.5 |
-| g16 | 128 × 512, 16 | 8,799 | 5,417 | 8,355 | 8,437 | 4,893 | 8.0 |
+| g16 | 128 × 512, 16 | 8,826 | 5,417 | 8,403 | 8,342 | 4,936 | 8.3 |
 
-Tokens/s per GPU at 128 requests per GPU, means of 3 repeats (repeats within 6% of each other, except TP=4, up to 14%, and g1 on 2 nodes, 11%). Extra time per step = median time per token on 2 nodes at 1,024 requests at once minus 1 node at 512. At 64 requests per GPU it is 8.1, 8.3, 7.1, 7.1 and 7.9 ms (predicted 7.6). Jobs 4174771, 4174772, 4173529, 4173530, 4173532 (1 node, g1 to g16; the 1-GPU points of g1 and g2 from 4173527 and 4173528, which were preempted) and 4174775, 4173534–4173537 (2 nodes). The g1 2-node points, measured twice on different nodes (4173533, preempted, and 4174775), agree within 1%.
+Tokens/s per GPU at 128 requests per GPU, means of 3 repeats, 6 where g1, g2 and g16 were measured again on other nodes (repeats within 6% of each other, except TP=4, up to 14%, and g1 on 2 nodes, 11%). Extra time per step = median time per token on 2 nodes at 1,024 requests at once minus 1 node at 512. At 64 requests per GPU it is 8.1, 8.2, 7.1, 7.1 and 7.9 ms (predicted 7.6). Jobs: 1 node 4174771, 4174772, 4173529, 4173530, 4173532, repeats 4176535–4176537 (the 1-GPU points of g1 and g2 also from 4173527 and 4173528, which were preempted); 2 nodes 4174775, 4173534–4173537, repeats 4176540 and 4176541. The g1 2-node points, measured twice on different nodes (4173533, preempted, and 4174775), agree within 1%.
 
 **What it shows**
 
-- **The two-node cost does not follow granularity.** Two nodes add 7.2–8.5 ms per step for every model g1 to g16, with no trend: g1 7.3, g2 8.5, g16 8.0. A sparse exchange would rise steadily from 6.9 to 9.3 ms. The prediction made before the run, 8.4 ms for every g, is within 14% at every point. It fits better than the sparse model (root-mean-square error 0.8 against 0.9 ms at 128 requests per GPU, 0.5 against 0.8 at 64), though at 128 the two are close. The model was fitted on two real models with 32 and 48 layers and predicted a 16-layer shape it had never seen. Most of the cost is latency: 2 exchanges per layer × 16 layers × 0.21 ms = 6.8 ms of the 7.2–8.5.
-- **Within one node, EP penalises coarse experts, and the penalty follows the load imbalance.** EP against DP attention with sliced experts, at 128 and 64 requests per GPU: g1 −7% and −10%, g2 −4% and −6%, g4 −3% and −5%, g8 −3% and −3%, g16 +1% and −1%. With EP each GPU holds whole experts, so the busiest GPU sets the step time. With uniform routing that GPU gets 9.5, 6.3, 4.4, 3.0 and 2.2% more expert work than the mean at 128 requests per GPU (13.1 to 3.0% at 64; simulated in `theory/serve_comm.py`). Fewer, larger experts mean fewer token-expert pairs to average over. The measured penalty is about three quarters of the simulated imbalance at every point, which fits a step that is mostly, but not only, expert work. This is the same direction as the real models (Mixtral −17% with EP, Qwen3 −1 to −7%, section 5). This explanation came after the measurement, unlike the network prediction.
-- **Granularity does not cost the kernels.** Alone on one GPU, g1 to g16 stay within 8,709–9,142 tokens/s per GPU (±3%, the noise). At 128 requests per GPU the expert GEMMs are small and memory-bound for every g, so slicing them finer changes little.
-- **For a model this small, every GPU-to-GPU exchange is the cost.** TP=4 runs at 51–62% of the speed of one GPU alone, because it exchanges after every layer for little work. One engine per GPU (DP attention) gets back to within 1–9% of the single GPU, with or without EP. Going to two nodes costs 39–45% of that, for every g.
-- **For serving, the answer to the research question is "not with vLLM's exchange".** Finer experts do not hit a communication cliff, because vLLM sends every token to every GPU whatever the granularity; the network cost is set by the number of exchanges (layers) and their latency. Finer experts even help EP inside a node, by balancing the load. A sparse exchange would make the network cost grow with g, which is the regime training is in.
+- **The two-node cost does not follow granularity.** Two nodes add 7.2–8.3 ms per step for every model g1 to g16. Measured again on other nodes, g2 and g16 give 8.0 and 8.5 ms against 8.5 and 8.0 the first time, so differences of half a millisecond between models are node-to-node noise. The prediction made before the run, 8.4 ms for every g, is within 14% at every point. A sparse exchange would rise from 6.9 to 9.3 ms; the measurement does not (g1 to g16: +0.8 ms at 128 requests per GPU, −0.2 ms at 64). At 128 requests per GPU both models miss by about as much (root-mean-square 0.8 ms each); at 64 the flat one fits better (0.5 against 0.8 ms). The model was fitted on two real models with 32 and 48 layers and predicted a 16-layer shape it had never seen. Most of the cost is latency: 2 exchanges per layer × 16 layers × 0.21 ms = 6.8 ms of the 7.2–8.3.
+- **Within one node, EP penalises coarse experts, and the penalty follows the load imbalance.** EP against DP attention with sliced experts, at 128 and 64 requests per GPU: g1 −7% and −10%, g2 −5% and −6%, g4 −3% and −5%, g8 −3% and −3%, g16 −1% and −1% (128 per GPU pooled over both runs). With EP each GPU holds whole experts, so the busiest GPU sets the step time. With uniform routing that GPU gets 9.5, 6.3, 4.4, 3.0 and 2.2% more expert work than the mean at 128 requests per GPU (13.1 to 3.0% at 64; simulated in `theory/serve_comm.py`). Fewer, larger experts mean fewer token-expert pairs to average over. The measured penalty is about three quarters of the simulated imbalance at every point, which fits a step that is mostly, but not only, expert work. This is the same direction as the real models (Mixtral −17% with EP, Qwen3 −1 to −7%, section 5). This explanation came after the measurement, unlike the network prediction.
+- **Granularity barely costs the kernels.** Alone on one GPU, g1 to g16 stay within 8,824–9,101 tokens/s per GPU at 128 requests per GPU (±3%, the noise). The expert GEMMs are small and memory-bound for every g, so slicing them finer changes little. Only at low load does it show: at 32 requests per GPU g16 is 3.5% slower than g1 (4,427 against 4,588, repeats within 1.5%), at 256 the three measured models are within ±1%.
+- **For a model this small, every GPU-to-GPU exchange is the cost.** TP=4 runs at 51–61% of the speed of one GPU alone, because it exchanges after every layer for little work. One engine per GPU (DP attention) gets back to within 1–9% of the single GPU, with or without EP. Going to two nodes costs 39–45% of that, for every g, and four nodes 70–72%.
+- **For serving, the answer to the research question is "not on two nodes, and only a little on four".** vLLM sends every token to every GPU whatever the granularity, so the network cost is set by the number of exchanges (layers), their latency and the number of GPUs, not by g. On 4 nodes g16 costs 2–5 ms more per step than g4 (below), the first sign of granularity in the network cost, but the node count costs far more: 7 ms per step on 2 nodes, 18–24 on 4. Finer experts help EP inside a node, by balancing the load. A sparse exchange would make the network cost grow with g, which is the regime training is in.
 
 **Prediction for 4 nodes, written down on 13 Dec 2026 before the run** (g1, g4 and g16, DP attention + EP over 16 GPUs, against 1 node at the same requests per GPU): with vLLM's exchange a GPU moves 3× the bytes it moves on 2 nodes (it receives every token from 12 GPUs on other nodes instead of 4), while the latency term stays at 6.8 ms. That gives **14.8 ms extra per step at 128 requests per GPU (10.8 at 64), the same for every g**, if the bandwidth per GPU falls to 25 GB/s on 4 nodes, or 11.8 ms (9.3) if it stays at the 40 GB/s measured on 2 nodes. A 4-node all-to-all in the same night measures which. A sparse exchange would give 7.2 ms (g1) to 12.8 ms (g16). If the cost is flat in g again and lands in the vLLM range, the model holds out of sample twice; if it grows with g, the model misses something.
 
 | Model | DP attention + EP, 4 nodes, tokens/s per GPU | Extra ms per step on 4 nodes, 128 per GPU | At 64 per GPU | Job |
 |---|---|---|---|---|
-| g1 | TBD | TBD | TBD | TBD |
-| g4 | TBD | TBD | TBD | TBD |
-| g16 | TBD | TBD | TBD | TBD |
+| g1 | 2,388 | 19.9* | 19.3* | 4176522 |
+| g4 | 2,532 | 19.3 | 17.6 | 4176523 |
+| g16 | 2,357 | 24.4 | 19.4 | 4176524 |
+
+\* g1 has 8 experts for 16 GPUs: vLLM places one on each GPU of the first two nodes and none on the other two (`Local/global number of experts: 0/8` in their logs), so it is not comparable. The 4-node all-to-all measured 25.0 GB/s per GPU at 256 MB (job 4176520), so the 25 GB/s case applies: 14.8 ms predicted at 128 requests per GPU, 10.8 at 64.
+
+- **The prediction missed: 4 nodes cost 30–80% more than predicted** (17.6–24.4 ms against 10.8–14.8). The bandwidth was right, so the bytes explain 4.0 ms (64 per GPU) and 8.1 ms (128); the remaining 11–16 ms is latency, 0.35–0.51 ms per exchange, about twice the 0.21 ms fitted on 2 nodes. The model assumed the latency per exchange is fixed; it grows with the GPUs taking part. A ring all-gather over 16 GPUs takes 15 steps against 7 over 8 (×2.1), which fits, but this explanation came after the measurement.
+- **On 4 nodes granularity starts to show.** g16 costs 1.8 ms more per step than g4 at 64 requests per GPU and 5.1 ms more at 128; a sparse exchange would predict 2.3 and 4.5 ms more. Load imbalance cannot explain it, since g4 has fewer experts per GPU and would be the more imbalanced one. We have one job per model on 4 nodes; on 2 nodes repeats agreed within 0.5 ms.
+- **Four nodes keep 28–30% of one node's throughput per GPU** (2,357–2,532 against 8,113–8,436 tokens/s per GPU).
 
 **Prediction for the EP load imbalance, written down on 13 Dec 2026 before the run.** The imbalance explanation above was fitted after the fact, so we test it at loads it has not seen: g1, g2 and g16 on 1 node at 32 and 256 requests per GPU. The simulated extra load on the busiest GPU is 18.5, 12.6 and 4.4% at 32 per GPU and 6.7, 4.4 and 1.6% at 256. With the same factor of three quarters, EP should lose against sliced experts **about 14, 9 and 3% at 32 per GPU, and 5, 3 and 1% at 256**: larger for coarser experts at every load, and smaller as the load grows. The same jobs repeat the 128-per-GPU points, and g2 and g16 are measured again on 2 nodes, to see how much of the spread in the extra time per step (7.2–8.5 ms) is node-to-node noise.
 
 | Model | EP against sliced, 32 per GPU (predicted) | 128 per GPU, repeat (first run) | 256 per GPU (predicted) | 1 GPU at 32 and 256 per GPU | Extra ms on 2 nodes, repeat (first run) | Job |
 |---|---|---|---|---|---|---|
-| g1 | TBD (−14%) | TBD (−7%) | TBD (−5%) | TBD | – (7.3) | TBD |
-| g2 | TBD (−9%) | TBD (−4%) | TBD (−3%) | TBD | TBD (8.5) | TBD |
-| g16 | TBD (−3%) | TBD (+1%) | TBD (−1%) | TBD | TBD (8.0) | TBD |
+| g1 | −14.7% (−14%) | −6.6% (−7%) | −7.6% (−5%) | 4,588 and 10,948 | – (7.3) | 4176535 |
+| g2 | −5.3% (−9%) | −5.8% (−4%) | −6.9% (−3%) | 4,526 and 11,035 | 8.0 (8.5) | 4176536, 4176540 |
+| g16 | −3.6% (−3%) | −2.4% (+1%) | +5.2% (−1%) | 4,427 and 10,811 | 8.5 (8.0) | 4176537, 4176541 |
+
+- **Partly confirmed.** At 32 requests per GPU g1 and g16 land on the prediction (−14.7 and −3.6% against −14 and −3%); g2 loses less than predicted (−5.3 against −9%). Coarser experts lose more at 32 and at 128 requests per GPU, in both runs, and g1's penalty halves from 32 to 128 per GPU, as the simulated imbalance does.
+- **256 requests per GPU does not measure it**: the four-engine servers are past their peak there (g1 with sliced experts falls from 8,705 at 128 to 8,083 tokens/s per GPU) and repeats spread up to 25% (g16 sliced: 6,336–8,138), more than the penalties.
 
 ## Unoptimised and best numbers
 
@@ -731,15 +755,6 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 ## Pending results
 
 Templates for results not yet measured; rerun `python3 bench/parse.py` and `python3 bench/plot_serve.py` when they land, then copy the numbers in.
-
-**Running now:** Mixtral and Qwen3-235B with DP attention, which we had wrongly skipped:
-
-| Model | Setting | 512 at once | 1,024 at once | Against the previous best | Job |
-|---|---|---|---|---|---|
-| Mixtral-8x7B | DP attention | TBD | TBD | TBD | 4173481 |
-| Mixtral-8x7B | DP attention + FP8 KV cache | TBD | TBD | TBD | 4173481 |
-| Mixtral-8x7B | DP attention + FP8 KV cache + H200 MoE settings | TBD | TBD | TBD | 4173481 |
-| Qwen3-235B-A22B | DP attention + FP8 KV cache | TBD (256: TBD) | – | TBD | 4173483 |
 
 **Workloads beyond fixed 1,024/512 requests** *(Alexandros, branch `feat/serving-workloads`)*:
 
@@ -802,9 +817,11 @@ The cause is not kernel compilation: the compile warnings in the server logs are
 | done | EP over two nodes (8 engines, Slingshot) | against one node at the same load per engine: Qwen3 −53 to −60%, Mixtral −31 to −45% |
 | done | Final numbers in one job per model | Qwen3 5,133 (DP attention + FP8 KV cache, 512 at once), 2.2× unoptimised; Mixtral 3,105 (1,024 at once), 1.09× |
 | done | Largest model: Qwen3-235B-A22B (FP8, 239 GB) | loads with TP=4 in stock vLLM; 1,389 tokens/s per GPU at 512 at once with the FP8 KV cache (+24%); EP and kernel settings change nothing |
+| done | DP attention for Mixtral and Qwen3-235B | Mixtral +10% at 1,024 at once, +4% over its best setting at 512; Qwen3-235B 1,474 (+4% over TP with FP8 KV cache), 2.3× unoptimised |
 | done | GH200 MoE kernel tuning with vLLM's method | the tuned settings are 4–14% slower in serving than vLLM's fallback; the H200's gain Mixtral 6%. Not contributed upstream |
 | done | Qwen3-235B-A22B unoptimised server | 642 at 512 requests at once: best setting 2.2×, CUDA graphs 1.7× |
 | done | Network cost model (`theory/serve_comm.py`) | 0.21 ms per inter-node exchange, 2 per MoE layer, fits Qwen3 and Mixtral on 2 nodes; bytes explain 8–31% |
+| done | 4 nodes, imbalance test, 2-node repeats | 4 nodes 17.6–24.4 ms extra per step against 10.8–14.8 predicted (latency per exchange doubles); g16 2–5 ms above g4 there; imbalance prediction holds for g1 and g16 at 32 per GPU, not g2 |
 | done | Granularity sweep g1–g16, training shapes, 1 and 2 nodes | two nodes add 7.2–8.5 ms per step, no trend in g, against 8.4 predicted before the run; 1 GPU flat across g (±3%); EP penalty on 1 node falls from −7% (g1) to +1% (g16) with the load imbalance |
 | to do | FP8 weights with FP8 KV cache (EP) | not run |
 | to do | Prefix caching, throughput at a latency target, GPUs per model copy *(Alexandros)* | prefix-caching scripts on `feat/serving-workloads`, no results yet |
