@@ -8,6 +8,8 @@ Serving work by Theo and Alexandros unless marked otherwise. Every chart is draw
 
 **Workload experiments (Alexandros).** We also tested how [shared prompt prefixes](#prefix-caching-alexandros) and the [number of GPUs per model copy](#gpus-per-model-copy-alexandros) affect throughput. We measured [how much traffic Qwen3 and Mixtral could serve within latency targets](#throughput-at-a-latency-target-alexandros) and [when speculative decoding helped](#speculative-decoding-alexandros). On Qwen3, we [traced the slowdown with five EAGLE-3 drafts](#why-five-drafts-slow-down-on-qwen3) to decode batches that exceeded the largest captured CUDA graph.
 
+**15 Dec 2026 · Qwen3 follow-ups (Alexandros).** We tested [how to route requests across four replicas](#routing-results), [how long prompts interrupt streaming](#streaming-results) and [where native FP8 weights help](#fp8-weights-at-tp1-and-tp2). The [workload results](#workload-results-alexandros) use per-job CSVs and a [separate plotting script](../bench/plot_serving_workloads.py). The original four-GPU charts use the [main-branch data](https://github.com/lsaie-fall-2026/a16/blob/72b4bb60fe03468dd51122432e49db67f140a6bc/results/serve.csv) and [plotter](https://github.com/lsaie-fall-2026/a16/blob/72b4bb60fe03468dd51122432e49db67f140a6bc/bench/plot_serve.py).
+
 **Contents:** [Summary](#summary) · [How we optimised](#how-we-optimised) · [Setup](#setup) · [1. CUDA graphs](#1-cuda-graphs) · [2. Load](#2-load-how-many-requests-at-once) · [3. Precision](#3-precision-kv-cache-and-weights) · [4. Long prompts](#4-long-prompts) · [5. Where the experts live](#5-where-the-experts-live-tp-ep-and-one-engine-per-gpu) · [6. EP over two nodes](#6-ep-over-two-nodes) · [7. Kernels](#7-kernels) · [8. Chunked prefill](#8-chunked-prefill) · [9. Larger models](#9-larger-models) · [10. Granularity sweep](#10-granularity-sweep-with-the-training-models) · [Unoptimised and best numbers](#unoptimised-and-best-numbers) · [Pending results](#pending-results) · [Measurement notes](#measurement-notes) · [Progress log](#progress-log)
 
 ## Summary
@@ -22,6 +24,12 @@ Serving work by Theo and Alexandros unless marked otherwise. Every chart is draw
 | Qwen3-235B-A22B (FP8) | **1,474** | DP attention + FP8 KV cache | 512 | 642 | 2.3× | 1,122 | +31% | 77.0 ms |
 
 Jobs 4156079, 4156080, 4108483 (gpt-oss-120b at 1,024; 4113254 at 512), 4171842 and 4173483 (Qwen3-235B's best; TP + FP8 KV cache gave 1,411 in that job against 1,389 in 4171842, so the two nodes match within 2%). Means of 2–3 repeats. Mixtral with DP attention + FP8 KV cache + H200 settings beat its best setting by 4% in a later job (3,038 against 2,931 at 512), but stays below the 3,105 above; see section 5.
+
+**How the workload changes the choice of configuration**
+
+- For one busy Qwen3 copy, native FP8 weights raised throughput by 47.4% at TP1 and 8.2% at TP2. TP1 reached **8,130 tokens/s on one GPU**. The table above compares four-GPU settings. We did not measure four simultaneous FP8 copies at that load.
+- With 256 requests spread across a node, TP4 led throughput. Among four replicas, hashing minimised p99 time to first token under uniform demand. With one hot prefix, bounded affinity gave the shortest p99 wait.
+- With 25% long prompts, scheduling 8,192 tokens per step matched the 32,768 budget within 0.2% in completed requests/s and cut the p99 gap between short-response tokens by 46%.
 
 **What we found**
 
@@ -763,6 +771,11 @@ The unoptimised server (eager, TP=4), the same server with CUDA graphs, and the 
 
 ## Pending results
 
+**15 Dec update.** The workload studies and the native TP1 and TP2 FP8 controls are complete. The combined FP8 weights and FP8 KV cache experiment under EP remains open.
+
+<details>
+<summary>Original planning table from 13 December</summary>
+
 Templates for results not yet measured; rerun `python3 bench/parse.py` and `python3 bench/plot_serve.py` when they land, then copy the numbers in.
 
 **Workloads beyond fixed 1,024/512 requests** *(Alexandros, branch `feat/serving-workloads`)*:
@@ -774,6 +787,23 @@ Templates for results not yet measured; rerun `python3 bench/parse.py` and `pyth
 | Highest throughput at a latency target | TBD | TBD | TBD | TBD | TBD | TBD |
 
 **Not run:** FP8 weights together with the FP8 KV cache (EP); FP8 weights at TP=2 or TP=1, where the slices stay a multiple of 128.
+
+</details>
+
+## Workload results (Alexandros)
+
+The table completes the original workload plan. Rates are generated tokens per second per active GPU. Median time per output token (TPOT) and p99 time to first token (TTFT) are means of the two run-level percentiles. The [scaling study](#gpus-per-model-copy-alexandros) explains the missing Mixtral TP1 point.
+
+| Experiment | Model | Setting | Tokens/s/GPU | Median TPOT (ms) | p99 TTFT (ms) | Source |
+|---|---|---|---:|---:|---:|---|
+| GPUs per copy | Qwen3 | TP1 / TP2 / TP4 | 5,511 / 5,216 / 3,903 | 34.0 / 23.0 / 14.8 | 10,775 / 4,155 / 2,771 | [Scaling](../results/tp-4106640-a0.csv) |
+| GPUs per copy | Mixtral | TP2 / TP4 | 2,625 / 2,332 | 44.9 / 24.9 | 11,167 / 5,654 | [Scaling](../results/tp-4106640-a0.csv) |
+| Shared prefix | Qwen3 | Cache on | 5,050.5 | 11.3 | 1,142 | [4091735](../results/prefix-4091735.csv) |
+| Shared prefix | Mixtral | Cache on | 3,300 | 17.0 | 2,064 | [4091842](../results/prefix-4091842.csv) |
+| Latency target | Qwen3 | 24 requests/s offered | 2,881 | 30.0 | 299 | [4097323](../results/latency-4097323-a0.csv) |
+| Latency target | Mixtral | 16 requests/s offered | 1,950 | 22.2 | 185 | [4105014](../results/latency-4105014-a0.csv) |
+
+The [speculative decoding runs](#speculative-decoding-alexandros) vary concurrency and draft length. The [Qwen3 follow-ups](#follow-up-experiments-on-qwen3-alexandros) compare routing, prompt lengths and FP8 weights under different loads. Each study uses its own matched control.
 
 ## Prefix caching (Alexandros)
 
@@ -979,6 +1009,8 @@ To regenerate the seven workload figures, run `python -m bench.plot_serving_work
 
 The following protocols describe submitted jobs. Their results are separate from the measurements above.
 
+**Completed 14 December.** The three studies below use two seeds per configuration. For routing and mixed prompts, the results identify which submissions replaced failed attempts. Run `python3 -m bench.plot_serving_workloads` from the project root with Matplotlib 3.11.2 to regenerate all ten figures, including the three below. To regenerate just the follow-ups, run `python3 -c "from bench.plot_serving_workloads import routing, mixed, fp8; routing(); mixed(); fp8()"`.
+
 ### Does prefix locality outweigh replica imbalance?
 
 The shared-prefix test gave every request the same warm prefix. With four copies, each replica could eventually cache that one passage. We therefore use 512 prefixes of 768 tokens and compare uniform demand with a workload where 35% of requests use one prefix. Each request ends with a distinct 256-token suffix and generates 512 tokens. Each GPU has a 24 GiB KV budget to make cache capacity relevant.
@@ -1057,7 +1089,7 @@ At 5% long prompts, the largest budget gave a p99 gap of just 16 ms, yet the p99
 
 | Tokens/step | Completed/s | Short p99 TTFT | Long p99 TTFT | Short p99 longest pause | Long p99 longest pause |
 |---:|---:|---:|---:|---:|---:|
-| 2,048 | 8.36 | 27.27 s | 27.96 s | 158 ms | 157 ms |
+| 2,048 | 8.36 | 27.27 s | 27.96 s | 158 ms | 158 ms |
 | 8,192 | 11.80 | 1.01 s | 1.12 s | 157 ms | 157 ms |
 | 32,768 | 11.82 | 1.03 s | 1.17 s | 382 ms | 382 ms |
 
@@ -1154,10 +1186,15 @@ The cause is not kernel compilation: the compile warnings in the server logs are
 | done | Update to the preceding item | [Prefix caching](#prefix-caching-alexandros), [latency targets](#throughput-at-a-latency-target-alexandros) and [GPUs per copy](#gpus-per-model-copy-alexandros) now have results. Shared prefixes raised throughput by 29% on Qwen3 and 39% on Mixtral. |
 | done | Speculative decoding | Qwen3 gained 27% at 8 concurrent requests. On gpt-oss, median time per output token fell in all six repeats at that load. |
 | done | Qwen3 graph coverage with EAGLE-3 | Extending capture raised five-draft throughput by 82% at 96 requests and 84% at 128. Ordinary decoding remained faster at both loads. |
+| done | Prefix routing across replicas | [TP4 led throughput under both demand patterns](#routing-results). Jobs 4180021 and 4180022. |
+| done | Mixed short and long prompts | [The 8,192 budget kept pauses shorter than 32,768 at 25% long prompts](#streaming-results). Jobs 4172890 and 4180023. |
+| done | FP8 weights at TP1 and TP2 | [Native blocks fit both layouts](#fp8-weights-at-tp1-and-tp2). Jobs 4172905 and 4172906. |
 
 ## Next steps
 
 1. Serving section of `report.md`, built from the Summary, the lever overview and sections 5–6.
 2. Alexandros's workloads (GPUs per copy, prefix caching, latency target) into [Pending results](#pending-results).
+
+**15 Dec update.** Item 2 is complete in [Workload results](#workload-results-alexandros). Each study links to its own CSVs. The [raw workload logs](../results/logs) include the server logs and compressed request records for the routing and streaming replays.
 
 Raw logs are in `results/logs` (`serve-<job>_<i>.out` per point, `serve-<job>_<setting>_c<conc>_r<rep>.out` from job 4113448 on, `vllm-server-<job>_<setting>.log`, `gpu-<job>_<setting>.csv`), all serving runs in `results/serve.csv`.
