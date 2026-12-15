@@ -995,6 +995,33 @@ Each policy receives the same request sequence within a seed, with 256 requests 
 
 [Routing protocol and summary commands](../bench/README.md#prefix-routing-across-replicas) · [Routing implementation](../bench/serve/traffic/routing.py) · Jobs 4172887 and 4172888
 
+#### Routing results
+
+**One four-GPU copy delivered the most tokens per second under both demand patterns.** TP4 beat the fastest replica policy by 33% under uniform demand and 32% with a hot prefix. Among the four-copy policies, sending requests to the least loaded replica maximised throughput in both seeds. The best policy for first-token latency depended on how often the same prefix appeared.
+
+![Prefix hashing retains high cache reuse as demand concentrates, but its p99 first-token wait doubles. TP4 leads throughput in both workloads.](img/workload_routing.svg)
+
+The table averages the two runs, including each run’s p99. Reuse counts cached input tokens. Load is the busiest replica’s time-averaged number of outstanding requests divided by the replica mean. TP4 has one queue.
+
+| Demand | Policy | Tokens/s/GPU | Reuse | Load | p99 queue (ms) | p99 TTFT (ms) | p99 TPOT (ms) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Uniform | TP4 | **5,040** | 63.9% | — | 615 | 761 | 12.5 |
+| Uniform | Round-robin | 3,719 | 23.8% | 1.03× | 602 | 889 | 18.4 |
+| Uniform | Least loaded | 3,785 | 24.8% | 1.01× | 601 | 866 | 16.8 |
+| Uniform | Prefix hash | 3,565 | 64.0% | 1.09× | 162 | **460** | 19.7 |
+| Uniform | Bounded affinity | 3,502 | 34.1% | 1.04× | 350 | 681 | 18.7 |
+| Hot | TP4 | **5,168** | 62.3% | — | 708 | 860 | 12.2 |
+| Hot | Round-robin | 3,839 | 38.1% | 1.03× | 455 | 766 | 17.9 |
+| Hot | Least loaded | 3,927 | 37.9% | 1.01× | 452 | 751 | 16.3 |
+| Hot | Prefix hash | 3,104 | 62.5% | 2.60× | 618 | 931 | 25.1 |
+| Hot | Bounded affinity | 3,604 | 43.8% | 1.04× | 299 | **615** | 18.2 |
+
+With uniform demand, hashing cut p99 TTFT from 866 to 460 ms relative to least-loaded routing, at a 6% throughput cost. When 35% of requests shared one prefix, hashing still reused 62.5% of input tokens, but the busiest replica carried 2.60 times the mean load. Its p99 queue time rose from 162 to 618 ms. Both seeds showed the same reversal in first-token latency.
+
+Letting requests overflow to another replica under skew recovered 16% throughput and cut p99 TTFT by 34% relative to hashing. Compared with least-loaded routing, bounded affinity traded 8% of throughput for an 18% shorter p99 first-token wait. This comparison holds the whole node at 256 outstanding requests. The [single-copy scaling test](#gpus-per-model-copy-alexandros) gave each copy the full 256.
+
+Both original jobs disconnected in warmup after the hot hash workload. We increased the server’s HTTP idle timeout from 5 to 60 seconds so it outlasted the client’s 15-second connection pool. Only the completed retries, [seed 1 · 4180021](../results/routing-4180021-a0.csv) and [seed 2 · 4180022](../results/routing-4180022-a0.csv), contribute to these results. Each recorded all 15,360 measured requests.
+
 ### Do long prefills interrupt short responses?
 
 We replay 800 arrivals at an average of 12 requests/s on TP4 with prefix caching off. Each response has 128 tokens. We extend the same subset of 256-token prompts to 16,384 tokens across all three budgets. Each larger mix retains the previous long requests. The client records launch delay to distinguish a late sender from a slow server.
