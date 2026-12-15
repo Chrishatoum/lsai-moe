@@ -1,0 +1,5 @@
+tp,rep,weights,checkpoint,source,status,tok_s_copy,tok_s_gpu,p50_ttft_ms,p50_tpot_ms,p50_itl_ms,p99_ttft_ms,p99_tpot_ms,p99_itl_ms,fp8_over_bf16
+2,1,bf16,Qwen/Qwen3-30B-A3B,fp8-tp2-4172906-a0-bf16-r1.out,ok,10494.95,5247.475,483.51,22.8,17.11,4109.3,23.41,119.72,
+2,1,fp8,Qwen/Qwen3-30B-A3B-FP8,fp8-tp2-4172906-a0-fp8-r1.out,ok,11346.98,5673.49,571.19,20.93,15.42,4041.01,21.46,113.12,1.0811847602894724
+2,2,fp8,Qwen/Qwen3-30B-A3B-FP8,fp8-tp2-4172906-a0-fp8-r2.out,ok,11339.59,5669.795,570.81,21.01,15.38,4043.16,21.38,113.26,1.0821324314600822
+2,2,bf16,Qwen/Qwen3-30B-A3B,fp8-tp2-4172906-a0-bf16-r2.out,ok,10478.93,5239.465,480.75,22.91,17.12,4156.41,23.29,119.19,
