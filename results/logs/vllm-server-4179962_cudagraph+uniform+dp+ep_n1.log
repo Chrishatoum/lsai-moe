@@ -1,0 +1,214 @@
+W1214 18:27:24.821000 199340 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:27:24.821000 199340 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:27:24.821000 199340 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+WARNING 12-14 18:27:39 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 12-14 18:27:39 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+WARNING 12-14 18:27:39 [envs.py:2157] Unknown vLLM environment variable detected: VLLM_IMG
+INFO 12-14 18:27:50 [model.py:645] Resolved architecture: Qwen3MoeForCausalLM
+INFO 12-14 18:27:50 [model.py:1883] Using max model len 1664
+INFO 12-14 18:27:50 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-14 18:27:50 [vllm.py:1150] Disabling NCCL for DP synchronization when using async scheduling.
+INFO 12-14 18:27:50 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-14 18:27:50 [serve.py:231] Launching 4 data parallel engine(s) in headless mode, with head node address tcp://nid006832:13345.
+W1214 18:27:54.137000 200007 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:27:54.137000 200007 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:27:54.138000 200007 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 18:27:54.147000 200006 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:27:54.148000 200009 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:27:54.148000 200008 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:27:54.148000 200006 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:27:54.148000 200006 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 18:27:54.148000 200009 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:27:54.148000 200008 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:27:54.148000 200009 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 18:27:54.148000 200008 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[W1214 18:28:51.136482366 Backend.hpp:511] Warning: setSequenceNumberForGroup() is deprecated and is now a no-op; sequence numbers always start at 0 on every rank. Remove calls to _set_sequence_number_for_group(). (function operator())
+[W1214 18:28:51.136541724 Backend.hpp:511] Warning: setSequenceNumberForGroup() is deprecated and is now a no-op; sequence numbers always start at 0 on every rank. Remove calls to _set_sequence_number_for_group(). (function operator())
+[W1214 18:28:51.136645689 Backend.hpp:511] Warning: setSequenceNumberForGroup() is deprecated and is now a no-op; sequence numbers always start at 0 on every rank. Remove calls to _set_sequence_number_for_group(). (function operator())
+[W1214 18:28:51.136727063 Backend.hpp:511] Warning: setSequenceNumberForGroup() is deprecated and is now a no-op; sequence numbers always start at 0 on every rank. Remove calls to _set_sequence_number_for_group(). (function operator())
+(EngineCore_DP4 pid=200006) INFO 12-14 18:28:51 [core.py:121] Initializing a V1 LLM engine (v0.27.1+93523f72.dev) with config: model='/iopsstor/scratch/cscs/course_00674/gmodels/g4', speculative_config=None, tokenizer='/iopsstor/scratch/cscs/course_00674/gmodels/g4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1664, download_dir=None, load_format=dummy, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=16, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=g4, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore_DP4 pid=200006) WARNING 12-14 18:28:51 [multiproc_executor.py:1081] Reducing Torch parallelism from 288 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore_DP6 pid=200008) WARNING 12-14 18:28:51 [multiproc_executor.py:1081] Reducing Torch parallelism from 288 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore_DP4 pid=200006) INFO 12-14 18:28:51 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.28.36.44 (local), world_size=1, local_world_size=1
+(EngineCore_DP6 pid=200008) INFO 12-14 18:28:51 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.28.36.44 (local), world_size=1, local_world_size=1
+(EngineCore_DP5 pid=200007) WARNING 12-14 18:28:51 [multiproc_executor.py:1081] Reducing Torch parallelism from 288 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore_DP5 pid=200007) INFO 12-14 18:28:51 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.28.36.44 (local), world_size=1, local_world_size=1
+(EngineCore_DP7 pid=200009) WARNING 12-14 18:28:51 [multiproc_executor.py:1081] Reducing Torch parallelism from 288 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore_DP7 pid=200009) INFO 12-14 18:28:51 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.28.36.44 (local), world_size=1, local_world_size=1
+W1214 18:28:55.129000 201379 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:28:55.129000 201379 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:28:55.129000 201379 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 18:28:55.137000 201381 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:28:55.137000 201381 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:28:55.138000 201381 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 18:28:55.138000 201382 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:28:55.138000 201380 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:28:55.138000 201382 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:28:55.138000 201382 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 18:28:55.138000 201380 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:28:55.138000 201380 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(Worker pid=201380) INFO 12-14 18:29:07 [parallel_state.py:1640] world_size=16 rank=4 local_rank=0 distributed_init_method=tcp://nid006832:34577 backend=nccl
+(Worker pid=201379) INFO 12-14 18:29:08 [parallel_state.py:1640] world_size=16 rank=6 local_rank=2 distributed_init_method=tcp://nid006832:34577 backend=nccl
+(Worker pid=201381) INFO 12-14 18:29:08 [parallel_state.py:1640] world_size=16 rank=5 local_rank=1 distributed_init_method=tcp://nid006832:34577 backend=nccl
+(Worker pid=201382) INFO 12-14 18:29:08 [parallel_state.py:1640] world_size=16 rank=7 local_rank=3 distributed_init_method=tcp://nid006832:34577 backend=nccl
+(Worker pid=201380) INFO 12-14 18:29:38 [parallel_state.py:1977] rank 4 in world size 16 is assigned as DP rank 4, PP rank 0, PCP rank 0, TP rank 0, EP rank 4, EPLB rank N/A
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:39 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:39 [flash_attn.py:789] Using FlashAttention version 3
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:39 [expert_map_manager.py:245] [EP Rank 4/16] Expert parallelism is enabled. Expert placement strategy: linear. Local/global number of experts: 2/32. Experts local to global index map: 0->8, 1->9.
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:39 [unquantized.py:304] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON', 'BATCHED_TRITON', 'FlashInfer TRTLLM', 'FlashInfer CUTLASS'].
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:39 [unquantized.py:383] Using MoEPrepareAndFinalizeNaiveDPEPModular
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:39 [unquantized.py:384] Using TritonExperts MoE backend
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:40 [gpu_model_runner.py:5405] Model loading took 2.42 GiB memory and 0.331140 seconds
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:40 [dp_utils.py:28] Using CPU all reduce to synchronize DP padding between ranks.
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:45 [backends.py:1094] Using cache directory: /tmp/vllm-4179962/torch_compile_cache/7946c028fb/rank_0_4/backbone for vLLM's torch.compile
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:45 [backends.py:1155] Dynamo bytecode transform time: 2.61 s
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:50 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 5.56 s
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:29:52 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3788197 bytes total
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:52 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3788205 bytes total
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:52 [decorators.py:708] saved AOT compiled function to /tmp/vllm-4179962/torch_compile_cache/torch_aot_compile/3f2ced9d1fb51d8e2389828fd10218dacbf8db66684e71ed420155dc5dac744d/rank_0_4/model
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:52 [monitor.py:53] torch.compile took 10.27 s in total
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:29:52 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3788205 bytes total
+(Worker_DP4_EP4 pid=201380) WARNING 12-14 18:29:52 [routing_simulator_router.py:292] Simulating MoE routing using a uniform_random strategy. This should only be used for performance testing. Model outputs will not be valid.
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:29:53 [backends.py:920] collected artifacts: 17 entries, 3 artifacts, 3788203 bytes total
+(Worker_DP4_EP4 pid=201380) WARNING 12-14 18:29:54 [fused_moe.py:1161] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=2,N=2048,device_name=NVIDIA_GH200_120GB.json
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:29:55 [monitor.py:81] Initial profiling/warmup run took 2.31 s
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:30:01 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:30:01 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:01 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:30:01 [gpu_model_runner.py:6681] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:30:03 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:30:03 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP6 pid=200008) INFO 12-14 18:30:03 [kv_cache_utils.py:2235] GPU KV cache size: 603,072 tokens
+(EngineCore_DP6 pid=200008) INFO 12-14 18:30:03 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 362.42x
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:30:03 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:30:03 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP5 pid=200007) INFO 12-14 18:30:03 [kv_cache_utils.py:2235] GPU KV cache size: 602,944 tokens
+(EngineCore_DP5 pid=200007) INFO 12-14 18:30:03 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 362.35x
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:03 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:03 [gpu_worker.py:563] Available KV cache memory: 73.6 GiB
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:03 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP4 pid=200006) INFO 12-14 18:30:03 [kv_cache_utils.py:2235] GPU KV cache size: 602,944 tokens
+(EngineCore_DP4 pid=200006) INFO 12-14 18:30:03 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 362.35x
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:30:03 [gpu_model_runner.py:6806] Estimated CUDA graph memory: 0.37 GiB total
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:30:03 [gpu_worker.py:578] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9161 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9239. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore_DP7 pid=200009) INFO 12-14 18:30:03 [kv_cache_utils.py:2235] GPU KV cache size: 603,072 tokens
+(EngineCore_DP7 pid=200009) INFO 12-14 18:30:03 [kv_cache_utils.py:2236] Maximum concurrency for 1,664 tokens per request: 362.42x
+(Worker_DP4_EP4 pid=201380) 2026-12-14 18:30:04,626 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP6_EP6 pid=201379) 2026-12-14 18:30:04,626 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP5_EP5 pid=201381) 2026-12-14 18:30:04,626 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP7_EP7 pid=201382) 2026-12-14 18:30:04,626 - INFO - autotuner.py:829 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_DP5_EP5 pid=201381) 2026-12-14 18:30:04,660 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP6_EP6 pid=201379) 2026-12-14 18:30:04,660 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP7_EP7 pid=201382) 2026-12-14 18:30:04,662 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP4_EP4 pid=201380) 2026-12-14 18:30:04,662 - INFO - autotuner.py:852 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:04 [gpu_model_runner.py:6867] Rank 0: Torch profiler disabled for CUDA graph capture
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:30:15 [gpu_worker.py:726] CUDA graph pool memory: 0.57 GiB (actual), 0.37 GiB (estimated), difference: 0.2 GiB (34.9%).
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:30:15 [gpu_worker.py:789] Free memory on device (92.27/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 9.32 GiB for consumed memory (weights + non-torch), 4.48 GiB for peak activation, and 0.57 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=78261393818` (72.89 GiB) to fit into requested memory, or `--kv-cache-memory=83492896768` (77.76 GiB) to fully utilize gpu memory. Current kv cache memory in use is 73.6 GiB.
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:30:15 [gpu_worker.py:726] CUDA graph pool memory: 0.57 GiB (actual), 0.37 GiB (estimated), difference: 0.2 GiB (34.9%).
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:30:15 [gpu_worker.py:789] Free memory on device (92.27/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 9.3 GiB for consumed memory (weights + non-torch), 4.48 GiB for peak activation, and 0.57 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=78278236570` (72.9 GiB) to fit into requested memory, or `--kv-cache-memory=83511377920` (77.78 GiB) to fully utilize gpu memory. Current kv cache memory in use is 73.62 GiB.
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:15 [gpu_model_runner.py:6913] Graph capturing finished in 11 secs, took 0.57 GiB
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:15 [gpu_worker.py:726] CUDA graph pool memory: 0.57 GiB (actual), 0.37 GiB (estimated), difference: 0.2 GiB (34.9%).
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:15 [gpu_worker.py:789] Free memory on device (92.27/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 9.32 GiB for consumed memory (weights + non-torch), 4.48 GiB for peak activation, and 0.57 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=78261262746` (72.89 GiB) to fit into requested memory, or `--kv-cache-memory=83492962304` (77.76 GiB) to fully utilize gpu memory. Current kv cache memory in use is 73.6 GiB.
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:30:15 [gpu_worker.py:726] CUDA graph pool memory: 0.57 GiB (actual), 0.37 GiB (estimated), difference: 0.2 GiB (34.9%).
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:30:15 [gpu_worker.py:789] Free memory on device (92.27/95.0 GiB) on startup. Desired GPU memory utilization is (0.92, 87.4 GiB). Actual usage is 9.3 GiB for consumed memory (weights + non-torch), 4.48 GiB for peak activation, and 0.57 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=78278039962` (72.9 GiB) to fit into requested memory, or `--kv-cache-memory=83510329344` (77.78 GiB) to fully utilize gpu memory. Current kv cache memory in use is 73.62 GiB.
+(Worker_DP6_EP6 pid=201379) INFO 12-14 18:30:16 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_DP5_EP5 pid=201381) INFO 12-14 18:30:16 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:30:16 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_DP7_EP7 pid=201382) INFO 12-14 18:30:16 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore_DP5 pid=200007) INFO 12-14 18:30:17 [core.py:348] init engine (profile, create kv cache, warmup model) took 37.18 s (compilation: 10.40 s)
+(EngineCore_DP6 pid=200008) INFO 12-14 18:30:17 [core.py:348] init engine (profile, create kv cache, warmup model) took 36.96 s (compilation: 10.30 s)
+(EngineCore_DP4 pid=200006) INFO 12-14 18:30:17 [core.py:348] init engine (profile, create kv cache, warmup model) took 36.77 s (compilation: 10.27 s)
+(EngineCore_DP7 pid=200009) INFO 12-14 18:30:17 [core.py:348] init engine (profile, create kv cache, warmup model) took 37.13 s (compilation: 10.24 s)
+(EngineCore_DP7 pid=200009) INFO 12-14 18:30:18 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP4 pid=200006) INFO 12-14 18:30:18 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP5 pid=200007) INFO 12-14 18:30:18 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP6 pid=200008) INFO 12-14 18:30:18 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(Worker_DP4_EP4 pid=201380) WARNING 12-14 18:30:45 [jit_monitor.py:135] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO 12-14 18:38:26 [serve.py:256] Waiting up to 0 seconds for processes to exit
+INFO 12-14 18:38:26 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore_DP4
+INFO 12-14 18:38:26 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore_DP5
+INFO 12-14 18:38:26 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore_DP6
+INFO 12-14 18:38:26 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore_DP7
+WARNING 12-14 18:38:26 [utils.py:632] [shutdown] Process manager: force killing remaining processes count=4
+WARNING 12-14 18:38:26 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore_DP4 pid 200006
+(EngineCore_DP5 pid=200007) INFO 12-14 18:38:26 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore_DP4 pid=200006) INFO 12-14 18:38:26 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore_DP6 pid=200008) INFO 12-14 18:38:26 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore_DP7 pid=200009) INFO 12-14 18:38:26 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore_DP5 pid=200007) INFO 12-14 18:38:26 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore_DP6 pid=200008) INFO 12-14 18:38:26 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore_DP7 pid=200009) INFO 12-14 18:38:26 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore_DP5 pid=200007) INFO 12-14 18:38:26 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore_DP6 pid=200008) INFO 12-14 18:38:26 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore_DP4 pid=200006) INFO 12-14 18:38:26 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore_DP7 pid=200009) INFO 12-14 18:38:26 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore_DP5 pid=200007) INFO 12-14 18:38:26 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+(EngineCore_DP6 pid=200008) INFO 12-14 18:38:26 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+(EngineCore_DP4 pid=200006) INFO 12-14 18:38:26 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore_DP7 pid=200009) INFO 12-14 18:38:26 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+(EngineCore_DP4 pid=200006) INFO 12-14 18:38:26 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+(Worker_DP4_EP4 pid=201380) INFO 12-14 18:38:26 [multiproc_executor.py:804] Parent process exited, terminating worker queues
+(EngineCore_DP6 pid=200008) INFO 12-14 18:38:26 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=1
+(EngineCore_DP5 pid=200007) INFO 12-14 18:38:26 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=1
+(EngineCore_DP7 pid=200009) INFO 12-14 18:38:26 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=1
+(EngineCore_DP4 pid=200006) INFO 12-14 18:38:26 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=1
+[rank6]:[W1214 18:38:26.210896696 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[nid006873]:51908, remote=[nid006832]:34577): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:787 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0x400050c15190 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x4000508a8a60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x4000508a8e60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0xaac383c (0x40002d4c383c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x228 (0x40002cd8afe8 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x40004f2a53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xe1ae0 (0x400014b61ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x8582c (0x40001298582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #8: <unknown function> + 0xeba0c (0x4000129eba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank4]:[W1214 18:38:26.210893176 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=47, addr=[nid006873]:51880, remote=[nid006832]:34577): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:787 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0x400078015190 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x400077ca8a60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x400077ca8e60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0xaac383c (0x4000548c383c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x228 (0x40005418afe8 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x4000766a53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xe1ae0 (0x4000474d1ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x8582c (0x40003a35582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #8: <unknown function> + 0xeba0c (0x40003a3bba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank6]:[W1214 18:38:26.212276210 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 6] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank4]:[W1214 18:38:26.212282386 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 4] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank5]:[W1214 18:38:26.210895288 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[nid006873]:51892, remote=[nid006832]:34577): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:787 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0x400072615190 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x4000722a8a60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x4000722a8e60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0xaac383c (0x40004f6c383c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x228 (0x40004ef8afe8 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x4000714a53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xe1ae0 (0x400036b31ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x8582c (0x40003495582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #8: <unknown function> + 0xeba0c (0x4000349bba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank5]:[W1214 18:38:26.212329137 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 5] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank7]:[W1214 18:38:26.210913752 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[nid006873]:51882, remote=[nid006832]:34577): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:787 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xd0 (0x40006f615190 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x40006f2a8a60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x40006f2a8e60 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0xaac383c (0x40004bec383c in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x228 (0x40004b78afe8 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x40006dca53e4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xe1ae0 (0x400033ca1ae0 in /usr/lib/aarch64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x8582c (0x400031ac582c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #8: <unknown function> + 0xeba0c (0x400031b2ba0c in /usr/lib/aarch64-linux-gnu/libc.so.6)
+
+[rank7]:[W1214 18:38:26.212433870 ProcessGroupNCCL.cpp:1874] [PG ID 0 PG GUID 0 Rank 7] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+WARNING 12-14 18:38:26 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore_DP5 pid 200007
+WARNING 12-14 18:38:26 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore_DP6 pid 200008
+WARNING 12-14 18:38:26 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore_DP7 pid 200009
+INFO 12-14 18:38:26 [serve.py:258] Shutting down.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 8 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

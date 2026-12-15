@@ -1,0 +1,49 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,moecfgh200 cudagraph,moecfggh200 cudagraph,ep cudagraph,ep,moecfggh200] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+11:20:34 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:22:25 server up=1 after 111s
+11:22:25 cudagraph conc=256 rep=1 -> results/logs/serve-4171841_cudagraph_c256_r1.out
+11:23:23 cudagraph conc=256 rep=2 -> results/logs/serve-4171841_cudagraph_c256_r2.out
+11:24:04 cudagraph conc=256 rep=3 -> results/logs/serve-4171841_cudagraph_c256_r3.out
+11:24:46 cudagraph conc=512 rep=1 -> results/logs/serve-4171841_cudagraph_c512_r1.out
+[2026-12-13T11:25:40.243] error: *** STEP 4171841.0 ON nid006832 CANCELLED AT 2026-12-13T11:25:40 DUE to SIGNAL Terminated ***
+srun: error: nid006832: task 0: Terminated
+srun: Terminating StepId=4171841.0
+srun: Force Terminated StepId=4171841.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,moecfgh200 cudagraph,moecfggh200 cudagraph,ep cudagraph,ep,moecfggh200] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+11:29:03 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:30:48 server up=1 after 105s
+11:30:49 cudagraph conc=512 rep=1 -> results/logs/serve-4171841_cudagraph_c512_r1.out
+11:32:14 cudagraph conc=512 rep=2 -> results/logs/serve-4171841_cudagraph_c512_r2.out
+11:33:14 cudagraph conc=512 rep=3 -> results/logs/serve-4171841_cudagraph_c512_r3.out
+11:34:16 start cudagraph,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:36:21 server up=1 after 125s
+11:36:22 cudagraph,moecfgh200 conc=256 rep=1 -> results/logs/serve-4171841_cudagraph+moecfgh200_c256_r1.out
+11:37:17 cudagraph,moecfgh200 conc=256 rep=2 -> results/logs/serve-4171841_cudagraph+moecfgh200_c256_r2.out
+11:37:56 cudagraph,moecfgh200 conc=256 rep=3 -> results/logs/serve-4171841_cudagraph+moecfgh200_c256_r3.out
+11:38:35 cudagraph,moecfgh200 conc=512 rep=1 -> results/logs/serve-4171841_cudagraph+moecfgh200_c512_r1.out
+11:39:55 cudagraph,moecfgh200 conc=512 rep=2 -> results/logs/serve-4171841_cudagraph+moecfgh200_c512_r2.out
+11:40:52 cudagraph,moecfgh200 conc=512 rep=3 -> results/logs/serve-4171841_cudagraph+moecfgh200_c512_r3.out
+11:41:51 start cudagraph,moecfggh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/gh200 vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:43:46 server up=1 after 115s
+11:43:47 cudagraph,moecfggh200 conc=256 rep=1 -> results/logs/serve-4171841_cudagraph+moecfggh200_c256_r1.out
+11:44:49 cudagraph,moecfggh200 conc=256 rep=2 -> results/logs/serve-4171841_cudagraph+moecfggh200_c256_r2.out
+11:45:34 cudagraph,moecfggh200 conc=256 rep=3 -> results/logs/serve-4171841_cudagraph+moecfggh200_c256_r3.out
+11:46:18 cudagraph,moecfggh200 conc=512 rep=1 -> results/logs/serve-4171841_cudagraph+moecfggh200_c512_r1.out
+11:47:38 cudagraph,moecfggh200 conc=512 rep=2 -> results/logs/serve-4171841_cudagraph+moecfggh200_c512_r2.out
+11:48:37 cudagraph,moecfggh200 conc=512 rep=3 -> results/logs/serve-4171841_cudagraph+moecfggh200_c512_r3.out
+11:49:37 start cudagraph,ep:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+11:51:07 server up=1 after 90s
+11:51:08 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4171841_cudagraph+ep_c256_r1.out
+11:52:11 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4171841_cudagraph+ep_c256_r2.out
+11:52:58 cudagraph,ep conc=256 rep=3 -> results/logs/serve-4171841_cudagraph+ep_c256_r3.out
+11:53:44 cudagraph,ep conc=512 rep=1 -> results/logs/serve-4171841_cudagraph+ep_c512_r1.out
+11:55:23 cudagraph,ep conc=512 rep=2 -> results/logs/serve-4171841_cudagraph+ep_c512_r2.out
+11:56:33 cudagraph,ep conc=512 rep=3 -> results/logs/serve-4171841_cudagraph+ep_c512_r3.out
+11:57:45 start cudagraph,ep,moecfggh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/gh200 vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+MoE settings in /users/course_00674/a16/results/moe_configs/gh200 not used
+11:59:20 server up=0 after 95s
+11:59:22 done, 21 points run

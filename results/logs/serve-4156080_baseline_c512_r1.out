@@ -1,0 +1,232 @@
+BENCH kind=serve model=mistralai/Mixtral-8x7B-v0.1 lever=baseline gpus=4 nodes=1 in=1024 out=512 n=1024 rate=inf conc=512 rep=1 data=text ckpt=mistralai/Mixtral-8x7B-v0.1
+W1211 19:29:33.710000 186178 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 19:29:33.711000 186178 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 19:29:33.711000 186178 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x400329c19d00>, trust_remote_code=False, seed=1, num_prompts=1024, dataset_name='custom', no_stream=False, dataset_path='/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl', no_oversample=False, skip_chat_template=True, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=512, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=512, model='mistralai/Mixtral-8x7B-v0.1', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=512, profile=False, save_result=False, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-3102bfd4-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False)
+INFO 12-11 19:29:45 [datasets.py:323] Oversampled requests to reach 1024 total samples.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 512 requests...
+  0%|          | 0/512 [00:00<?, ?it/s]  0%|          | 1/512 [00:26<3:42:35, 26.14s/it]  0%|          | 2/512 [00:26<1:33:37, 11.01s/it]  5%|▌         | 26/512 [00:26<04:15,  1.90it/s]  11%|█▏        | 58/512 [00:26<01:25,  5.29it/s] 18%|█▊        | 90/512 [00:26<00:42,  9.99it/s] 24%|██▍       | 122/512 [00:27<00:23, 16.43it/s] 30%|██▉       | 153/512 [00:27<00:14, 24.81it/s] 36%|███▌      | 184/512 [00:27<00:09, 35.84it/s] 42%|████▏     | 216/512 [00:27<00:05, 50.50it/s] 48%|████▊     | 247/512 [00:27<00:03, 67.86it/s] 54%|█████▍    | 278/512 [00:27<00:02, 88.52it/s] 60%|█████▉    | 305/512 [00:28<00:02, 73.07it/s] 65%|██████▍   | 331/512 [00:28<00:02, 90.21it/s] 71%|███████   | 362/512 [00:28<00:01, 114.72it/s] 75%|███████▌  | 385/512 [00:29<00:01, 72.24it/s]  79%|███████▊  | 402/512 [00:29<00:02, 54.05it/s] 83%|████████▎ | 423/512 [00:30<00:01, 46.87it/s] 88%|████████▊ | 453/512 [00:30<00:01, 47.31it/s] 91%|█████████▏| 468/512 [00:31<00:01, 41.86it/s] 97%|█████████▋| 499/512 [00:31<00:00, 61.37it/s]100%|██████████| 512/512 [00:31<00:00, 16.23it/s]
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 512
+  0%|          | 0/1024 [00:00<?, ?it/s]  0%|          | 1/1024 [00:00<03:17,  5.19it/s]  2%|▏         | 17/1024 [00:24<24:30,  1.46s/it]  3%|▎         | 33/1024 [00:24<10:16,  1.61it/s]  5%|▍         | 49/1024 [00:24<05:37,  2.89it/s]  6%|▌         | 57/1024 [00:24<04:18,  3.74it/s]  6%|▋         | 65/1024 [00:25<03:15,  4.91it/s]  7%|▋         | 73/1024 [00:25<02:27,  6.47it/s]  8%|▊         | 81/1024 [00:25<01:50,  8.50it/s]  9%|▊         | 89/1024 [00:25<01:24, 11.06it/s]  9%|▉         | 97/1024 [00:25<01:05, 14.15it/s] 10%|█         | 105/1024 [00:26<00:51, 17.74it/s] 11%|█         | 113/1024 [00:26<00:42, 21.65it/s] 12%|█▏        | 121/1024 [00:26<00:35, 25.62it/s] 13%|█▎        | 129/1024 [00:26<00:30, 29.48it/s] 13%|█▎        | 137/1024 [00:26<00:26, 32.93it/s] 14%|█▍        | 144/1024 [00:26<00:25, 34.61it/s] 15%|█▍        | 152/1024 [00:27<00:23, 37.38it/s] 16%|█▌        | 160/1024 [00:27<00:21, 39.58it/s] 16%|█▋        | 168/1024 [00:27<00:20, 41.19it/s] 17%|█▋        | 176/1024 [00:27<00:19, 42.45it/s] 18%|█▊        | 184/1024 [00:27<00:19, 43.46it/s] 19%|█▉        | 192/1024 [00:27<00:18, 44.13it/s] 19%|█▉        | 199/1024 [00:28<00:19, 42.98it/s] 20%|██        | 207/1024 [00:28<00:18, 43.73it/s] 21%|██        | 215/1024 [00:28<00:18, 44.36it/s] 22%|██▏       | 223/1024 [00:28<00:17, 44.79it/s] 23%|██▎       | 231/1024 [00:28<00:17, 45.14it/s] 23%|██▎       | 238/1024 [00:28<00:18, 43.58it/s] 24%|██▍       | 246/1024 [00:29<00:17, 44.29it/s] 25%|██▍       | 254/1024 [00:29<00:17, 44.73it/s] 26%|██▌       | 262/1024 [00:29<00:16, 45.10it/s] 26%|██▋       | 269/1024 [00:29<00:17, 43.55it/s] 27%|██▋       | 277/1024 [00:29<00:16, 44.36it/s] 28%|██▊       | 285/1024 [00:30<00:16, 44.69it/s] 29%|██▊       | 293/1024 [00:30<00:16, 44.73it/s] 29%|██▉       | 300/1024 [00:30<00:16, 43.57it/s] 30%|███       | 308/1024 [00:30<00:16, 44.30it/s] 31%|███       | 316/1024 [00:30<00:15, 44.88it/s] 32%|███▏      | 323/1024 [00:30<00:16, 43.33it/s] 32%|███▏      | 331/1024 [00:31<00:15, 44.03it/s] 33%|███▎      | 339/1024 [00:31<00:15, 44.52it/s] 34%|███▍      | 346/1024 [00:31<00:15, 43.30it/s] 35%|███▍      | 354/1024 [00:31<00:15, 44.00it/s] 35%|███▌      | 362/1024 [00:31<00:14, 44.58it/s] 36%|███▌      | 369/1024 [00:31<00:15, 43.27it/s] 37%|███▋      | 377/1024 [00:32<00:14, 43.92it/s] 38%|███▊      | 385/1024 [00:32<00:14, 44.59it/s] 38%|███▊      | 392/1024 [00:32<00:14, 43.24it/s] 39%|███▉      | 400/1024 [00:32<00:14, 43.96it/s] 40%|███▉      | 408/1024 [00:32<00:13, 44.63it/s] 41%|████      | 415/1024 [00:33<00:14, 43.28it/s] 41%|████▏     | 423/1024 [00:33<00:13, 43.90it/s] 42%|████▏     | 430/1024 [00:33<00:13, 42.83it/s] 43%|████▎     | 438/1024 [00:33<00:13, 43.81it/s] 44%|████▎     | 446/1024 [00:33<00:12, 44.51it/s] 44%|████▍     | 453/1024 [00:33<00:13, 43.17it/s] 45%|████▌     | 461/1024 [00:34<00:12, 43.87it/s] 46%|████▌     | 468/1024 [00:34<00:12, 42.77it/s] 46%|████▋     | 476/1024 [00:34<00:12, 43.66it/s] 47%|████▋     | 483/1024 [00:34<00:12, 42.60it/s] 48%|████▊     | 491/1024 [00:34<00:12, 43.54it/s] 49%|████▊     | 498/1024 [00:34<00:12, 42.53it/s] 49%|████▉     | 506/1024 [00:35<00:11, 43.69it/s] 50%|█████     | 514/1024 [00:35<00:12, 42.02it/s] 51%|█████     | 521/1024 [00:35<00:11, 44.00it/s] 52%|█████▏    | 528/1024 [00:48<00:11, 44.00it/s] 52%|█████▏    | 529/1024 [00:48<04:23,  1.88it/s] 53%|█████▎    | 545/1024 [00:48<02:16,  3.52it/s] 56%|█████▌    | 575/1024 [00:48<00:57,  7.83it/s] 59%|█████▉    | 605/1024 [00:48<00:30, 13.75it/s] 62%|██████▏   | 635/1024 [00:49<00:17, 21.75it/s] 65%|██████▍   | 665/1024 [00:49<00:11, 32.30it/s] 68%|██████▊   | 695/1024 [00:49<00:07, 45.89it/s] 71%|███████   | 725/1024 [00:49<00:04, 62.76it/s] 74%|███████▎  | 755/1024 [00:49<00:03, 82.81it/s] 77%|███████▋  | 785/1024 [00:49<00:02, 105.42it/s] 80%|███████▉  | 816/1024 [00:49<00:01, 131.13it/s] 83%|████████▎ | 846/1024 [00:49<00:01, 154.97it/s] 86%|████████▌ | 876/1024 [00:50<00:00, 178.10it/s] 88%|████████▊ | 906/1024 [00:50<00:00, 198.21it/s] 91%|█████████ | 933/1024 [00:50<00:00, 103.94it/s] 94%|█████████▎| 959/1024 [00:50<00:00, 123.25it/s] 97%|█████████▋| 989/1024 [00:50<00:00, 148.81it/s]100%|█████████▉| 1019/1024 [00:51<00:00, 173.81it/s]100%|██████████| 1024/1024 [00:51<00:00, 20.07it/s] 
+Failed requests during benchmark run detected (capping to 10):
+Error 0: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 1: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 2: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 3: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 4: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 5: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 6: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 7: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 8: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+Error 9: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/lib/endpoint_request_func.py", line 201, in async_request_openai_completions
+    async with session.post(url=api_url, json=payload, headers=headers) as response:
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client.py", line 836, in _connect_and_send_request
+    await resp.start(conn)
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/client_reqrep.py", line 558, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiohttp/streams.py", line 705, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     1008      
+Failed requests:                         16        
+Maximum request concurrency:             512       
+Benchmark duration (s):                  51.02     
+Total input tokens:                      1033308   
+Total generated tokens:                  516096    
+Request throughput (req/s):              19.76     
+Output token throughput (tok/s):         10114.86  
+Peak output token throughput (tok/s):    18230.00  
+Peak concurrent requests:                560.00    
+Total token throughput (tok/s):          30366.44  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          3447.76   
+Median TTFT (ms):                        1070.33   
+P50 TTFT (ms):                           1070.33   
+P90 TTFT (ms):                           9263.45   
+P99 TTFT (ms):                           11188.12  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          42.20     
+Median TPOT (ms):                        46.29     
+P50 TPOT (ms):                           46.29     
+P90 TPOT (ms):                           46.76     
+P99 TPOT (ms):                           46.82     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           42.20     
+Median ITL (ms):                         28.78     
+P50 ITL (ms):                            28.78     
+P90 ITL (ms):                            55.76     
+P99 ITL (ms):                            176.19    
+==================================================
+bench exit 0

@@ -1,0 +1,76 @@
+HIER_A2A_BENCH nodes=2 gpus=8 nodelist=nid[006103,006112]
+===============================================================================================
+CORRECTNESS VERIFICATION (nodes=2, ep=8, T=256, H=128, E=64, k=8)
+===============================================================================================
+[FP32 exact    | unrestricted] tpe_eq=True  y(abs=1.79e-07,rel=6.68e-08) dx(abs=2.38e-07,rel=6.84e-08) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=1.48e-07) dw2(rel=1.41e-07)
+[FP32 exact    | GTOPK=1     ] tpe_eq=True  y(abs=2.38e-07,rel=6.22e-08) dx(abs=2.38e-07,rel=6.94e-08) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=1.45e-07) dw2(rel=1.37e-07)
+[BF16 exact    | unrestricted] tpe_eq=True  y(abs=7.81e-03,rel=3.24e-03) dx(abs=7.81e-03,rel=4.52e-03) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=3.41e-05) dw2(rel=6.61e-05)
+[BF16 exact    | GTOPK=1     ] tpe_eq=True  y(abs=7.81e-03,rel=2.67e-03) dx(abs=1.56e-02,rel=4.60e-03) dp(abs=0.00e+00,rel=0.00e+00) dw1(rel=3.55e-05) dw2(rel=3.14e-05)
+[BF16 + FP8-S1 | unrestricted] tpe_eq=True  y(abs=3.62e-02,rel=2.01e-02) dx(abs=2.34e-02,rel=1.26e-02) dp(abs=8.79e-01,rel=1.98e-02) dw1(rel=2.20e-02) dw2(rel=1.98e-02)
+[BF16 + FP8-S1 | GTOPK=1     ] tpe_eq=True  y(abs=4.30e-02,rel=2.07e-02) dx(abs=2.73e-02,rel=1.30e-02) dp(abs=8.79e-01,rel=2.05e-02) dw1(rel=2.24e-02) dw2(rel=2.00e-02)
+
+========================================================================================================================
+PERFORMANCE BENCHMARK (nodes=2, ep=8, T=4096, H=2048, BF16)
+========================================================================================================================
+Model Routing      Dispatcher    | Disp(ms) Comb(ms)  Fwd(ms)  F+B(ms) | SS_D(MB) SS_C(MB) NV_D(MB) | FwdSpd F+BSpd SS_Red
+--------------------------------------------------------------------------------------------------------------------------
+g4    unrestricted Flat-BF16     |    2.439    1.807    4.214    8.691 |    32.22    32.19    23.95 |  1.00x  1.00x  1.00x
+g4    unrestricted Hier-BF16     |    3.286    1.290    4.434    7.858 |    15.26    15.22    41.42 |  0.95x  1.11x  2.11x
+g4    unrestricted Hier-FP8-S1   |    3.027    1.274    4.173    7.852 |     7.66    15.22    41.42 |  1.01x  1.11x  2.81x
+------------------------------------------------------------------------------------------------------------------------
+g4    GTOPK=1      Flat-BF16     |    2.490    1.811    4.213    8.539 |    32.08    32.05    24.04 |  1.00x  1.00x  1.00x
+g4    GTOPK=1      Hier-BF16     |    2.810    0.900    3.576    6.204 |     8.05     8.01    35.04 |  1.18x  1.38x  3.99x
+g4    GTOPK=1      Hier-FP8-S1   |    2.909    0.950    3.712    6.348 |     4.05     8.01    35.04 |  1.13x  1.35x  5.32x
+------------------------------------------------------------------------------------------------------------------------
+g8    unrestricted Flat-BF16     |    4.349    3.528    7.771   16.170 |    64.09    64.03    48.00 |  1.00x  1.00x  1.00x
+g8    unrestricted Hier-BF16     |    3.482    1.475    4.863    9.501 |    16.05    15.97    65.18 |  1.60x  1.70x  4.00x
+g8    unrestricted Hier-FP8-S1   |    3.188    1.418    4.587    9.349 |     8.08    15.97    65.18 |  1.69x  1.73x  5.33x
+------------------------------------------------------------------------------------------------------------------------
+g8    GTOPK=1      Flat-BF16     |    4.334    3.521    7.755   16.104 |    64.16    64.10    47.91 |  1.00x  1.00x  1.00x
+g8    GTOPK=1      Hier-BF16     |    2.980    0.995    3.868    7.323 |     8.08     8.01    44.70 |  2.00x  2.20x  7.97x
+g8    GTOPK=1      Hier-FP8-S1   |    3.087    1.024    3.987    7.447 |     4.08     8.01    44.70 |  1.95x  2.16x 10.60x
+------------------------------------------------------------------------------------------------------------------------
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/iopsstor/scratch/cscs/course_00628/a16/proto/hier_a2a/bench_hier.py", line 321, in <module>
+[rank2]:     main()
+[rank2]:   File "/iopsstor/scratch/cscs/course_00628/a16/proto/hier_a2a/bench_hier.py", line 314, in main
+[rank2]:     run_benchmarks(h)
+[rank2]:   File "/iopsstor/scratch/cscs/course_00628/a16/proto/hier_a2a/bench_hier.py", line 283, in run_benchmarks
+[rank2]:     disp_ms, comb_ms, fwd_ms, fwdbwd_ms, ss_d, ss_c, nv_d = bench_one(
+[rank2]:                                                             ^^^^^^^^^^
+[rank2]:   File "/iopsstor/scratch/cscs/course_00628/a16/proto/hier_a2a/bench_hier.py", line 153, in bench_one
+[rank2]:     _ = dispatcher.combine(ye)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/iopsstor/scratch/cscs/course_00628/a16/proto/hier_a2a/hier_dispatcher.py", line 476, in combine
+[rank2]:     return _TableGatherReduce.apply(y_back, reduce_table, src_tok_idx)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 575, in apply
+[rank2]:     return super().apply(*args, **kwargs)  # type: ignore[misc]
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/iopsstor/scratch/cscs/course_00628/a16/proto/hier_a2a/hier_dispatcher.py", line 129, in forward
+[rank2]:     _table_gather_reduce_kernel[grid](
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+[rank2]:     return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+[rank2]:                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 569, in run
+[rank2]:     kernel = self.compile(src, target=target, options=options.__dict__)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 316, in compile
+[rank2]:     return CompiledKernel(src, metadata_group, hash)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 366, in __init__
+[rank2]:     metadata = json.loads(metadata_path.read_text())
+[rank2]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/lib/python3.12/pathlib.py", line 1030, in read_text
+[rank2]:     return f.read()
+[rank2]:            ^^^^^^^^
+[rank2]: OSError: [Errno 116] Stale file handle
+[rank2]:[W1129 18:08:37.457650611 ProcessGroupNCCL.cpp:1505] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+srun: error: nid006103: task 2: Exited with exit code 1
+srun: Terminating StepId=4066724.0
+[2026-11-29T18:08:40.095] error: *** STEP 4066724.0 ON nid006103 CANCELLED AT 2026-11-29T18:08:40 DUE TO TASK FAILURE ***
+srun: error: nid006103: task 1: Terminated
+srun: error: nid006112: tasks 4,7: Terminated
+srun: error: nid006103: tasks 0,3: Terminated
+srun: error: nid006112: tasks 5-6: Terminated
+srun: Force Terminated StepId=4066724.0

@@ -1,0 +1,40 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,ep cudagraph,uniform cudagraph,ep,uniform cudagraph,dp,ep cudagraph,ep,ebal,pbal] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+17:33:14 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:34:54 server up=1 after 100s
+17:34:55 cudagraph conc=32 rep=1 -> results/logs/serve-4115847_cudagraph_c32_r1.out
+17:35:26 cudagraph conc=32 rep=2 -> results/logs/serve-4115847_cudagraph_c32_r2.out
+17:35:51 cudagraph conc=256 rep=1 -> results/logs/serve-4115847_cudagraph_c256_r1.out
+17:36:46 cudagraph conc=256 rep=2 -> results/logs/serve-4115847_cudagraph_c256_r2.out
+17:37:29 start cudagraph,ep:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+17:39:05 server up=1 after 96s
+17:39:05 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4115847_cudagraph+ep_c32_r1.out
+17:39:37 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4115847_cudagraph+ep_c32_r2.out
+17:40:03 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4115847_cudagraph+ep_c256_r1.out
+17:41:08 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4115847_cudagraph+ep_c256_r2.out
+17:41:56 start cudagraph,uniform: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:43:22 server up=1 after 86s
+17:43:22 cudagraph,uniform conc=32 rep=1 -> results/logs/serve-4115847_cudagraph+uniform_c32_r1.out
+17:43:53 cudagraph,uniform conc=32 rep=2 -> results/logs/serve-4115847_cudagraph+uniform_c32_r2.out
+17:44:19 cudagraph,uniform conc=256 rep=1 -> results/logs/serve-4115847_cudagraph+uniform_c256_r1.out
+17:45:14 cudagraph,uniform conc=256 rep=2 -> results/logs/serve-4115847_cudagraph+uniform_c256_r2.out
+17:45:58 start cudagraph,ep,uniform: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+17:47:28 server up=1 after 90s
+17:47:28 cudagraph,ep,uniform conc=32 rep=1 -> results/logs/serve-4115847_cudagraph+ep+uniform_c32_r1.out
+17:48:01 cudagraph,ep,uniform conc=32 rep=2 -> results/logs/serve-4115847_cudagraph+ep+uniform_c32_r2.out
+17:48:28 cudagraph,ep,uniform conc=256 rep=1 -> results/logs/serve-4115847_cudagraph+ep+uniform_c256_r1.out
+17:49:31 cudagraph,ep,uniform conc=256 rep=2 -> results/logs/serve-4115847_cudagraph+ep+uniform_c256_r2.out
+17:50:20 start cudagraph,dp,ep:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching
+17:52:46 server up=1 after 146s
+17:52:46 cudagraph,dp,ep conc=32 rep=1 -> results/logs/serve-4115847_cudagraph+dp+ep_c32_r1.out
+17:53:24 cudagraph,dp,ep conc=32 rep=2 -> results/logs/serve-4115847_cudagraph+dp+ep_c32_r2.out
+17:53:51 cudagraph,dp,ep conc=256 rep=1 -> results/logs/serve-4115847_cudagraph+dp+ep_c256_r1.out
+17:54:56 cudagraph,dp,ep conc=256 rep=2 -> results/logs/serve-4115847_cudagraph+dp+ep_c256_r2.out
+17:55:46 start cudagraph,ep,ebal,pbal: MOE_LOAD_DUMP=results/logs/load-4115847_cudagraph+ep+ebal+pbal.jsonl PYTHONPATH=/users/course_00674/a16/bench/serve/overlay MOE_PATCHES=bal vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.step_interval 1000000000 --tensor-parallel-size 4 --no-enable-prefix-caching
+17:57:27 server up=1 after 101s
+17:57:28 cudagraph,ep,ebal,pbal conc=32 rep=1 -> results/logs/serve-4115847_cudagraph+ep+ebal+pbal_c32_r1.out
+17:58:01 cudagraph,ep,ebal,pbal conc=32 rep=2 -> results/logs/serve-4115847_cudagraph+ep+ebal+pbal_c32_r2.out
+17:58:28 cudagraph,ep,ebal,pbal conc=256 rep=1 -> results/logs/serve-4115847_cudagraph+ep+ebal+pbal_c256_r1.out
+17:59:33 cudagraph,ep,ebal,pbal conc=256 rep=2 -> results/logs/serve-4115847_cudagraph+ep+ebal+pbal_c256_r2.out
+18:00:22 done, 24 points run

@@ -1,0 +1,32 @@
+sweep model=Qwen/Qwen3-235B-A22B-FP8 levers=[cudagraph cudagraph] concs=[32 256 512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-235B-A22B-FP8-1024.jsonl: 758 prompts of 1024 tokens
+14:47:18 start cudagraph:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+[2026-12-11T14:47:29.684] error: *** STEP 4156073.0 ON nid007555 CANCELLED AT 2026-12-11T14:47:29 DUE to SIGNAL Terminated ***
+srun: error: nid007555: task 0: Terminated
+srun: Terminating StepId=4156073.0
+srun: Force Terminated StepId=4156073.0
+sweep model=Qwen/Qwen3-235B-A22B-FP8 levers=[cudagraph cudagraph] concs=[32 256 512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-235B-A22B-FP8-1024.jsonl: 758 prompts of 1024 tokens
+14:50:34 start cudagraph:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+[2026-12-11T14:51:21.608] error: *** STEP 4156073.0 ON nid006203 CANCELLED AT 2026-12-11T14:51:21 DUE to SIGNAL Terminated ***
+srun: error: nid006203: task 0: Terminated
+srun: Terminating StepId=4156073.0
+srun: Force Terminated StepId=4156073.0
+sweep model=Qwen/Qwen3-235B-A22B-FP8 levers=[cudagraph cudagraph] concs=[32 256 512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-235B-A22B-FP8-1024.jsonl: 758 prompts of 1024 tokens
+19:26:48 start cudagraph:  vllm serve Qwen/Qwen3-235B-A22B-FP8 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+19:34:55 server up=1 after 487s
+19:34:56 cudagraph conc=32 rep=1 -> results/logs/serve-4156073_cudagraph_c32_r1.out
+19:35:41 cudagraph conc=32 rep=2 -> results/logs/serve-4156073_cudagraph_c32_r2.out
+19:36:15 cudagraph conc=256 rep=1 -> results/logs/serve-4156073_cudagraph_c256_r1.out
+19:37:57 cudagraph conc=256 rep=2 -> results/logs/serve-4156073_cudagraph_c256_r2.out
+19:39:11 cudagraph conc=512 rep=1 -> results/logs/serve-4156073_cudagraph_c512_r1.out
+19:42:20 cudagraph conc=512 rep=2 -> results/logs/serve-4156073_cudagraph_c512_r2.out
+19:44:32 cudagraph already done
+19:44:32 done, 6 points run

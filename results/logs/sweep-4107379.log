@@ -1,0 +1,28 @@
+sweep model=openai/gpt-oss-120b levers=[baseline cudagraph cudagraph,ep cudagraph,fp8kv] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-gpt-oss-120b-1024.jsonl: 751 prompts of 1024 tokens
+01:50:07 start baseline: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching
+01:51:58 server up=1 after 111s
+01:51:58 baseline conc=32 rep=1 -> results/logs/serve-4107379_0.out
+01:53:43 baseline conc=32 rep=2 -> results/logs/serve-4107379_1.out
+01:54:51 baseline conc=256 rep=1 -> results/logs/serve-4107379_2.out
+01:56:52 baseline conc=256 rep=2 -> results/logs/serve-4107379_3.out
+01:58:08 start cudagraph: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching
+01:59:59 server up=1 after 111s
+01:59:59 cudagraph conc=32 rep=1 -> results/logs/serve-4107379_4.out
+02:00:27 cudagraph conc=32 rep=2 -> results/logs/serve-4107379_5.out
+02:00:49 cudagraph conc=256 rep=1 -> results/logs/serve-4107379_6.out
+02:01:41 cudagraph conc=256 rep=2 -> results/logs/serve-4107379_7.out
+02:02:24 start cudagraph,ep: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --no-enable-prefix-caching
+02:06:10 server up=1 after 226s
+02:06:10 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4107379_8.out
+02:06:47 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4107379_9.out
+02:07:12 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4107379_10.out
+02:08:12 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4107379_11.out
+02:08:55 start cudagraph,fp8kv: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --no-enable-prefix-caching
+02:13:11 server up=1 after 256s
+02:13:11 cudagraph,fp8kv conc=32 rep=1 -> results/logs/serve-4107379_12.out
+02:13:48 cudagraph,fp8kv conc=32 rep=2 -> results/logs/serve-4107379_13.out
+02:14:20 cudagraph,fp8kv conc=256 rep=1 -> results/logs/serve-4107379_14.out
+02:15:13 cudagraph,fp8kv conc=256 rep=2 -> results/logs/serve-4107379_15.out
+02:15:56 done, 16 result files

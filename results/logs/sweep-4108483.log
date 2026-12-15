@@ -1,0 +1,18 @@
+sweep model=openai/gpt-oss-120b levers=[cudagraph] concs=[32 64 128 256 512 1024] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-gpt-oss-120b-1024.jsonl: 751 prompts of 1024 tokens
+01:52:13 start cudagraph: vllm serve openai/gpt-oss-120b --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching --max-num-seqs 1024
+01:56:04 server up=1 after 231s
+01:56:04 cudagraph conc=32 rep=1 -> results/logs/serve-4108483_0.out
+01:56:42 cudagraph conc=32 rep=2 -> results/logs/serve-4108483_1.out
+01:57:09 cudagraph conc=64 rep=1 -> results/logs/serve-4108483_2.out
+01:57:49 cudagraph conc=64 rep=2 -> results/logs/serve-4108483_3.out
+01:58:19 cudagraph conc=128 rep=1 -> results/logs/serve-4108483_4.out
+01:59:05 cudagraph conc=128 rep=2 -> results/logs/serve-4108483_5.out
+01:59:38 cudagraph conc=256 rep=1 -> results/logs/serve-4108483_6.out
+02:00:31 cudagraph conc=256 rep=2 -> results/logs/serve-4108483_7.out
+02:01:10 cudagraph conc=512 rep=1 -> results/logs/serve-4108483_8.out
+02:02:21 cudagraph conc=512 rep=2 -> results/logs/serve-4108483_9.out
+02:03:12 cudagraph conc=1024 rep=1 -> results/logs/serve-4108483_10.out
+02:05:11 cudagraph conc=1024 rep=2 -> results/logs/serve-4108483_11.out
+02:06:39 done, 12 result files

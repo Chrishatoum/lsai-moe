@@ -1,0 +1,34 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph cudagraph,ep cudagraph,ep,rr cudagraph,ep,eplb cudagraph,ep,ebal] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+14:25:49 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching
+14:27:24 server up=1 after 95s
+14:27:25 cudagraph conc=32 rep=1 -> results/logs/serve-4113372_0.out
+14:27:56 cudagraph conc=32 rep=2 -> results/logs/serve-4113372_1.out
+14:28:20 cudagraph conc=256 rep=1 -> results/logs/serve-4113372_2.out
+14:29:17 cudagraph conc=256 rep=2 -> results/logs/serve-4113372_3.out
+14:30:00 start cudagraph,ep:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --no-enable-prefix-caching
+14:31:35 server up=1 after 95s
+14:31:36 cudagraph,ep conc=32 rep=1 -> results/logs/serve-4113372_4.out
+14:32:08 cudagraph,ep conc=32 rep=2 -> results/logs/serve-4113372_5.out
+14:32:34 cudagraph,ep conc=256 rep=1 -> results/logs/serve-4113372_6.out
+14:33:38 cudagraph,ep conc=256 rep=2 -> results/logs/serve-4113372_7.out
+14:34:27 start cudagraph,ep,rr:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --expert-placement-strategy round_robin --tensor-parallel-size 4 --no-enable-prefix-caching
+14:36:42 server up=1 after 135s
+14:36:43 cudagraph,ep,rr conc=32 rep=1 -> results/logs/serve-4113372_8.out
+14:37:17 cudagraph,ep,rr conc=32 rep=2 -> results/logs/serve-4113372_9.out
+14:37:42 cudagraph,ep,rr conc=256 rep=1 -> results/logs/serve-4113372_10.out
+14:38:46 cudagraph,ep,rr conc=256 rep=2 -> results/logs/serve-4113372_11.out
+14:39:35 start cudagraph,ep,eplb:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.window_size 500 --eplb-config.step_interval 500 --tensor-parallel-size 4 --no-enable-prefix-caching
+14:41:56 server up=1 after 141s
+14:41:56 cudagraph,ep,eplb conc=32 rep=1 -> results/logs/serve-4113372_12.out
+14:42:32 cudagraph,ep,eplb conc=32 rep=2 -> results/logs/serve-4113372_13.out
+14:42:58 cudagraph,ep,eplb conc=256 rep=1 -> results/logs/serve-4113372_14.out
+14:44:03 cudagraph,ep,eplb conc=256 rep=2 -> results/logs/serve-4113372_15.out
+14:44:53 start cudagraph,ep,ebal:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.step_interval 1000000000 --tensor-parallel-size 4 --no-enable-prefix-caching
+14:47:18 server up=1 after 145s
+14:47:19 cudagraph,ep,ebal conc=32 rep=1 -> results/logs/serve-4113372_16.out
+14:47:52 cudagraph,ep,ebal conc=32 rep=2 -> results/logs/serve-4113372_17.out
+14:48:18 cudagraph,ep,ebal conc=256 rep=1 -> results/logs/serve-4113372_18.out
+14:49:22 cudagraph,ep,ebal conc=256 rep=2 -> results/logs/serve-4113372_19.out
+14:50:11 done, 20 result files

@@ -1,0 +1,14 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph,ep,ebal cudagraph,ep,rr,ebal cudagraph,ep,eplb] concs=[8] waves=2 reps=1 in=1024 out=64 data=text tag=SMOKE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+12:24:56 start cudagraph,ep,ebal: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1216 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.step_interval 1000000000 --no-enable-prefix-caching
+12:28:07 server up=1 after 191s
+12:28:07 cudagraph,ep,ebal conc=8 rep=1 -> results/logs/serve-4113276_0.out
+12:28:26 start cudagraph,ep,rr,ebal: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1216 --port 8000 --enable-expert-parallel --expert-placement-strategy round_robin --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.step_interval 1000000000 --no-enable-prefix-caching
+12:31:31 server up=1 after 185s
+12:31:31 cudagraph,ep,rr,ebal conc=8 rep=1 -> results/logs/serve-4113276_1.out
+12:31:49 start cudagraph,ep,eplb: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1216 --port 8000 --enable-expert-parallel --enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50 --eplb-config.window_size 50 --eplb-config.step_interval 50 --no-enable-prefix-caching
+12:34:55 server up=1 after 186s
+12:34:55 cudagraph,ep,eplb conc=8 rep=1 -> results/logs/serve-4113276_2.out
+12:35:12 done, 3 result files

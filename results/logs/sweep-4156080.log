@@ -1,0 +1,44 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[baseline cudagraph cudagraph,cg1024,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+14:47:18 start baseline:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-11T14:47:29.684] error: *** STEP 4156080.0 ON nid007560 CANCELLED AT 2026-12-11T14:47:29 DUE to SIGNAL Terminated ***
+srun: error: nid007560: task 0: Terminated
+srun: Terminating StepId=4156080.0
+srun: Force Terminated StepId=4156080.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[baseline cudagraph cudagraph,cg1024,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+14:50:21 start baseline:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 1024
+[2026-12-11T14:51:21.610] error: *** STEP 4156080.0 ON nid006789 CANCELLED AT 2026-12-11T14:51:21 DUE to SIGNAL Terminated ***
+srun: error: nid006789: task 0: Terminated
+srun: Terminating StepId=4156080.0
+srun: Force Terminated StepId=4156080.0
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[baseline cudagraph cudagraph,cg1024,fp8kv,moecfgh200] concs=[512 1024] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+19:27:47 start baseline:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --enforce-eager --no-enable-prefix-caching --max-num-seqs 1024
+19:29:28 server up=1 after 101s
+19:29:31 baseline conc=512 rep=1 -> results/logs/serve-4156080_baseline_c512_r1.out
+19:31:08 baseline conc=512 rep=2 -> results/logs/serve-4156080_baseline_c512_r2.out
+19:32:15 baseline conc=512 rep=3 -> results/logs/serve-4156080_baseline_c512_r3.out
+19:33:20 baseline conc=1024 rep=1 -> results/logs/serve-4156080_baseline_c1024_r1.out
+19:35:53 baseline conc=1024 rep=2 -> results/logs/serve-4156080_baseline_c1024_r2.out
+19:37:38 baseline conc=1024 rep=3 -> results/logs/serve-4156080_baseline_c1024_r3.out
+19:39:26 start cudagraph:  vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+19:41:02 server up=1 after 96s
+19:41:02 cudagraph conc=512 rep=1 -> results/logs/serve-4156080_cudagraph_c512_r1.out
+19:42:29 cudagraph conc=512 rep=2 -> results/logs/serve-4156080_cudagraph_c512_r2.out
+19:43:31 cudagraph conc=512 rep=3 -> results/logs/serve-4156080_cudagraph_c512_r3.out
+19:44:33 cudagraph conc=1024 rep=1 -> results/logs/serve-4156080_cudagraph_c1024_r1.out
+19:47:03 cudagraph conc=1024 rep=2 -> results/logs/serve-4156080_cudagraph_c1024_r2.out
+19:48:50 cudagraph conc=1024 rep=3 -> results/logs/serve-4156080_cudagraph_c1024_r3.out
+19:50:38 start cudagraph,cg1024,fp8kv,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve mistralai/Mixtral-8x7B-v0.1 --max-model-len 1664 --port 8000 --max-cudagraph-capture-size 1024 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 1024
+19:52:34 server up=1 after 116s
+19:52:34 cudagraph,cg1024,fp8kv,moecfgh200 conc=512 rep=1 -> results/logs/serve-4156080_cudagraph+cg1024+fp8kv+moecfgh200_c512_r1.out
+19:53:58 cudagraph,cg1024,fp8kv,moecfgh200 conc=512 rep=2 -> results/logs/serve-4156080_cudagraph+cg1024+fp8kv+moecfgh200_c512_r2.out
+19:54:58 cudagraph,cg1024,fp8kv,moecfgh200 conc=512 rep=3 -> results/logs/serve-4156080_cudagraph+cg1024+fp8kv+moecfgh200_c512_r3.out
+19:55:58 cudagraph,cg1024,fp8kv,moecfgh200 conc=1024 rep=1 -> results/logs/serve-4156080_cudagraph+cg1024+fp8kv+moecfgh200_c1024_r1.out
+19:58:23 cudagraph,cg1024,fp8kv,moecfgh200 conc=1024 rep=2 -> results/logs/serve-4156080_cudagraph+cg1024+fp8kv+moecfgh200_c1024_r2.out
+20:00:02 cudagraph,cg1024,fp8kv,moecfgh200 conc=1024 rep=3 -> results/logs/serve-4156080_cudagraph+cg1024+fp8kv+moecfgh200_c1024_r3.out
+20:01:42 done, 18 points run

@@ -1,0 +1,23 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline cudagraph,fp8kv,chunk32768 cudagraph,ep,fp8w,fp8kv] concs=[32 256] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+21:35:04 start baseline: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching
+21:36:34 server up=1 after 90s
+21:36:34 baseline conc=32 rep=1 -> results/logs/serve-4096870_0.out
+21:38:06 baseline conc=32 rep=2 -> results/logs/serve-4096870_1.out
+21:39:11 baseline conc=256 rep=1 -> results/logs/serve-4096870_2.out
+21:40:48 baseline conc=256 rep=2 -> results/logs/serve-4096870_3.out
+21:42:07 start cudagraph,fp8kv,chunk32768: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --max-num-batched-tokens 32768 --no-enable-prefix-caching
+21:45:18 server up=1 after 191s
+21:45:18 cudagraph,fp8kv,chunk32768 conc=32 rep=1 -> results/logs/serve-4096870_4.out
+21:45:46 cudagraph,fp8kv,chunk32768 conc=32 rep=2 -> results/logs/serve-4096870_5.out
+21:46:07 cudagraph,fp8kv,chunk32768 conc=256 rep=1 -> results/logs/serve-4096870_6.out
+21:46:46 cudagraph,fp8kv,chunk32768 conc=256 rep=2 -> results/logs/serve-4096870_7.out
+21:47:19 start cudagraph,ep,fp8w,fp8kv: vllm serve Qwen/Qwen3-30B-A3B-FP8 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enable-expert-parallel --kv-cache-dtype fp8 --no-enable-prefix-caching --served-model-name Qwen/Qwen3-30B-A3B
+21:50:00 server up=1 after 161s
+21:50:00 cudagraph,ep,fp8w,fp8kv conc=32 rep=1 -> results/logs/serve-4096870_8.out
+21:50:23 cudagraph,ep,fp8w,fp8kv conc=32 rep=2 -> results/logs/serve-4096870_9.out
+21:50:45 cudagraph,ep,fp8w,fp8kv conc=256 rep=1 -> results/logs/serve-4096870_10.out
+21:51:25 cudagraph,ep,fp8w,fp8kv conc=256 rep=2 -> results/logs/serve-4096870_11.out
+21:52:00 done, 12 result files

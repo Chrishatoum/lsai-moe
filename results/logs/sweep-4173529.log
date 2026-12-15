@@ -1,0 +1,36 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+wrote /iopsstor/scratch/cscs/course_00674/gmodels/g4 {'num_experts': 32, 'num_experts_per_tok': 4, 'moe_intermediate_size': 2048, 'num_hidden_layers': 16}
+sweep model=g4 levers=[cudagraph,uniform,gpu1 cudagraph,uniform cudagraph,uniform,dp cudagraph,uniform,dp,ep] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=random tag=BENCH
+16:07:08 start cudagraph,uniform,gpu1: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random CUDA_VISIBLE_DEVICES=0 vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --tensor-parallel-size 1 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 512
+16:08:19 server up=1 after 71s
+16:08:19 cudagraph,uniform,gpu1 conc=64 rep=1 -> results/logs/serve-4173529_cudagraph+uniform+gpu1_c64_r1.out
+16:08:48 cudagraph,uniform,gpu1 conc=64 rep=2 -> results/logs/serve-4173529_cudagraph+uniform+gpu1_c64_r2.out
+16:09:12 cudagraph,uniform,gpu1 conc=64 rep=3 -> results/logs/serve-4173529_cudagraph+uniform+gpu1_c64_r3.out
+16:09:35 cudagraph,uniform,gpu1 conc=128 rep=1 -> results/logs/serve-4173529_cudagraph+uniform+gpu1_c128_r1.out
+16:10:10 cudagraph,uniform,gpu1 conc=128 rep=2 -> results/logs/serve-4173529_cudagraph+uniform+gpu1_c128_r2.out
+16:10:40 cudagraph,uniform,gpu1 conc=128 rep=3 -> results/logs/serve-4173529_cudagraph+uniform+gpu1_c128_r3.out
+16:11:10 start cudagraph,uniform: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --tensor-parallel-size 4 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 512
+16:12:55 server up=1 after 105s
+16:12:56 cudagraph,uniform conc=256 rep=1 -> results/logs/serve-4173529_cudagraph+uniform_c256_r1.out
+16:13:32 cudagraph,uniform conc=256 rep=2 -> results/logs/serve-4173529_cudagraph+uniform_c256_r2.out
+16:14:00 cudagraph,uniform conc=256 rep=3 -> results/logs/serve-4173529_cudagraph+uniform_c256_r3.out
+16:14:26 cudagraph,uniform conc=512 rep=1 -> results/logs/serve-4173529_cudagraph+uniform_c512_r1.out
+16:15:24 cudagraph,uniform conc=512 rep=2 -> results/logs/serve-4173529_cudagraph+uniform_c512_r2.out
+16:16:09 cudagraph,uniform conc=512 rep=3 -> results/logs/serve-4173529_cudagraph+uniform_c512_r3.out
+16:16:53 start cudagraph,uniform,dp: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 512
+16:18:54 server up=1 after 121s
+16:18:54 cudagraph,uniform,dp conc=256 rep=1 -> results/logs/serve-4173529_cudagraph+uniform+dp_c256_r1.out
+16:19:23 cudagraph,uniform,dp conc=256 rep=2 -> results/logs/serve-4173529_cudagraph+uniform+dp_c256_r2.out
+16:19:47 cudagraph,uniform,dp conc=256 rep=3 -> results/logs/serve-4173529_cudagraph+uniform+dp_c256_r3.out
+16:20:11 cudagraph,uniform,dp conc=512 rep=1 -> results/logs/serve-4173529_cudagraph+uniform+dp_c512_r1.out
+16:20:50 cudagraph,uniform,dp conc=512 rep=2 -> results/logs/serve-4173529_cudagraph+uniform+dp_c512_r2.out
+16:21:23 cudagraph,uniform,dp conc=512 rep=3 -> results/logs/serve-4173529_cudagraph+uniform+dp_c512_r3.out
+16:21:58 start cudagraph,uniform,dp,ep: VLLM_MOE_ROUTING_SIMULATION_STRATEGY=uniform_random vllm serve /iopsstor/scratch/cscs/course_00674/gmodels/g4 --max-model-len 1664 --port 8000 --load-format dummy --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --served-model-name g4 --max-num-seqs 512
+16:23:53 server up=1 after 115s
+16:23:53 cudagraph,uniform,dp,ep conc=256 rep=1 -> results/logs/serve-4173529_cudagraph+uniform+dp+ep_c256_r1.out
+16:24:24 cudagraph,uniform,dp,ep conc=256 rep=2 -> results/logs/serve-4173529_cudagraph+uniform+dp+ep_c256_r2.out
+16:24:48 cudagraph,uniform,dp,ep conc=256 rep=3 -> results/logs/serve-4173529_cudagraph+uniform+dp+ep_c256_r3.out
+16:25:12 cudagraph,uniform,dp,ep conc=512 rep=1 -> results/logs/serve-4173529_cudagraph+uniform+dp+ep_c512_r1.out
+16:25:53 cudagraph,uniform,dp,ep conc=512 rep=2 -> results/logs/serve-4173529_cudagraph+uniform+dp+ep_c512_r2.out
+16:26:26 cudagraph,uniform,dp,ep conc=512 rep=3 -> results/logs/serve-4173529_cudagraph+uniform+dp+ep_c512_r3.out
+16:27:01 done, 24 points run

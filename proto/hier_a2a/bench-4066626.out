@@ -1,0 +1,46 @@
+HIER_A2A_BENCH nodes=4 gpus=16 nodelist=nid[005399,006295,006707,006735]
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-11-29T18:03:11.822] error: pyxis: container start error: Interrupted system call
+[2026-11-29T18:03:11.823] error: pyxis: printing engine log file:
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: *** STEP 4066626.0 ON nid005399 CANCELLED AT 2026-11-29T18:03:11 DUE to SIGNAL Terminated ***
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: pyxis: container start error: Interrupted system call
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: pyxis: printing engine log file:
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: pyxis: container start error: Interrupted system call
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: *** JOB 4066626 ON nid005399 CANCELLED AT 2026-11-29T18:03:11 DUE to SIGNAL Terminated ***
+[2026-11-29T18:03:11.823] error: pyxis: printing engine log file:
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: pyxis: couldn't start container
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack
+[2026-11-29T18:03:11.823] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-11-29T18:03:11.823] error: Failed to invoke spank plugin stack

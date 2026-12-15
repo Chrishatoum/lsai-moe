@@ -21,7 +21,7 @@
   --good: #1b7a3d;
   --warn: #9a5c00;
   --todo: #6b7280;
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #7a5cd6;
   --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
   --body: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -31,14 +31,14 @@
     color-scheme: dark;
     --bg: #121416; --surface: #1a1c1f; --ink: #eef0f2; --ink-2: #b9bec6; --muted: #8a909a; --rule: #2e3237;
     --accent: #6ea6ec; --good: #4cc27a; --warn: #e0a33a; --todo: #9aa1ab;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #8d74e0;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #121416; --surface: #1a1c1f; --ink: #eef0f2; --ink-2: #b9bec6; --muted: #8a909a; --rule: #2e3237;
   --accent: #6ea6ec; --good: #4cc27a; --warn: #e0a33a; --todo: #9aa1ab;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #8d74e0;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -99,6 +99,12 @@ th { font: 500 12px var(--mono); color: var(--muted); }
 td { font-family: var(--mono); }
 tr:last-child td { border-bottom: 0; }
 .neg { color: var(--warn); font-weight: 500; }
+.pos { color: var(--good); font-weight: 500; }
+.flat { color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: 500 13px var(--mono); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pred td.y { color: var(--good); }
 .pred td.n { color: var(--warn); font-weight: 500; }
 
@@ -107,7 +113,7 @@ tr:last-child td { border-bottom: 0; }
 .task .n { font: 600 14px/24px var(--mono); color: var(--accent); }
 .task div { display: grid; gap: 4px; }
 .task p { font-size: 15px; }
-.who { font: 500 12px var(--mono); color: var(--muted); }
+.who { font: 500 12px var(--mono); color: var(--accent); white-space: nowrap; }
 code { font: 13px var(--mono); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 1px 5px; border-radius: 4px; }
 
 dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; }
@@ -128,7 +134,7 @@ footer { font-size: 13px; color: var(--muted); }
 <main>
 
 <header>
-  <div class="kicker">LSAIE Track A · team status · 22 Nov 2026 · deadline 20 Dec</div>
+  <div class="kicker">LSAIE Track A · team status · 1 Dec 2026 · deadline 20 Dec</div>
   <h1>How small can MoE experts get before the network slows training down?</h1>
   <p class="lede">We train Mixture-of-Experts models on Clariden with the same work per token but smaller and smaller experts, spread over 1 to 8 nodes, and measure where speed drops. Then we test which optimisations recover it, for training and for serving.</p>
 </header>
@@ -145,24 +151,26 @@ footer { font-size: 13px; color: var(--muted); }
 <section>
   <h2>Progress</h2>
   <div class="card">
-    <div class="bar" aria-label="7 done, 3 running, 4 to do">
-      <span style="flex:7;background:var(--good)"></span><span style="flex:3;background:var(--warn)"></span><span style="flex:4;background:transparent"></span>
+    <div class="bar" aria-label="10 done, 2 in progress, 3 to do">
+      <span style="flex:10;background:var(--good)"></span><span style="flex:2;background:var(--warn)"></span><span style="flex:3;background:transparent"></span>
     </div>
-    <div class="barkey"><span class="done">7 done</span><span class="doing">3 running</span><span>4 to do</span></div>
+    <div class="barkey"><span class="done">10 done</span><span class="doing">2 in progress</span><span>3 to do</span></div>
   </div>
   <div class="progress">
     <div class="row"><span class="chip done">done</span><div><h3>Setup on Clariden</h3><p>Repo, training and serving containers, Megatron-LM, one-command benchmark scripts.</p></div></div>
     <div class="row"><span class="chip done">done</span><div><h3>Network on 1 and 2 nodes</h3><p>262 GB/s inside a node, 40 GB/s across 2 nodes (6.5× slower).</p></div></div>
-    <div class="row"><span class="chip done">done</span><div><h3>Training baseline sweep</h3><p>20 runs: dense and g2–g16 on 1–8 nodes, no optimisations. Results below.</p></div></div>
+    <div class="row"><span class="chip done">done</span><div><h3>Training baseline sweep</h3><p>Dense and g2–g16 on 1–8 nodes, no optimisations.</p></div></div>
     <div class="row"><span class="chip done">done</span><div><h3>First serving run</h3><p>Qwen3-30B-A3B on one node, no optimisations: 1,922 tokens/s per GPU.</p></div></div>
-    <div class="row"><span class="chip done">done</span><div><h3>Prediction of the cliff (first version)</h3><p><code>theory/roofline.py</code> predicts which models wait on the network at each node count. Uses measured 1- and 2-node bandwidth; 4 and 8 nodes estimated until measured.</p></div></div>
+    <div class="row"><span class="chip done">done</span><div><h3>Prediction of the cliff</h3><p><code>theory/roofline.py</code> now uses measured bandwidth for all four node counts.</p></div></div>
     <div class="row"><span class="chip done">done</span><div><h3>Plain-language explainer</h3><p><code>docs/explainer.md</code> in the repo: MoE, nodes, g1–g16, the experiments.</p></div></div>
-    <div class="row"><span class="chip doing">running</span><div><h3>Network on 4 and 8 nodes</h3><p>Queued tonight. Replaces the two estimated rows of the prediction with measurements.</p></div></div>
-    <div class="row"><span class="chip doing">running</span><div><h3>g1 rerun</h3><p>Failed in the sweep because top-1 routing needs an extra flag; fixed and resubmitted on 1 and 2 nodes.</p></div></div>
-    <div class="row"><span class="chip doing">running</span><div><h3>Sweep with grouped GEMM</h3><p>The full grid again (about 22 runs) with experts computed in one batch, so the remaining slowdown is the network alone.</p></div></div>
-    <div class="row"><span class="chip todo">to do</span><div><h3>Training tricks one at a time</h3><p>Fusion, FP8, comm overlap, group-limited routing, DeepEP, on a fast case and a slow case.</p></div></div>
-    <div class="row"><span class="chip todo">to do</span><div><h3>Serving tricks one at a time</h3><p>CUDA graphs, expert parallel, FP8 KV cache, FP8 weights.</p></div></div>
-    <div class="row"><span class="chip todo">to do</span><div><h3>Headline run</h3><p>One much larger model on as many nodes as we can get, fully optimised.</p></div></div>
+    <div class="row"><span class="chip done">done</span><div><h3>Sweep with grouped GEMM</h3><p>The full grid again with experts computed in one batch. Large gain on one node, almost none across nodes.</p></div></div>
+    <div class="row"><span class="chip done">done</span><div><h3>Network on 4 and 8 nodes <span class="who">· Darius</span></h3><p>24.3 GB/s on 4 nodes and 18.2 GB/s on 8 nodes, measured 1 Dec. The earlier attempts timed out.</p></div></div>
+    <div class="row"><span class="chip done">done</span><div><h3>g1 runs <span class="who">· Darius</span></h3><p>g1 now trains on 1 and 2 nodes, with and without grouped GEMM. Jobs were also picking up the host's conda Python; <code>env/containers.sh</code> now removes it from the path.</p></div></div>
+    <div class="row"><span class="chip done">done</span><div><h3>Training tricks one at a time <span class="who">· Darius</span></h3><p>113 runs: fusion, comm overlap, FP8, distributed optimizer, recompute and group-limited routing, each added to grouped GEMM, on g1–g16 and 1–8 nodes. 110 finished, 3 crashed.</p></div></div>
+    <div class="row"><span class="chip doing">in progress</span><div><h3>Tricks combined <span class="who">· Darius</span></h3><p>Grouped GEMM + fusion + comm overlap measured on 2 nodes. 4 and 8 nodes not run yet.</p></div></div>
+    <div class="row"><span class="chip doing">in progress</span><div><h3>Two-stage token exchange (prototype) <span class="who">· Darius</span></h3><p><code>proto/hier_a2a</code>: send each token once per remote node over Slingshot, then fan it out over NVLink. Code and job scripts are in the repo; no measurements yet.</p></div></div>
+    <div class="row"><span class="chip todo">to do</span><div><h3>Serving tricks one at a time</h3><p>CUDA graphs, expert parallel, FP8 KV cache, FP8 weights. Still only the baseline run. The job script now stops if the server crashes instead of waiting forever <span class="who">· Darius</span>.</p></div></div>
+    <div class="row"><span class="chip todo">to do</span><div><h3>Headline run</h3><p>The large model is defined (<code>big</code>: about 40B parameters, 64 experts, 8 per token) <span class="who">· Darius</span>. Only a 4-layer test on one node has run: 34,570 tokens/s per GPU at 264 TFLOP/s.</p></div></div>
     <div class="row"><span class="chip todo">to do</span><div><h3>Report</h3><p><code>report.md</code>: prediction vs measurement, each trick's effect, best numbers.</p></div></div>
   </div>
 </section>
@@ -194,7 +202,7 @@ footer { font-size: 13px; color: var(--muted); }
     <ol>
       <li><b>Finer experts are slower even on one node.</b> g16 runs at 6,100 tokens/s/GPU, g2 at 21,100. The network is fast inside a node, so this is the GPU working inefficiently: without grouped GEMM each GPU computes its experts one after another, and g16 has many tiny ones.</li>
       <li><b>Across nodes, finer experts lose more.</b> From 1 to 8 nodes g4 loses 27%, g8 and g16 about 35–37%. This is the network effect the project is about.</li>
-      <li><b>So the baseline mixes two problems.</b> The next sweep turns on grouped GEMM everywhere to remove the first one, leaving the network effect on its own.</li>
+      <li><b>So the baseline mixes two problems.</b> The grouped-GEMM sweep below removes most of the first one, leaving the network effect on its own.</li>
     </ol>
   </div>
 
@@ -210,19 +218,19 @@ footer { font-size: 13px; color: var(--muted); }
 
   <div class="card finding">
     <h3>Network: how fast GPUs exchange data</h3>
-    <p>All-to-all bandwidth per GPU with large messages (256 MB), the same pattern MoE uses to send tokens to experts. The 1-node figure was the same in three separate runs.</p>
+    <p>All-to-all bandwidth per GPU with large messages (256 MB), the same pattern MoE uses to send tokens to experts. The 1-node figure was the same in five separate runs. The 4- and 8-node figures are one run each <span class="who">· Darius</span>.</p>
     <div class="scroll">
       <table>
-        <thead><tr><th>setup</th><th>GPUs</th><th>bandwidth</th><th>status</th></tr></thead>
+        <thead><tr><th>setup</th><th>GPUs</th><th>bandwidth</th><th>vs 1 node</th></tr></thead>
         <tbody>
-          <tr><td>1 node (NVLink only)</td><td>4</td><td>262 GB/s</td><td><span class="chip done">measured</span></td></tr>
-          <tr><td>2 nodes (half over Slingshot)</td><td>8</td><td>40 GB/s</td><td><span class="chip done">measured</span></td></tr>
-          <tr><td>4 nodes</td><td>16</td><td>~31 GB/s</td><td><span class="chip doing">running</span></td></tr>
-          <tr><td>8 nodes</td><td>32</td><td>~28 GB/s</td><td><span class="chip doing">running</span></td></tr>
+          <tr><td>1 node (NVLink only)</td><td>4</td><td>262 GB/s</td><td>–</td></tr>
+          <tr><td>2 nodes</td><td>8</td><td>40.2 GB/s</td><td class="neg">6.5× slower</td></tr>
+          <tr><td>4 nodes</td><td>16</td><td>24.3 GB/s</td><td class="neg">11× slower</td></tr>
+          <tr><td>8 nodes</td><td>32</td><td>18.2 GB/s</td><td class="neg">14× slower</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Spreading over 2 nodes makes the exchange <b>6.5× slower</b>. It matches the hardware: about 4/7 of each GPU's outgoing traffic crosses to the other node, and 40 × 4/7 ≈ 23 GB/s, close to the 25 GB/s each GPU's network card is rated for.</p>
+    <p>On 2 nodes this matches the hardware: about 4/7 of each GPU's outgoing traffic crosses to the other node, and 40 × 4/7 ≈ 23 GB/s, close to the 25 GB/s each GPU's network card is rated for. With more nodes the cross-node rate per GPU falls further, to about 19 GB/s on 4 nodes and 16 GB/s on 8. The simple model had estimated 31 and 28 GB/s for the totals, so it is too optimistic beyond 2 nodes.</p>
   </div>
 </section>
 
@@ -236,43 +244,102 @@ footer { font-size: 13px; color: var(--muted); }
       <table class="pred">
         <thead><tr><th>nodes</th><th>bandwidth</th><th>d*</th><th>g1 · 8192</th><th>g2 · 4096</th><th>g4 · 2048</th><th>g8 · 1024</th><th>g16 · 512</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>262 GB/s</td><td>573</td><td class="y">hidden</td><td class="y">hidden</td><td class="y">hidden</td><td class="y">hidden</td><td class="n">waits</td></tr>
-          <tr><td>2</td><td>40 GB/s</td><td>~3,400</td><td class="y">hidden</td><td class="y">hidden</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td></tr>
-          <tr><td>4</td><td>~31 GB/s</td><td>~4,800</td><td class="y">hidden</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td></tr>
-          <tr><td>8</td><td>~28 GB/s</td><td>~5,400</td><td class="y">hidden</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td></tr>
+          <tr><td>1</td><td>262 GB/s</td><td>571</td><td class="y">hidden</td><td class="y">hidden</td><td class="y">hidden</td><td class="y">hidden</td><td class="n">waits</td></tr>
+          <tr><td>2</td><td>40.2 GB/s</td><td>3,731</td><td class="y">hidden</td><td class="y">hidden</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td></tr>
+          <tr><td>4</td><td>24.3 GB/s</td><td>6,173</td><td class="y">hidden</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td></tr>
+          <tr><td>8</td><td>18.2 GB/s</td><td>8,242</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td><td class="n">waits</td></tr>
         </tbody>
       </table>
     </div>
     <ol>
       <li><b>On one node almost every model is fine</b>: NVLink is fast enough even for small experts.</li>
-      <li><b>From 2 nodes, models with experts narrower than about 3,000–5,000 should wait on the network</b>: g4, g8, g16, and g2 from 4 nodes. Only g1 stays safe everywhere.</li>
-      <li><b>The network model already checks out</b>: it estimated 44 GB/s for 2 nodes before the measurement came back at 40 GB/s.</li>
-      <li><b>Faster GPUs make it worse.</b> At the 120 TFLOP/s the baseline actually reached, only g8 and g16 cross the line. Every trick that speeds up the maths (grouped GEMM, FP8) moves the cliff towards bigger experts. The grouped-GEMM sweep running now tests exactly this.</li>
+      <li><b>From 2 nodes, models with experts narrower than about 3,700 should wait on the network</b>: g4, g8, g16, and g2 from 4 nodes. All four rows now use measured bandwidth.</li>
+      <li><b>The 2-node measurements agree with it.</b> With grouped GEMM, going from 1 to 2 nodes costs g1 2% and g2 9% (predicted hidden), but g4 26%, g8 42% and g16 57% (predicted to wait).</li>
+      <li><b>The table is pessimistic for our runs</b>, because it assumes 300 TFLOP/s and the MoE models reach 135–200. That is why g2 on 4 nodes loses only 13% although the table says it waits. Every trick that speeds up the maths moves the cliff towards bigger experts.</li>
     </ol>
   </div>
 </section>
 
 <section>
-  <h2>Running now: the grouped-GEMM sweep</h2>
+  <h2>Grouped GEMM: the GPU problem removed</h2>
   <div class="card finding">
-    <p>In the baseline each GPU computes its experts one after another: for g16 on one node that is 32 small jobs in a row, and the GPU sits mostly idle. <b>Grouped GEMM computes all of a GPU's experts as one big job.</b></p>
-    <p>The sweep repeats the full grid with this one trick turned on. It should show three things:</p>
+    <h3>Training: speed per GPU with grouped GEMM</h3>
+    <p>In the baseline each GPU computes its experts one after another. <b>Grouped GEMM computes all of a GPU's experts as one big job.</b> Same axes as the first chart. g1 and g2 stop early because they have fewer experts than there are GPUs on 4 or 8 nodes.</p>
+    <div class="legend" id="leg2"></div>
+    <div class="chart" id="c2"></div>
+  </div>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>model</th><th>1 node, baseline</th><th>1 node, grouped GEMM</th><th>gain</th><th>2 nodes</th><th>4 nodes</th><th>8 nodes</th></tr></thead>
+      <tbody>
+        <tr><td>g1</td><td>22,228</td><td>25,959</td><td class="pos">1.2×</td><td>−2%</td><td>–</td><td>–</td></tr>
+        <tr><td>g2</td><td>21,080</td><td>24,877</td><td class="pos">1.2×</td><td class="neg">−9%</td><td class="neg">−13%</td><td>–</td></tr>
+        <tr><td>g4</td><td>15,843</td><td>23,437</td><td class="pos">1.5×</td><td class="neg">−26%</td><td class="neg">−37%</td><td class="neg">−53%</td></tr>
+        <tr><td>g8</td><td>10,504</td><td>21,605</td><td class="pos">2.1×</td><td class="neg">−42%</td><td class="neg">−60%</td><td class="neg">−67%</td></tr>
+        <tr><td>g16</td><td>6,122</td><td>17,610</td><td class="pos">2.9×</td><td class="neg">−57%</td><td class="neg">−73%</td><td class="neg">−76%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The last three columns are the change from the 1-node grouped-GEMM speed.</p>
+  <div class="card finding">
+    <h3>What it means</h3>
     <ol>
-      <li><b>How much grouped GEMM helps</b> on its own, compared with the baseline. Largest gain expected for g8 and g16.</li>
-      <li><b>Whether only the network is left</b>: on one node all models should now run at about the same speed, so any slowdown across nodes is the network.</li>
-      <li><b>Whether the cliff moves</b> towards bigger experts, as the prediction says it should when the GPU computes faster.</li>
+      <li><b>On one node grouped GEMM is a large win for fine experts</b>: g16 goes from 6,100 to 17,600 tokens/s/GPU. A gap remains: g16 is still 32% slower than g1.</li>
+      <li><b>Across nodes it gives almost nothing.</b> On 2, 4 and 8 nodes the grouped-GEMM speed is within about 12% of the baseline for every model. There the GPUs are waiting for tokens, so computing faster does not help.</li>
+      <li><b>The network cliff is now clearly visible.</b> The finer the experts, the more is lost when leaving one node: 2% for g1, 57% for g16 on 2 nodes.</li>
     </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Training tricks, one at a time <span class="who">· Darius</span></h2>
+  <div class="card finding">
+    <h3>Change in speed when one trick is added to grouped GEMM</h3>
+    <p>Each cell compares a run with grouped GEMM plus one trick against grouped GEMM alone, same model and node count. Green is at least 5% faster, orange at least 5% slower. Hover a cell for tokens/s/GPU.</p>
+    <div class="seg" id="seg" role="group" aria-label="Node count"></div>
+    <div class="scroll">
+      <table id="lv"><thead></thead><tbody></tbody></table>
+    </div>
+    <p>Every cell is a single run of 15 steps. Repeated runs differ by 1–4% on one or two nodes, but two identical dense runs differed by 24% on 4 nodes and 12% on 8 nodes, so small differences there are noise.</p>
+  </div>
+  <div class="card finding">
+    <h3>What it means</h3>
+    <ol>
+      <li><b>Comm overlap is the only trick that clearly helps across nodes.</b> It was faster in all 9 multi-node runs that finished: +20% for g4 and +28% for g8 on 2 nodes, +16% and +22% for g4 and g16 on 4 nodes, about +4% on 8 nodes. On one node it costs 5–20%.</li>
+      <li><b>Comm overlap crashes when each GPU holds exactly one expert</b> (g1 on 2 nodes, g2 on 4, g4 on 8) with a Transformer Engine grouped-GEMM assertion, with or without delayed weight gradients. Not fixed yet.</li>
+      <li><b>Fusion is a small, steady gain</b>: +2% to +7% on one and two nodes, no clear effect on 4 and 8 nodes.</li>
+      <li><b>FP8 makes the MoE models slower on one node</b>, by 5% for g1 up to 31% for g16. Across nodes it ranges from −11% to +6% with no pattern. It does speed up the dense model (+8% on one node).</li>
+      <li><b>Distributed optimizer, recompute and group-limited routing show no consistent gain.</b> Most cells are within ±5%; recompute costs 3–9% on one node.</li>
+    </ol>
+  </div>
+  <div class="card finding">
+    <h3>Tricks combined, 2 nodes</h3>
+    <p>Grouped GEMM + fusion + comm overlap together, compared with grouped GEMM alone and with the best single trick. Tokens/s/GPU.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>model</th><th>grouped GEMM</th><th>+ overlap</th><th>+ fusion + overlap</th><th>vs grouped GEMM</th></tr></thead>
+        <tbody>
+          <tr><td>g2</td><td>22,640</td><td>23,306</td><td>19,464</td><td class="neg">−14%</td></tr>
+          <tr><td>g4</td><td>17,460</td><td>21,019</td><td>21,460</td><td class="pos">+23%</td></tr>
+          <tr><td>g8</td><td>12,554</td><td>16,119</td><td>15,189</td><td class="pos">+21%</td></tr>
+          <tr><td>g16</td><td>7,645</td><td>8,634</td><td>8,946</td><td class="pos">+17%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Adding fusion on top of overlap does not add up: it is slightly better for g4 and g16, worse for g8, and clearly worse for g2. The best 2-node g4 run reaches 21,460, which is 92% of its 1-node speed. For g16 the best is 8,946, still half of its 1-node speed.</p>
+    <p>Overlap without delayed weight gradients (<code>overlap_a2a_nodw</code>) was tried twice: g8 on 2 nodes 15,496 (+23%), g4 on 4 nodes 13,976 (−6%, where normal overlap gave +16%).</p>
   </div>
 </section>
 
 <section>
   <h2>What needs doing next</h2>
   <div class="next">
-    <div class="task"><span class="n">01</span><div><h3>Finish the prediction</h3><p>Add the 4- and 8-node bandwidth, rerun <code>python3 theory/roofline.py</code>, and fix the prediction before the grouped-GEMM results are looked at.</p></div></div>
-    <div class="task"><span class="n">02</span><div><h3>Analyse the grouped-GEMM sweep</h3><p>Compare with the baseline and with the prediction; plot speed against expert width per node count.</p></div></div>
-    <div class="task"><span class="n">03</span><div><h3>Training tricks, one at a time</h3><p>On g4 / 1 node and g16 / 4 nodes: <code>fusion</code>, <code>fp8</code>, <code>overlap_a2a</code>, <code>grouplimit</code>, <code>deepep</code>; then the best combination and the large headline run.</p></div></div>
+    <div class="task"><span class="n">01</span><div><h3>Fix or work around the overlap crash</h3><p>Comm overlap fails whenever a GPU holds one expert. That blocks g4 on 8 nodes, one of the most interesting cases.</p></div></div>
+    <div class="task"><span class="n">02</span><div><h3>Combined tricks on 4 and 8 nodes</h3><p>Only 2 nodes are measured. Repeat the key runs a few times: single runs on 4 and 8 nodes are too noisy to compare small effects.</p></div></div>
+    <div class="task"><span class="n">03</span><div><h3>Measure the two-stage token exchange</h3><p>Run <code>proto/hier_a2a/run_bench.sbatch</code> against the normal all-to-all, then inside Megatron.</p></div></div>
     <div class="task"><span class="n">04</span><div><h3>Serving tricks, one at a time</h3><p><code>cudagraph</code>, <code>ep</code>, <code>fp8kv</code>, FP8 checkpoint; a coarse MoE (Mixtral) for comparison.</p></div></div>
-    <div class="task"><span class="n">05</span><div><h3>Report</h3><p>Prediction vs measurement plot, table of each trick's effect, best training and serving numbers.</p></div></div>
+    <div class="task"><span class="n">05</span><div><h3>Headline run</h3><p>The full <code>big</code> model on as many nodes as we can get, with the tricks that helped.</p></div></div>
+    <div class="task"><span class="n">06</span><div><h3>Report</h3><p>Prediction vs measurement plot, table of each trick's effect, best training and serving numbers.</p></div></div>
   </div>
 </section>
 
@@ -287,6 +354,9 @@ footer { font-size: 13px; color: var(--muted); }
       <dt>tokens/s per GPU</dt><dd>The course's speed metric: how many tokens each GPU processes per second.</dd>
       <dt>Baseline</dt><dd>A run with no optimisations turned on. Every trick is compared against it.</dd>
       <dt>Grouped GEMM</dt><dd>Computing all of a GPU's experts in one batch instead of one by one. GEMM is the name for a matrix multiplication.</dd>
+      <dt>Comm overlap</dt><dd>Sending tokens for one layer while the GPU is still computing another, so the GPU waits less. <code>overlap_a2a</code> in the scripts.</dd>
+      <dt>Fusion</dt><dd>Merging the small sort-and-copy steps around the experts into one GPU operation.</dd>
+      <dt>FP8</dt><dd>Computing with 8-bit numbers instead of 16-bit: less data, potentially faster maths.</dd>
       <dt>All-to-all</dt><dd>Every GPU sending data to every other GPU at once: how tokens reach their experts.</dd>
       <dt>Bandwidth</dt><dd>How much data per second the network moves, in GB/s.</dd>
       <dt>d* (the cliff)</dt><dd>The smallest expert width at which the GPU still never waits for the network.</dd>
@@ -296,55 +366,67 @@ footer { font-size: 13px; color: var(--muted); }
 
 <section class="ref">
   <h2>Reference: all training runs</h2>
-  <p>Hidden size 2048, 16 layers, sequence 4096, 15 steps on synthetic data, speed = mean of the last 5. Experts spread over all GPUs.</p>
+  <p>Hidden size 2048, 16 layers, sequence 4096, 15 steps on synthetic data, speed = mean of the last 5. Experts spread over all GPUs. 156 finished runs; the 14 failed ones are in <code>results/train.csv</code>.</p>
   <div class="card scroll">
     <table id="t1">
-      <thead><tr><th>model</th><th>experts</th><th>per token</th><th>nodes</th><th>GPUs</th><th>tokens/s/GPU</th><th>TFLOP/s/GPU</th></tr></thead>
+      <thead><tr><th>model</th><th>tricks</th><th>experts</th><th>per token</th><th>nodes</th><th>GPUs</th><th>tokens/s/GPU</th><th>TFLOP/s/GPU</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
-  <p>GH200 peak is about 989 TFLOP/s in BF16, so the g4 baseline (122) uses about 12% of the GPU. Optimisations should raise this.</p>
+  <p>GH200 peak is about 989 TFLOP/s in BF16, so the g4 baseline (122) uses about 12% of the GPU. The best MoE run so far, g1 with grouped GEMM and fusion on one node, reaches 208 (21%).</p>
 </section>
 
-<footer>Repo: github.com/Chrishatoum/lsai-moe · raw logs in <code>results/logs</code>, tables in <code>results/train.csv</code> and <code>results/serve.csv</code></footer>
+<footer>Repo: github.com/lsaie-fall-2026/a16 · raw logs in <code>results/logs</code>, tables in <code>results/train.csv</code> and <code>results/serve.csv</code></footer>
 </main>
 
 <script>
 const X = ["1 node", "2 nodes", "4 nodes", "8 nodes"];
-const S = [
-  { name: "dense", c: "--s1", v: [41374, 39453, 27925, 34149] },
-  { name: "g2", c: "--s2", v: [21080, 23024, 21351, null] },
-  { name: "g4", c: "--s3", v: [15843, 16379, 15122, 11519] },
-  { name: "g8", c: "--s4", v: [10504, 12585, 8844, 6618] },
-  { name: "g16", c: "--s5", v: [6122, 7237, 4225, 3995] }
-];
+const g = (m, l) => X.map((_, i) => { const r = runs.filter(r => r[0] === m && r[1] === l && r[2] === 2 ** i); return r.length ? r[r.length - 1][3] : null; });
+const C = { dense: "--s1", g1: "--s6", g2: "--s2", g4: "--s3", g8: "--s4", g16: "--s5" };
 const meta = { dense: ["–", "–"], g1: [8, 1], g2: [16, 2], g4: [32, 4], g8: [64, 8], g16: [128, 16] };
-const runs = [
-  ["dense",1,41374,318.0],["g2",1,21080,161.1],["g4",1,15843,121.1],["g8",1,10504,80.3],["g16",1,6122,46.9],
-  ["dense",2,39453,301.5],["g2",2,23024,176.0],["g4",2,16379,127.9],["g8",2,12585,96.2],["g16",2,7237,55.4],
-  ["dense",4,27925,225.3],["g2",4,21351,163.2],["g4",4,15122,115.6],["g8",4,8844,67.7],["g16",4,4225,32.3],
-  ["dense",8,34149,261.9],["g4",8,11519,88.4],["g8",8,6618,50.6],["g16",8,3995,30.5]
-];
+const runs = [["dense","baseline",1,41374,318.0],["g1","baseline",1,22228,176.5],["g2","baseline",1,21080,161.1],["g4","baseline",1,15998,122.3],["g4","baseline",1,15843,121.1],["g8","baseline",1,10504,80.3],["g16","baseline",1,6122,46.9],["dense","baseline",2,39453,301.5],["g1","baseline",2,27045,206.7],["g2","baseline",2,23024,176.0],["g4","baseline",2,16379,127.9],["g8","baseline",2,12585,96.2],["g16","baseline",2,7237,55.4],["dense","baseline",4,27925,225.3],["g2","baseline",4,21351,163.2],["g4","baseline",4,15122,115.6],["g8","baseline",4,8844,67.7],["g16","baseline",4,4225,32.3],["dense","baseline",8,34149,261.9],["g4","baseline",8,11519,88.4],["g8","baseline",8,6618,50.6],["g16","baseline",8,3995,30.5],["dense","grouped_gemm",1,43138,329.7],["g1","grouped_gemm",1,25959,200.4],["g2","grouped_gemm",1,24877,192.1],["g4","grouped_gemm",1,23437,180.8],["g8","grouped_gemm",1,21605,165.1],["g16","grouped_gemm",1,17610,134.6],["dense","grouped_gemm",2,37723,290.0],["g1","grouped_gemm",2,25489,196.1],["g2","grouped_gemm",2,22640,174.5],["g4","grouped_gemm",2,17460,138.8],["g8","grouped_gemm",2,12554,96.1],["g16","grouped_gemm",2,7645,58.4],["dense","grouped_gemm",4,34551,265.0],["g2","grouped_gemm",4,21556,164.8],["g4","grouped_gemm",4,14880,114.0],["g8","grouped_gemm",4,8708,66.7],["g16","grouped_gemm",4,4720,36.1],["dense","grouped_gemm",8,30118,242.4],["g4","grouped_gemm",8,11026,85.3],["g8","grouped_gemm",8,7187,55.0],["g16","grouped_gemm",8,4166,31.8],["g1","grouped_gemm,fusion",1,27211,208.0],["g2","grouped_gemm,fusion",1,26501,202.5],["g4","grouped_gemm,fusion",1,24011,183.5],["g8","grouped_gemm,fusion",1,22166,169.4],["g16","grouped_gemm,fusion",1,18483,141.2],["g1","grouped_gemm,fusion",2,27045,206.7],["g2","grouped_gemm,fusion",2,24214,185.1],["g4","grouped_gemm,fusion",2,18140,141.6],["g8","grouped_gemm,fusion",2,13204,101.1],["g16","grouped_gemm,fusion",2,7779,59.5],["g2","grouped_gemm,fusion",4,22231,169.9],["g4","grouped_gemm,fusion",4,15162,115.9],["g8","grouped_gemm,fusion",4,8695,66.5],["g16","grouped_gemm,fusion",4,5131,39.2],["g4","grouped_gemm,fusion",8,11307,86.6],["g8","grouped_gemm,fusion",8,7170,54.8],["g16","grouped_gemm,fusion",8,3977,30.4],["g1","grouped_gemm,overlap_a2a",1,20643,166.1],["g2","grouped_gemm,overlap_a2a",1,23232,177.6],["g4","grouped_gemm,overlap_a2a",1,22300,170.4],["g8","grouped_gemm,overlap_a2a",1,19316,147.6],["g16","grouped_gemm,overlap_a2a",1,16273,124.8],["g2","grouped_gemm,overlap_a2a",2,23306,178.1],["g4","grouped_gemm,overlap_a2a",2,21019,160.6],["g8","grouped_gemm,overlap_a2a",2,15765,120.6],["g8","grouped_gemm,overlap_a2a",2,16119,123.2],["g16","grouped_gemm,overlap_a2a",2,8634,66.4],["g4","grouped_gemm,overlap_a2a",4,17209,131.5],["g8","grouped_gemm,overlap_a2a",4,9546,73.0],["g16","grouped_gemm,overlap_a2a",4,5766,44.1],["g8","grouped_gemm,overlap_a2a",8,7524,57.5],["g16","grouped_gemm,overlap_a2a",8,4306,32.9],["g8","grouped_gemm,overlap_a2a_nodw",2,15496,118.4],["g4","grouped_gemm,overlap_a2a_nodw",4,13976,115.8],["g2","grouped_gemm,fusion,overlap_a2a",2,19464,158.2],["g4","grouped_gemm,fusion,overlap_a2a",2,21460,164.0],["g8","grouped_gemm,fusion,overlap_a2a",2,15189,117.6],["g16","grouped_gemm,fusion,overlap_a2a",2,8946,68.4],["dense","grouped_gemm,fp8",1,46625,356.4],["g1","grouped_gemm,fp8",1,24649,188.4],["g2","grouped_gemm,fp8",1,22278,170.3],["g4","grouped_gemm,fp8",1,19884,152.0],["g8","grouped_gemm,fp8",1,15959,122.1],["g16","grouped_gemm,fp8",1,12113,92.8],["dense","grouped_gemm,fp8",2,38702,299.6],["g1","grouped_gemm,fp8",2,23441,180.9],["g2","grouped_gemm,fp8",2,20139,156.2],["g4","grouped_gemm,fp8",2,18478,141.2],["g8","grouped_gemm,fp8",2,12630,96.5],["g16","grouped_gemm,fp8",2,7389,56.5],["dense","grouped_gemm,fp8",4,38451,293.9],["g2","grouped_gemm,fp8",4,19511,150.0],["g4","grouped_gemm,fp8",4,13327,103.5],["g8","grouped_gemm,fp8",4,8796,67.3],["g16","grouped_gemm,fp8",4,4959,37.9],["dense","grouped_gemm,fp8",8,36576,281.2],["g4","grouped_gemm,fp8",8,11154,85.4],["g8","grouped_gemm,fp8",8,6901,52.7],["g16","grouped_gemm,fp8",8,4063,31.0],["dense","grouped_gemm,distopt",1,43111,331.3],["g1","grouped_gemm,distopt",1,24832,191.2],["g2","grouped_gemm,distopt",1,23933,185.1],["g4","grouped_gemm,distopt",1,23322,178.2],["g8","grouped_gemm,distopt",1,20797,159.0],["g16","grouped_gemm,distopt",1,16887,129.0],["dense","grouped_gemm,distopt",2,42112,323.2],["g1","grouped_gemm,distopt",2,26602,203.3],["g2","grouped_gemm,distopt",2,22412,172.3],["g4","grouped_gemm,distopt",2,18783,144.1],["g8","grouped_gemm,distopt",2,12882,98.4],["g16","grouped_gemm,distopt",2,7599,58.1],["dense","grouped_gemm,distopt",4,31999,261.9],["g2","grouped_gemm,distopt",4,21192,161.9],["g4","grouped_gemm,distopt",4,12033,94.0],["g8","grouped_gemm,distopt",4,8932,68.3],["g16","grouped_gemm,distopt",4,4654,35.6],["dense","grouped_gemm,distopt",8,43312,331.0],["g4","grouped_gemm,distopt",8,10998,84.7],["g8","grouped_gemm,distopt",8,7068,54.0],["g16","grouped_gemm,distopt",8,4029,30.8],["dense","grouped_gemm,recompute",1,40208,307.3],["g1","grouped_gemm,recompute",1,24407,188.2],["g2","grouped_gemm,recompute",1,23368,180.2],["g4","grouped_gemm,recompute",1,21396,164.8],["g8","grouped_gemm,recompute",1,20924,159.9],["g16","grouped_gemm,recompute",1,16640,127.2],["dense","grouped_gemm,recompute",2,37113,283.7],["g1","grouped_gemm,recompute",2,24319,187.5],["g2","grouped_gemm,recompute",2,21827,168.0],["g4","grouped_gemm,recompute",2,19027,145.4],["g8","grouped_gemm,recompute",2,12654,96.7],["g16","grouped_gemm,recompute",2,7538,57.6],["dense","grouped_gemm,recompute",4,30460,235.1],["g2","grouped_gemm,recompute",4,20520,157.9],["g4","grouped_gemm,recompute",4,14547,111.3],["g8","grouped_gemm,recompute",4,8995,68.7],["g16","grouped_gemm,recompute",4,5121,39.2],["dense","grouped_gemm,recompute",8,32215,247.2],["g4","grouped_gemm,recompute",8,10883,83.7],["g8","grouped_gemm,recompute",8,7072,54.1],["g16","grouped_gemm,recompute",8,3984,30.5],["g1","grouped_gemm,grouplimit",2,24366,187.5],["g2","grouped_gemm,grouplimit",2,22065,169.9],["g4","grouped_gemm,grouplimit",2,18813,144.3],["g8","grouped_gemm,grouplimit",2,12650,96.9],["g16","grouped_gemm,grouplimit",2,7616,58.2],["g2","grouped_gemm,grouplimit",4,20556,158.6],["g4","grouped_gemm,grouplimit",4,14457,110.8],["g8","grouped_gemm,grouplimit",4,8318,63.6],["g16","grouped_gemm,grouplimit",4,4946,37.8],["g4","grouped_gemm,grouplimit",8,11076,85.1],["g8","grouped_gemm,grouplimit",8,7221,55.2],["g16","grouped_gemm,grouplimit",8,3888,29.7]];
+const num = v => v.toLocaleString("en-US");
 const tb = document.querySelector("#t1 tbody");
-for (const [m, n, tok, tf] of runs)
-  tb.insertAdjacentHTML("beforeend", `<tr><td>${m}</td><td>${meta[m][0]}</td><td>${meta[m][1]}</td><td>${n}</td><td>${n * 4}</td><td>${tok.toLocaleString("en-US")}</td><td>${tf}</td></tr>`);
+for (const [m, l, n, tok, tf] of runs)
+  tb.insertAdjacentHTML("beforeend", `<tr><td>${m}</td><td>${l.replace(/,/g, " + ")}</td><td>${meta[m][0]}</td><td>${meta[m][1]}</td><td>${n}</td><td>${n * 4}</td><td>${num(tok)}</td><td>${tf}</td></tr>`);
 
-document.getElementById("leg").innerHTML = S.map(s => `<span><i style="background:var(${s.c})"></i>${s.name}</span>`).join("");
+const LV = ["fusion", "overlap_a2a", "fp8", "distopt", "recompute", "grouplimit"];
+const CRASH = ["g1,2", "g2,4", "g4,8"];
+function levers(n) {
+  const i = Math.log2(n), t = document.getElementById("lv");
+  t.tHead.innerHTML = `<tr><th>model</th><th>grouped GEMM</th>${LV.map(l => `<th>+ ${l}</th>`).join("")}</tr>`;
+  t.tBodies[0].innerHTML = ["g1", "g2", "g4", "g8", "g16"].map(m => {
+    const b = g(m, "grouped_gemm")[i];
+    if (b == null) return `<tr><td>${m}</td><td colspan="${LV.length + 1}" class="flat">not run: fewer experts than GPUs</td></tr>`;
+    return `<tr><td>${m}</td><td>${num(b)}</td>` + LV.map(l => {
+      const v = g(m, "grouped_gemm," + l)[i];
+      if (v == null) return l === "overlap_a2a" && CRASH.includes(m + "," + n) ? `<td class="neg">crash</td>` : `<td class="flat">–</td>`;
+      const d = Math.round(100 * (v / b - 1));
+      return `<td class="${d >= 5 ? "pos" : d <= -5 ? "neg" : "flat"}" title="${num(v)} tokens/s/GPU">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}%</td>`;
+    }).join("") + "</tr>";
+  }).join("");
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.n == n));
+}
+document.getElementById("seg").innerHTML = [1, 2, 4, 8].map(n => `<button type="button" data-n="${n}">${n} node${n > 1 ? "s" : ""}</button>`).join("");
+document.getElementById("seg").addEventListener("click", e => e.target.dataset.n && levers(+e.target.dataset.n));
+levers(2);
 
-(function chart() {
-  const el = document.getElementById("c1");
-  const W = 800, H = 320, L = 56, R = 56, T = 12, B = 34, yMax = 45000;
+function chart(id, legId, lever, names, yMax, ticks, aria) {
+  const S = names.map(name => ({ name, c: C[name], v: g(name, lever) }));
+  document.getElementById(legId).innerHTML = S.map(s => `<span><i style="background:var(${s.c})"></i>${s.name}</span>`).join("");
+  const el = document.getElementById(id);
+  const W = 800, H = 320, L = 56, R = 56, T = 12, B = 34;
   const xs = i => L + i * (W - L - R) / (X.length - 1);
   const ys = v => T + (1 - v / yMax) * (H - T - B);
   const fmt = v => (v / 1000) + "k";
-  let g = "";
-  for (const t of [0, 10000, 20000, 30000, 40000]) g += `<line x1="${L}" x2="${W - R}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--rule)"/><text x="${L - 10}" y="${ys(t) + 4}" text-anchor="end">${fmt(t)}</text>`;
-  X.forEach((x, i) => g += `<text x="${xs(i)}" y="${H - 10}" text-anchor="middle">${x}</text>`);
+  let h = "";
+  for (const t of ticks) h += `<line x1="${L}" x2="${W - R}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--rule)"/><text x="${L - 10}" y="${ys(t) + 4}" text-anchor="end">${fmt(t)}</text>`;
+  X.forEach((x, i) => h += `<text x="${xs(i)}" y="${H - 10}" text-anchor="middle">${x}</text>`);
   const labs = [];
   for (const s of S) {
     const pts = s.v.map((v, i) => v == null ? null : [xs(i), ys(v)]).filter(Boolean);
-    g += `<polyline fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(",")).join(" ")}"/>`;
-    for (const p of pts) g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(${s.c})" stroke="var(--surface)" stroke-width="2"/>`;
+    h += `<polyline fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(",")).join(" ")}"/>`;
+    for (const p of pts) h += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(${s.c})" stroke="var(--surface)" stroke-width="2"/>`;
     const last = pts[pts.length - 1];
     labs.push({ x: last[0] + 10, y: last[1] + 4, t: s.name });
   }
@@ -352,11 +434,11 @@ document.getElementById("leg").innerHTML = S.map(s => `<span><i style="backgroun
     const col = labs.filter(l => l.x === x).sort((a, b) => a.y - b.y);
     for (let i = 1; i < col.length; i++) col[i].y = Math.max(col[i].y, col[i - 1].y + 14);
   }
-  for (const l of labs) g += `<text class="lab" x="${l.x}" y="${l.y}">${l.t}</text>`;
-  g += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>`;
+  for (const l of labs) h += `<text class="lab" x="${l.x}" y="${l.y}">${l.t}</text>`;
+  h += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>`;
   const w = (W - L - R) / (X.length - 1);
-  X.forEach((_, i) => g += `<rect data-i="${i}" x="${xs(i) - w / 2}" y="${T}" width="${w}" height="${H - T - B}" fill="transparent"/>`);
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Training speed per GPU for each model on 1, 2, 4 and 8 nodes">${g}</svg><div class="tip"></div>`;
+  X.forEach((_, i) => h += `<rect data-i="${i}" x="${xs(i) - w / 2}" y="${T}" width="${w}" height="${H - T - B}" fill="transparent"/>`);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${h}</svg><div class="tip"></div>`;
   const tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
   el.querySelectorAll("rect[data-i]").forEach(r => {
     r.addEventListener("mouseenter", () => {
@@ -368,7 +450,9 @@ document.getElementById("leg").innerHTML = S.map(s => `<span><i style="backgroun
     });
     r.addEventListener("mouseleave", () => { tip.style.opacity = 0; xh.setAttribute("opacity", 0); });
   });
-})();
+}
+chart("c1", "leg", "baseline", ["dense", "g1", "g2", "g4", "g8", "g16"], 45000, [0, 10000, 20000, 30000, 40000], "Baseline training speed per GPU for each model on 1, 2, 4 and 8 nodes");
+chart("c2", "leg2", "grouped_gemm", ["g1", "g2", "g4", "g8", "g16"], 30000, [0, 10000, 20000, 30000], "Training speed per GPU with grouped GEMM for each model on 1, 2, 4 and 8 nodes");
 </script>
 </body>
 </html>

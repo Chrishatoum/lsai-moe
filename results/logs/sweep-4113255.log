@@ -1,0 +1,9 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[baseline] concs=[512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+17:02:30 start baseline: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching --max-num-seqs 512
+17:04:42 server up=1 after 132s
+17:04:42 baseline conc=512 rep=1 -> results/logs/serve-4113255_0.out
+17:06:27 baseline conc=512 rep=2 -> results/logs/serve-4113255_1.out
+17:07:37 done, 2 result files

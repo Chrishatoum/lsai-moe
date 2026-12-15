@@ -8,7 +8,9 @@ from bench.serve.latency.report import metric
 
 def check(job, model, repeats):
     for index in range(repeats):
-        path = Path("results/logs") / f"serve-{job}_{index}.out"
+        path = Path("results/logs") / f"serve-{job}_cudagraph+spec_c512_r{index + 1}.out"
+        if not path.exists():  # Older sweeps numbered files in execution order.
+            path = Path("results/logs") / f"serve-{job}_{index}.out"
         text = path.read_text(errors="replace")
         meta = header(text) or {}
         expected = {"model": model, "lever": "cudagraph,spec", "conc": "512", "rep": str(index + 1)}

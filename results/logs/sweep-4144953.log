@@ -1,0 +1,38 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,dp cudagraph,dp,ep] concs=[128 256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+04:28:43 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+04:30:35 server up=1 after 112s
+04:30:36 cudagraph conc=128 rep=1 -> results/logs/serve-4144953_cudagraph_c128_r1.out
+04:31:08 cudagraph conc=128 rep=2 -> results/logs/serve-4144953_cudagraph_c128_r2.out
+04:31:35 cudagraph conc=128 rep=3 -> results/logs/serve-4144953_cudagraph_c128_r3.out
+04:32:00 cudagraph conc=256 rep=1 -> results/logs/serve-4144953_cudagraph_c256_r1.out
+04:32:40 cudagraph conc=256 rep=2 -> results/logs/serve-4144953_cudagraph_c256_r2.out
+04:33:13 cudagraph conc=256 rep=3 -> results/logs/serve-4144953_cudagraph_c256_r3.out
+04:33:44 cudagraph conc=512 rep=1 -> results/logs/serve-4144953_cudagraph_c512_r1.out
+04:34:41 cudagraph conc=512 rep=2 -> results/logs/serve-4144953_cudagraph_c512_r2.out
+04:35:25 cudagraph conc=512 rep=3 -> results/logs/serve-4144953_cudagraph_c512_r3.out
+04:36:10 start cudagraph,dp:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+04:38:16 server up=1 after 126s
+04:38:16 cudagraph,dp conc=128 rep=1 -> results/logs/serve-4144953_cudagraph+dp_c128_r1.out
+04:38:50 cudagraph,dp conc=128 rep=2 -> results/logs/serve-4144953_cudagraph+dp_c128_r2.out
+04:39:17 cudagraph,dp conc=128 rep=3 -> results/logs/serve-4144953_cudagraph+dp_c128_r3.out
+04:39:44 cudagraph,dp conc=256 rep=1 -> results/logs/serve-4144953_cudagraph+dp_c256_r1.out
+04:40:23 cudagraph,dp conc=256 rep=2 -> results/logs/serve-4144953_cudagraph+dp_c256_r2.out
+04:40:54 cudagraph,dp conc=256 rep=3 -> results/logs/serve-4144953_cudagraph+dp_c256_r3.out
+04:41:26 cudagraph,dp conc=512 rep=1 -> results/logs/serve-4144953_cudagraph+dp_c512_r1.out
+04:42:20 cudagraph,dp conc=512 rep=2 -> results/logs/serve-4144953_cudagraph+dp_c512_r2.out
+04:43:01 cudagraph,dp conc=512 rep=3 -> results/logs/serve-4144953_cudagraph+dp_c512_r3.out
+04:43:46 start cudagraph,dp,ep:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --enable-expert-parallel --tensor-parallel-size 1 --data-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+04:45:41 server up=1 after 115s
+04:45:42 cudagraph,dp,ep conc=128 rep=1 -> results/logs/serve-4144953_cudagraph+dp+ep_c128_r1.out
+04:46:16 cudagraph,dp,ep conc=128 rep=2 -> results/logs/serve-4144953_cudagraph+dp+ep_c128_r2.out
+04:46:43 cudagraph,dp,ep conc=128 rep=3 -> results/logs/serve-4144953_cudagraph+dp+ep_c128_r3.out
+04:47:11 cudagraph,dp,ep conc=256 rep=1 -> results/logs/serve-4144953_cudagraph+dp+ep_c256_r1.out
+04:47:52 cudagraph,dp,ep conc=256 rep=2 -> results/logs/serve-4144953_cudagraph+dp+ep_c256_r2.out
+04:48:25 cudagraph,dp,ep conc=256 rep=3 -> results/logs/serve-4144953_cudagraph+dp+ep_c256_r3.out
+04:48:57 cudagraph,dp,ep conc=512 rep=1 -> results/logs/serve-4144953_cudagraph+dp+ep_c512_r1.out
+04:49:52 cudagraph,dp,ep conc=512 rep=2 -> results/logs/serve-4144953_cudagraph+dp+ep_c512_r2.out
+04:50:35 cudagraph,dp,ep conc=512 rep=3 -> results/logs/serve-4144953_cudagraph+dp+ep_c512_r3.out
+04:51:22 done, 27 points run

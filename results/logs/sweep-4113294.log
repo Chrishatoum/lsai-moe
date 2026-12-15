@@ -1,0 +1,14 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,fp8kv cudagraph,chunk32768] concs=[8] waves=2 reps=1 in=16384 out=64 data=text tag=SMOKE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-16384.jsonl: 47 prompts of 16384 tokens
+12:36:10 start cudagraph: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 16576 --port 8000 --no-enable-prefix-caching
+12:39:31 server up=1 after 201s
+12:39:31 cudagraph conc=8 rep=1 -> results/logs/serve-4113294_0.out
+12:39:53 start cudagraph,fp8kv: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 16576 --port 8000 --kv-cache-dtype fp8 --no-enable-prefix-caching
+12:43:14 server up=1 after 201s
+12:43:14 cudagraph,fp8kv conc=8 rep=1 -> results/logs/serve-4113294_1.out
+12:43:34 start cudagraph,chunk32768: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 16576 --port 8000 --max-num-batched-tokens 32768 --no-enable-prefix-caching
+12:46:40 server up=1 after 186s
+12:46:40 cudagraph,chunk32768 conc=8 rep=1 -> results/logs/serve-4113294_2.out
+12:47:02 done, 3 result files

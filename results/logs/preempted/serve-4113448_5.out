@@ -1,0 +1,5 @@
+BENCH kind=serve model=mistralai/Mixtral-8x7B-v0.1 lever=cudagraph,fp8kv gpus=4 in=16384 out=512 n=64 rate=inf conc=32 rep=2 data=text ckpt=mistralai/Mixtral-8x7B-v0.1
+W1208 15:09:34.689000 114006 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:09:34.690000 114006 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:09:34.690000 114006 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

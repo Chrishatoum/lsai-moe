@@ -1,0 +1,29 @@
+sweep model=Qwen/Qwen3-30B-A3B levers=[cudagraph cudagraph,moecfgh200 cudagraph,fp8kv,moecfgh200] concs=[256 512] waves=2 reps=3 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+17:45:23 start cudagraph:  vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+17:47:54 server up=1 after 151s
+17:47:55 cudagraph conc=256 rep=1 -> results/logs/serve-4143611_cudagraph_c256_r1.out
+17:48:38 cudagraph conc=256 rep=2 -> results/logs/serve-4143611_cudagraph_c256_r2.out
+17:49:10 cudagraph conc=256 rep=3 -> results/logs/serve-4143611_cudagraph_c256_r3.out
+17:49:42 cudagraph conc=512 rep=1 -> results/logs/serve-4143611_cudagraph_c512_r1.out
+17:50:44 cudagraph conc=512 rep=2 -> results/logs/serve-4143611_cudagraph_c512_r2.out
+17:51:30 cudagraph conc=512 rep=3 -> results/logs/serve-4143611_cudagraph_c512_r3.out
+17:52:16 start cudagraph,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+17:54:07 server up=1 after 111s
+17:54:07 cudagraph,moecfgh200 conc=256 rep=1 -> results/logs/serve-4143611_cudagraph+moecfgh200_c256_r1.out
+17:54:54 cudagraph,moecfgh200 conc=256 rep=2 -> results/logs/serve-4143611_cudagraph+moecfgh200_c256_r2.out
+17:55:28 cudagraph,moecfgh200 conc=256 rep=3 -> results/logs/serve-4143611_cudagraph+moecfgh200_c256_r3.out
+17:56:01 cudagraph,moecfgh200 conc=512 rep=1 -> results/logs/serve-4143611_cudagraph+moecfgh200_c512_r1.out
+17:56:59 cudagraph,moecfgh200 conc=512 rep=2 -> results/logs/serve-4143611_cudagraph+moecfgh200_c512_r2.out
+17:57:46 cudagraph,moecfgh200 conc=512 rep=3 -> results/logs/serve-4143611_cudagraph+moecfgh200_c512_r3.out
+17:58:33 start cudagraph,fp8kv,moecfgh200: VLLM_TUNED_CONFIG_FOLDER=/users/course_00674/a16/results/moe_configs/h200 vllm serve Qwen/Qwen3-30B-A3B --max-model-len 1664 --port 8000 --kv-cache-dtype fp8 --tensor-parallel-size 4 --no-enable-prefix-caching --max-num-seqs 512
+18:00:24 server up=1 after 111s
+18:00:24 cudagraph,fp8kv,moecfgh200 conc=256 rep=1 -> results/logs/serve-4143611_cudagraph+fp8kv+moecfgh200_c256_r1.out
+18:01:12 cudagraph,fp8kv,moecfgh200 conc=256 rep=2 -> results/logs/serve-4143611_cudagraph+fp8kv+moecfgh200_c256_r2.out
+18:01:45 cudagraph,fp8kv,moecfgh200 conc=256 rep=3 -> results/logs/serve-4143611_cudagraph+fp8kv+moecfgh200_c256_r3.out
+18:02:16 cudagraph,fp8kv,moecfgh200 conc=512 rep=1 -> results/logs/serve-4143611_cudagraph+fp8kv+moecfgh200_c512_r1.out
+18:03:16 cudagraph,fp8kv,moecfgh200 conc=512 rep=2 -> results/logs/serve-4143611_cudagraph+fp8kv+moecfgh200_c512_r2.out
+18:04:05 cudagraph,fp8kv,moecfgh200 conc=512 rep=3 -> results/logs/serve-4143611_cudagraph+fp8kv+moecfgh200_c512_r3.out
+18:04:53 done, 18 points run

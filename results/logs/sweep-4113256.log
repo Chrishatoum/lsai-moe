@@ -1,0 +1,8 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[baseline] concs=[512] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+17:07:55 start baseline: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --enforce-eager --no-enable-prefix-caching --max-num-seqs 512
+17:11:02 server up=1 after 187s
+17:11:02 baseline conc=512 rep=1 -> results/logs/serve-4113256_0.out
+17:12:50 baseline conc=512 rep=2 -> results/logs/serve-4113256_1.out
+17:14:02 done, 2 result files

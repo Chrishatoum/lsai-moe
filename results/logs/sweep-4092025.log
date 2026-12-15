@@ -1,0 +1,18 @@
+sweep model=mistralai/Mixtral-8x7B-v0.1 levers=[cudagraph] concs=[32 64 128 256 512 1024] waves=2 reps=2 in=1024 out=512 data=text tag=BENCH
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/iopsstor/scratch/cscs/course_00674/data/war_and_peace-Mixtral-8x7B-v0.1-1024.jsonl: 838 prompts of 1024 tokens
+05:55:26 start cudagraph: vllm serve mistralai/Mixtral-8x7B-v0.1 --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --no-enable-prefix-caching --max-num-seqs 1024
+05:57:22 server up=1 after 116s
+05:57:22 cudagraph conc=32 rep=1 -> results/logs/serve-4092025_0.out
+05:57:53 cudagraph conc=32 rep=2 -> results/logs/serve-4092025_1.out
+05:58:17 cudagraph conc=64 rep=1 -> results/logs/serve-4092025_2.out
+05:58:51 cudagraph conc=64 rep=2 -> results/logs/serve-4092025_3.out
+05:59:17 cudagraph conc=128 rep=1 -> results/logs/serve-4092025_4.out
+05:59:59 cudagraph conc=128 rep=2 -> results/logs/serve-4092025_5.out
+06:00:30 cudagraph conc=256 rep=1 -> results/logs/serve-4092025_6.out
+06:01:26 cudagraph conc=256 rep=2 -> results/logs/serve-4092025_7.out
+06:02:07 cudagraph conc=512 rep=1 -> results/logs/serve-4092025_8.out
+06:03:31 cudagraph conc=512 rep=2 -> results/logs/serve-4092025_9.out
+06:04:32 cudagraph conc=1024 rep=1 -> results/logs/serve-4092025_10.out
+06:07:04 cudagraph conc=1024 rep=2 -> results/logs/serve-4092025_11.out
+06:08:53 done, 12 result files

@@ -1,0 +1,17 @@
+23:33:18 tune shapes=[8,3584,4096,2] out=/iopsstor/scratch/cscs/course_00674/moe_tune/smoke smoke=1
+W1209 23:33:32.604000 119702 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 23:33:32.604000 119702 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 23:33:32.604000 119702 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1209 23:33:32.633000 119705 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 23:33:32.633000 119704 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 23:33:32.633000 119703 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 23:33:32.633000 119705 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 23:33:32.633000 119704 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 23:33:32.633000 119705 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1209 23:33:32.633000 119703 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 23:33:32.633000 119704 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1209 23:33:32.633000 119703 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+E=8,N=3584: 16 settings timed, 0 failed
+  M=64       246.8 us  {'BLOCK_SIZE_M': 16, 'BLOCK_SIZE_N': 32, 'BLOCK_SIZE_K': 64, 'GROUP_SIZE_M': 16, 'num_warps': 4, 'num_stages': 5}
+  M=256      674.0 us  {'BLOCK_SIZE_M': 16, 'BLOCK_SIZE_N': 32, 'BLOCK_SIZE_K': 64, 'GROUP_SIZE_M': 1, 'num_warps': 4, 'num_stages': 3}
+23:33:58 8,3584,4096,2 done
