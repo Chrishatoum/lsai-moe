@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00689/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+17:45:19 start cudagraph,spec: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --speculative-config {"method": "eagle3", "model": "RedHatAI/Qwen3-30B-A3B-speculator.eagle3", "num_speculative_tokens": 5} --no-enable-prefix-caching
+17:47:09 server up=1 after 110s
+17:47:09 cudagraph,spec conc=512 rep=1 -> results/logs/serve-spec-retry512-4142562-a0_0.out
+17:48:27 done, 1 result files
+Verified: results/logs/serve-spec-retry512-4142562-a0_0.out

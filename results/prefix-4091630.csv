@@ -1,0 +1,5 @@
+point,rep,gpus,workload,cache,kind,model,lever,rate,n,mode,batch,attempt,in,out,status,out_tok_s_gpu,failed_reqs,p50_ttft_ms,p90_ttft_ms,p99_ttft_ms,p50_tpot_ms,p90_tpot_ms,p99_tpot_ms,p50_itl_ms,p90_itl_ms,p99_itl_ms,completed
+0,1,4,distinct,0,serve,Qwen/Qwen3-30B-A3B,cudagraph,inf,16,smoke,4091630,0,1024,32,ok,239,0.0,113.23,135.03,135.57,4.65,5.52,6.58,4.66,4.87,5.76,16.0
+1,1,4,distinct,1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",inf,16,smoke,4091630,0,1024,32,ok,241,0.0,111.3,131.67,132.02,4.67,5.56,6.48,4.68,4.83,5.77,16.0
+2,1,4,shared,0,serve,Qwen/Qwen3-30B-A3B,cudagraph,inf,16,smoke,4091630,0,1024,32,ok,242,0.0,110.13,131.57,131.92,4.65,5.52,6.52,4.64,4.86,5.84,16.0
+3,1,4,shared,1,serve,Qwen/Qwen3-30B-A3B,"cudagraph,prefix",inf,16,smoke,4091630,0,1024,32,ok,231,0.0,103.4,147.52,162.65,4.82,6.97,8.67,4.57,4.71,63.82,16.0

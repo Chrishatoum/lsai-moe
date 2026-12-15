@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+/iopsstor/scratch/cscs/course_00689/data/war_and_peace-Qwen3-30B-A3B-1024.jsonl: 758 prompts of 1024 tokens
+20:15:39 start cudagraph,spec: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --speculative-config {"method": "eagle3", "model": "RedHatAI/Qwen3-30B-A3B-speculator.eagle3", "num_speculative_tokens": 5} --no-enable-prefix-caching
+20:19:51 server up=1 after 252s
+20:19:51 cudagraph,spec conc=8 rep=1 -> results/logs/serve-spec-4138452-a0_0.out
+20:20:25 cudagraph,spec conc=8 rep=2 -> results/logs/serve-spec-4138452-a0_1.out
+20:20:42 cudagraph,spec conc=32 rep=1 -> results/logs/serve-spec-4138452-a0_2.out
+20:21:07 cudagraph,spec conc=32 rep=2 -> results/logs/serve-spec-4138452-a0_3.out
+20:21:27 cudagraph,spec conc=128 rep=1 -> results/logs/serve-spec-4138452-a0_4.out
+20:22:21 cudagraph,spec conc=128 rep=2 -> results/logs/serve-spec-4138452-a0_5.out
+20:22:59 cudagraph,spec conc=256 rep=1 -> results/logs/serve-spec-4138452-a0_6.out
+20:24:00 cudagraph,spec conc=256 rep=2 -> results/logs/serve-spec-4138452-a0_7.out
+20:24:44 cudagraph,spec conc=512 rep=1 -> results/logs/serve-spec-4138452-a0_8.out
+20:26:06 cudagraph,spec conc=512 rep=2 -> results/logs/serve-spec-4138452-a0_9.out
+20:27:01 start cudagraph: vllm serve Qwen/Qwen3-30B-A3B --tensor-parallel-size 4 --max-model-len 1664 --port 8000 --max-num-seqs 512 --no-enable-prefix-caching
+20:28:37 server up=1 after 96s
+20:28:37 cudagraph conc=8 rep=1 -> results/logs/serve-spec-4138452-a0_10.out
+20:28:58 cudagraph conc=8 rep=2 -> results/logs/serve-spec-4138452-a0_11.out
+20:29:16 cudagraph conc=32 rep=1 -> results/logs/serve-spec-4138452-a0_12.out
+20:29:40 cudagraph conc=32 rep=2 -> results/logs/serve-spec-4138452-a0_13.out
+20:30:00 cudagraph conc=128 rep=1 -> results/logs/serve-spec-4138452-a0_14.out
+20:30:30 cudagraph conc=128 rep=2 -> results/logs/serve-spec-4138452-a0_15.out
+20:30:55 cudagraph conc=256 rep=1 -> results/logs/serve-spec-4138452-a0_16.out
+20:31:33 cudagraph conc=256 rep=2 -> results/logs/serve-spec-4138452-a0_17.out
+20:32:05 cudagraph conc=512 rep=1 -> results/logs/serve-spec-4138452-a0_18.out
+20:33:03 cudagraph conc=512 rep=2 -> results/logs/serve-spec-4138452-a0_19.out
+20:33:51 done, 20 result files
+8 concurrent: 1.274x baseline throughput
+32 concurrent: 1.081x baseline throughput
+128 concurrent: 0.441x baseline throughput
+256 concurrent: 0.538x baseline throughput

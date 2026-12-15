@@ -1,0 +1,15 @@
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 17 files:   6%|▌         | 1/17 [00:00<00:02,  5.35it/s]Fetching 17 files:  41%|████      | 7/17 [00:00<00:00, 21.15it/s]Fetching 17 files:  59%|█████▉    | 10/17 [00:04<00:03,  1.97it/s]Fetching 17 files:  71%|███████   | 12/17 [00:13<00:08,  1.71s/it]Fetching 17 files:  76%|███████▋  | 13/17 [00:14<00:05,  1.47s/it]Fetching 17 files:  88%|████████▊ | 15/17 [00:14<00:02,  1.03s/it]Fetching 17 files:  94%|█████████▍| 16/17 [00:14<00:00,  1.13it/s]Fetching 17 files: 100%|██████████| 17/17 [00:14<00:00,  1.27it/s]Fetching 17 files: 100%|██████████| 17/17 [00:14<00:00,  1.14it/s]
+Staging /iopsstor/scratch/cscs/course_00689/hf/hub/models--Qwen--Qwen3-30B-A3B-FP8/snapshots/d206ba732169f29bb77fbf80fc2c4b81d4d30782
+fp8-tp1-4172905-a0-bf16 repeat 1
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+fp8-tp1-4172905-a0-fp8 repeat 1
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+fp8-tp1-4172905-a0-fp8 repeat 2
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+fp8-tp1-4172905-a0-bf16 repeat 2
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+results/fp8-tp1-4172905-a0.csv
+TP1 bf16: 5516.81 output tok/s/copy, 5516.81 tok/s/GPU
+TP1 fp8: 8129.90 output tok/s/copy, 8129.90 tok/s/GPU
+Mean paired FP8/BF16 throughput ratio: 1.474

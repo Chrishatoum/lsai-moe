@@ -24,26 +24,49 @@ BPATH=$PYTHONPATH
 DSET=(--dataset-name random --random-input-len $IN --random-output-len $OUT)
 if [ $DATA = text ] && [ $RANK = 0 ]; then  # prompts only on the node that benchmarks
   PROMPTS=${TEXT%.txt}-${SMODEL##*/}-$IN.jsonl
+  [ -z "${PROMPT_DIR:-}" ] || PROMPTS="$PROMPT_DIR/${PROMPTS##*/}"
   python3 bench/serve/prompts.py $TEXT "$SMODEL" $IN $PROMPTS || exit 1
   # the custom dataset loader needs pandas, which the container lacks
-  LIB=${TEXT%/*}/pylib
+  LIB=${BENCH_LIB:-${TEXT%/*}/pylib}
   [ -d $LIB/pandas ] || python3 -m pip install -q --no-deps --target $LIB "pandas<3" python-dateutil pytz tzdata six
   BPATH=$LIB${PYTHONPATH:+:$PYTHONPATH}
   PYTHONPATH=$BPATH python3 -c "import pandas; pandas.read_json('$PROMPTS', lines=True)['prompt']" || exit 1
   DSET=(--dataset-name custom --dataset-path $PROMPTS --custom-output-len $OUT --skip-chat-template)
 fi
 
+CLIENT_FLAGS=()
+CLIENT=(vllm)
+if [ -n "${GRAPH_TRACE:-}" ]; then
+  CLIENT=(python3 -m bench.serve.spec.graph_client)
+fi
+if [ -n "${SPEC_HEAD:-}" ]; then
+  CLIENT_FLAGS+=(--temperature 0)
+fi
+
 BAL=(--enable-eplb --eplb-config.log_balancedness true --eplb-config.log_balancedness_interval 50)
 MAXC=$(echo $CONCS | tr ' ' '\n' | sort -n | tail -1)
+
+# Both EAGLE-3 arms need the same sequence limit even at low concurrency.
+if [ -n "${SPEC_HEAD:-}" ] && [ "$MAXC" -lt 512 ]; then MAXC=512; fi
+FIRST_REP=${FIRST_REP:-1}
+REPEATS=$(seq "$FIRST_REP" "$((FIRST_REP + REPS - 1))")
 
 for LEVER in $LEVERS; do
   FLAGS=(--max-model-len $((IN + OUT + 128)) --port $PORT)
   EAGER=1; PREFIX=0; CKPT=${GPATH:-$SMODEL}; TP=$GPUS; DP=1; SENV=(); PATCHES=; MOECFG=; NG=$((GPUS * NODES))
   [ -n "$GPATH" ] && FLAGS+=(--load-format dummy)  # g1..g16 granularity models: random weights
+  [ -z "${GRAPH_TRACE:-}" ] || FLAGS+=(--worker-cls bench.serve.spec.graph_worker.GraphWorker)
+  if [ -n "${SPEC_HEAD:-}" ] && [ -n "${SPEC_GPU_MEMORY:-}" ]; then
+    FLAGS+=(--gpu-memory-utilization "$SPEC_GPU_MEMORY")
+  fi
   for l in ${LEVER//,/ }; do
     case $l in
       baseline) ;;
       cudagraph) EAGER=0 ;;
+      spec|spec2)
+        drafts=${l#spec}
+        spec_json=$(python3 -c 'import json,sys; print(json.dumps(dict(method="eagle3", model=sys.argv[1], num_speculative_tokens=int(sys.argv[2]))))' "${SPEC_HEAD:?missing EAGLE-3 head}" "${drafts:-5}") || exit 1
+        FLAGS+=(--speculative-config "$spec_json") ;;
       ep) FLAGS+=(--enable-expert-parallel) ;;
       fp8kv) FLAGS+=(--kv-cache-dtype fp8) ;;
       prefix) PREFIX=1 ;;
@@ -73,7 +96,7 @@ for LEVER in $LEVERS; do
   [ $MAXC -gt 256 ] && FLAGS+=(--max-num-seqs $MAXC)
   [ -n "$PATCHES" ] && SENV+=(PYTHONPATH=$REPO/bench/serve/overlay${PYTHONPATH:+:$PYTHONPATH} MOE_PATCHES=${PATCHES#,})  # our vLLM plugin
   base=results/logs/serve-${JOB}_${LEVER//,/+}; todo=0
-  for C in $CONCS; do C=$((C * NG / (GPUS * NODES))); for R in $(seq $REPS); do done_ ${base}_c${C}_r$R.out || todo=1; done; done
+  for C in $CONCS; do C=$((C * NG / (GPUS * NODES))); for R in $REPEATS; do done_ ${base}_c${C}_r$R.out || todo=1; done; done
   [ $todo = 0 ] && { echo "$(date +%T) $LEVER already done"; continue; }
 
   slog=results/logs/vllm-server-${JOB}_${LEVER//,/+}.log
@@ -114,16 +137,16 @@ for LEVER in $LEVERS; do
     SMI=$!; FRESH=1
     for C in $CONCS; do
       C=$((C * NG / (GPUS * NODES)))  # same requests per GPU for the one-GPU control
-      for R in $(seq $REPS); do
+      for R in $REPEATS; do
         out=${base}_c${C}_r$R.out
         done_ $out && continue
         N=$((C * WAVES)); i=$((i + 1))
-        W=0; [ $R = 1 -o $FRESH = 1 ] && W=$C; FRESH=0  # warm up also on the first point after a requeue
+        W=0; [ "$R" = "$FIRST_REP" -o $FRESH = 1 ] && W=$C; FRESH=0  # warm up also on the first point after a requeue
         echo "$(date +%T) $LEVER conc=$C rep=$R -> $out"
         {
           header $C $N $R
-          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT vllm bench serve --model "$SMODEL" ${GPATH:+--tokenizer $GPATH} --port $PORT "${DSET[@]}" \
-            --num-prompts $N --request-rate inf \
+          PYTHONPATH=$BPATH timeout $BENCH_TIMEOUT "${CLIENT[@]}" bench serve --model "$SMODEL" ${GPATH:+--tokenizer $GPATH} --port $PORT "${DSET[@]}" \
+            "${CLIENT_FLAGS[@]}" --num-prompts $N --request-rate inf \
             --max-concurrency $C --num-warmups $W --seed $R \
             --percentile-metrics ttft,tpot,itl --metric-percentiles 50,90,99 --ignore-eos
           echo "bench exit $?"

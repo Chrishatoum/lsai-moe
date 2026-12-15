@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+results/latency-4105014-a0.csv
+Best measured throughput meeting both targets: 7799.6 output tok/s (1949.9 tok/s/GPU) at 16 offered req/s

@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/users/course_00689/a16-tp-ffca5a6/bench/serve/tp/run.py", line 19, in <module>
+    run_case(Path(temp), MODELS[name][0], "full", "distinct", False, tp, tp, job, attempt, stem)
+  File "/users/course_00689/a16-tp-ffca5a6/bench/serve/prefix/run.py", line 89, in run_case
+    wait_ready(server)
+  File "/users/course_00689/a16-tp-ffca5a6/bench/serve/prefix/run.py", line 61, in wait_ready
+    raise RuntimeError("Server failed readiness check; inspect server log")
+RuntimeError: Server failed readiness check; inspect server log
+srun: error: nid007495: task 0: Exited with exit code 1
+srun: Terminating StepId=4138087.0

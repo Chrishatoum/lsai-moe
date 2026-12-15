@@ -27,16 +27,17 @@ def serve(h, text):
             r["p%d_%s_ms" % (p, m.lower())] = grab(r"P%d %s \(ms\)" % (p, m))
     return r
 
-rows = {"train": [], "serve": []}
-for f in sorted(glob.glob("results/logs/*-*.out")):
-    text = Path(f).read_text(errors="ignore")
-    h = header(text)
-    if h:
-        rows[h["kind"]].append(dict(job=Path(f).stem, **(train if h["kind"] == "train" else serve)(h, text)))
+if __name__ == "__main__":
+    rows = {"train": [], "serve": []}
+    for f in sorted(glob.glob("results/logs/*-*.out")):
+        text = Path(f).read_text(errors="ignore")
+        h = header(text)
+        if h:
+            rows[h["kind"]].append(dict(job=Path(f).stem, **(train if h["kind"] == "train" else serve)(h, text)))
 
-for kind, rs in rows.items():
-    if rs:
-        keys = list(dict.fromkeys(k for r in rs for k in r))
-        with open("results/%s.csv" % kind, "w", newline="") as fh:
-            w = csv.DictWriter(fh, keys); w.writeheader(); w.writerows(rs)
-        print("results/%s.csv: %d runs" % (kind, len(rs)))
+    for kind, rs in rows.items():
+        if rs:
+            keys = list(dict.fromkeys(k for r in rs for k in r))
+            with open("results/%s.csv" % kind, "w", newline="") as fh:
+                w = csv.DictWriter(fh, keys); w.writeheader(); w.writerows(rs)
+            print("results/%s.csv: %d runs" % (kind, len(rs)))

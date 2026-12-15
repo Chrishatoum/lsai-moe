@@ -1,0 +1,13 @@
+model,tp,rep,source,status,tok_s_copy,tok_s_gpu,p99_ttft_ms,p99_tpot_ms
+Qwen/Qwen3-30B-A3B,1,1,tp-4106640-a0-qwen-1-r1.out,ok,5493.01,5493.01,10901.6,58.1
+Qwen/Qwen3-30B-A3B,1,2,tp-4106640-a0-qwen-1-r2.out,ok,5529.01,5529.01,10648.73,57.07
+Qwen/Qwen3-30B-A3B,2,1,tp-4106640-a0-qwen-2-r1.out,ok,10448.14,5224.07,4120.93,23.54
+Qwen/Qwen3-30B-A3B,2,2,tp-4106640-a0-qwen-2-r2.out,ok,10416.42,5208.21,4188.64,23.48
+Qwen/Qwen3-30B-A3B,4,1,prefix-4091735_0-a0-r1.out,ok,15558.07,3889.5175,2849.9,15.4
+Qwen/Qwen3-30B-A3B,4,2,prefix-4091735_0-a0-r2.out,ok,15663.04,3915.76,2692.22,15.45
+mistralai/Mixtral-8x7B-v0.1,1,1,tp-4106640-a0-mixtral-1-r1.out,incomplete,,,,
+mistralai/Mixtral-8x7B-v0.1,1,2,tp-4106640-a0-mixtral-1-r2.out,incomplete,,,,
+mistralai/Mixtral-8x7B-v0.1,2,1,tp-4106640-a0-mixtral-2-r1.out,ok,5339.29,2669.645,10249.65,46.15
+mistralai/Mixtral-8x7B-v0.1,2,2,tp-4106640-a0-mixtral-2-r2.out,ok,5160.12,2580.06,12084.21,46.79
+mistralai/Mixtral-8x7B-v0.1,4,1,prefix-4091842_0-a0-r1.out,ok,9133.74,2283.435,5681.88,27.97
+mistralai/Mixtral-8x7B-v0.1,4,2,prefix-4091842_0-a0-r2.out,ok,9525.78,2381.445,5625.37,25.93

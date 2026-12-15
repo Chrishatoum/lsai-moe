@@ -1,0 +1,5 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-08T18:07:36.848] error: *** STEP 4106640.3 ON nid006096 CANCELLED AT 2026-12-08T18:07:36 DUE to SIGNAL Terminated ***
+srun: error: nid006096: task 0: Terminated
+srun: Terminating StepId=4106640.3
+srun: Force Terminated StepId=4106640.3

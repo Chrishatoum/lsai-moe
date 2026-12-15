@@ -1,0 +1,26 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+routing-4180021-a0-tp4 ready
+Starting routing-4180021-a0-tp4-uniform
+{'seed': 1, 'policy': 'tp4', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 5035.68, 'hit_pct': 63.867, 'full_prefix_pct': 85.156, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.0, 'p99_queue_ms': 582.383, 'p50_ttft_ms': 217.252, 'p99_ttft_ms': 728.726, 'p50_tpot_ms': 12.143, 'p99_tpot_ms': 12.568}
+Starting routing-4180021-a0-tp4-hot
+{'seed': 1, 'policy': 'tp4', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 5138.6, 'hit_pct': 62.061, 'full_prefix_pct': 82.747, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.0, 'p99_queue_ms': 698.835, 'p50_ttft_ms': 214.119, 'p99_ttft_ms': 856.268, 'p50_tpot_ms': 11.896, 'p99_tpot_ms': 12.221}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+routing-4180021-a0-replicas ready
+Starting routing-4180021-a0-roundrobin-uniform
+{'seed': 1, 'policy': 'roundrobin', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3707.47, 'hit_pct': 22.856, 'full_prefix_pct': 30.469, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.024, 'p99_queue_ms': 607.142, 'p50_ttft_ms': 83.913, 'p99_ttft_ms': 895.176, 'p50_tpot_ms': 16.683, 'p99_tpot_ms': 18.657}
+Starting routing-4180021-a0-least-uniform
+{'seed': 1, 'policy': 'least', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3796.43, 'hit_pct': 24.077, 'full_prefix_pct': 32.096, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.01, 'p99_queue_ms': 603.502, 'p50_ttft_ms': 288.079, 'p99_ttft_ms': 872.429, 'p50_tpot_ms': 15.944, 'p99_tpot_ms': 16.687}
+Starting routing-4180021-a0-hash-uniform
+{'seed': 1, 'policy': 'hash', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3564.5, 'hit_pct': 64.209, 'full_prefix_pct': 85.612, 'max_count_over_mean': 1.052, 'max_inflight_over_mean': 1.081, 'p99_queue_ms': 156.517, 'p50_ttft_ms': 54.202, 'p99_ttft_ms': 457.378, 'p50_tpot_ms': 17.511, 'p99_tpot_ms': 19.074}
+Starting routing-4180021-a0-bounded-uniform
+{'seed': 1, 'policy': 'bounded', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3515.28, 'hit_pct': 34.781, 'full_prefix_pct': 46.354, 'max_count_over_mean': 1.039, 'max_inflight_over_mean': 1.033, 'p99_queue_ms': 365.278, 'p50_ttft_ms': 253.069, 'p99_ttft_ms': 716.658, 'p50_tpot_ms': 17.624, 'p99_tpot_ms': 18.718}
+Starting routing-4180021-a0-roundrobin-hot
+{'seed': 1, 'policy': 'roundrobin', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3836.83, 'hit_pct': 38.086, 'full_prefix_pct': 50.781, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.031, 'p99_queue_ms': 458.888, 'p50_ttft_ms': 73.99, 'p99_ttft_ms': 803.497, 'p50_tpot_ms': 16.159, 'p99_tpot_ms': 17.57}
+Starting routing-4180021-a0-least-hot
+{'seed': 1, 'policy': 'least', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3932.26, 'hit_pct': 36.963, 'full_prefix_pct': 49.284, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.008, 'p99_queue_ms': 456.33, 'p50_ttft_ms': 260.681, 'p99_ttft_ms': 764.427, 'p50_tpot_ms': 15.44, 'p99_tpot_ms': 16.336}
+Starting routing-4180021-a0-hash-hot
+{'seed': 1, 'policy': 'hash', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3123.07, 'hit_pct': 62.793, 'full_prefix_pct': 83.724, 'max_count_over_mean': 2.057, 'max_inflight_over_mean': 2.57, 'p99_queue_ms': 613.261, 'p50_ttft_ms': 63.706, 'p99_ttft_ms': 930.339, 'p50_tpot_ms': 18.737, 'p99_tpot_ms': 24.942}
+Starting routing-4180021-a0-bounded-hot
+{'seed': 1, 'policy': 'bounded', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3621.27, 'hit_pct': 42.725, 'full_prefix_pct': 56.966, 'max_count_over_mean': 1.044, 'max_inflight_over_mean': 1.04, 'p99_queue_ms': 301.999, 'p50_ttft_ms': 240.942, 'p99_ttft_ms': 596.013, 'p50_tpot_ms': 17.197, 'p99_tpot_ms': 18.199}
