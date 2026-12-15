@@ -1065,6 +1065,33 @@ Completion rates include the time to drain the queue. Even at 2,048, the short-r
 
 [Seed 1 · 4172890](../results/mixed-4172890-a0.csv) and [seed 2 · 4180023](../results/mixed-4180023-a0.csv) each completed 9,600 measured requests. The first attempt at seed 2 (4172891) stopped when vLLM delivered several token IDs in one event. On retry we assigned those tokens their shared client arrival time and recorded each bundle. Of 1,219,200 token gaps in the retry, 261 (0.021%) fell within a bundle. Excluding those gaps changed any class’s p99 by at most 0.01 ms. Reprocessing seed 1 reproduced all 21 original rows.
 
+### FP8 weights at TP1 and TP2
+
+**FP8 improved throughput per GPU by 47.4% at TP1 and 8.2% at TP2.** One FP8 copy on a single GH200 generated 8,130 tokens/s. A second GPU raised the copy’s throughput to 11,343 tokens/s (+40%) and reduced p99 time per output token from 30.6 to 21.4 ms. For this workload TP1 made the most efficient use of each GPU, while TP2 served one busy copy faster.
+
+![FP8 improves throughput and reduces first-token latency most at TP1, where BF16 nearly fills the KV cache.](img/workload_fp8.svg)
+
+We compared the released `Qwen/Qwen3-30B-A3B-FP8` checkpoint with a fresh BF16 control on the same node at each TP size. The expert slices are 768 and 384 elements wide, so they fit six or three native 128-wide scale blocks. The [TP4 plugin experiment](#fp8-weights-under-tp4-through-our-plugin) needed smaller blocks for 192-wide slices. Here we used stock vLLM, CUDA graphs, the base tokenizer and default KV precision, with prefix caching and expert parallelism off.
+
+Each run used a fresh server, 256 warmups and 512 measured requests at concurrency 256, with 1,024 distinct-prefix input tokens and 512 output tokens. We reversed the precision order for the second seed. The table gives means of the two runs. The throughput gains above average the paired FP8/BF16 ratios.
+
+| GPUs | Weights | Tokens/s/copy | Tokens/s/GPU | Median TTFT (ms) | p99 TTFT (s) | Median TPOT (ms) | p99 TPOT (ms) |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | BF16 | 5,517 | 5,517 | 2,081 | 10.57 | 34.2 | 57.3 |
+| 1 | FP8 | 8,130 | **8,130** | 615 | 4.97 | 29.7 | 30.6 |
+| 2 | BF16 | 10,487 | 5,243 | 482 | 4.13 | 22.9 | 23.4 |
+| 2 | FP8 | **11,343** | 5,672 | 571 | 4.04 | 21.0 | 21.4 |
+
+The paired throughput gains were 47.2% and 47.5% at TP1, and 8.1% and 8.2% at TP2. At TP2 the median first-token wait **increased** from 482 to 571 ms even as p99 fell slightly. A throughput gain alone would miss that cost.
+
+#### Why was the gain larger at TP1?
+
+With 256 requests, up to 256 × (1,024 + 512) = 393,216 token positions could be live if all requests reached full length together. The [TP1 BF16 server](../results/logs/fp8-tp1-4172905-a0-bf16-r1.server) had space for 293,104 KV tokens. Both BF16 runs sampled at least 99.9% cache use. FP8 freed enough memory for [526,064](../results/logs/fp8-tp1-4172905-a0-fp8-r1.server) and [596,400](../results/logs/fp8-tp1-4172905-a0-fp8-r2.server) tokens, and sampled use peaked at 71.9% and 59.3%. The figure averages each run’s highest logged value across warmup and measurement.
+
+At TP2, even BF16 had room for 1,199,968 tokens and peaked at 28% usage. The larger TP1 gain is consistent with reduced cache pressure. Changing weight precision changes both memory availability and computation, so these measurements cannot isolate the two effects. A comparison with a fixed KV allocation would separate them more directly. The runs measure serving speed and latency only. They do not assess answer quality.
+
+[TP1 · 4172905](../results/fp8-tp1-4172905-a0.csv) · [TP2 · 4172906](../results/fp8-tp2-4172906-a0.csv) · [Benchmark and checks](../bench/serve/tp/fp8.py) · [Reproduction steps](../bench/README.md#qwen3-fp8-weights-per-copy)
+
 ## Measurement notes
 
 ### First repeats are slower
