@@ -1037,6 +1037,34 @@ The main comparison is the change in short-request p99 ITL from the all-short co
 
 [Mixed workload protocol and summary commands](../bench/README.md#mixed-prompt-lengths-and-streaming-interference) · [Streaming implementation](../bench/serve/traffic/mixed.py) · Jobs 4172890 and 4172891
 
+#### Streaming results
+
+**At 25% long prompts, 8,192 tokens per step gave the best balance of throughput and short-request latency.** It completed 11.80 of the offered 12 requests/s, close to 11.82 at 32,768, while reducing the short-request p99 token gap from 204 to 109 ms. The 2,048 budget kept gaps smaller once a response began, but users at the 99th percentile waited 27.27 seconds for the first token.
+
+![For short requests the 2,048 budget produces a long startup delay at 25% long prompts. The 32,768 budget produces the longest mid-response pauses.](img/workload_mixed.svg)
+
+The lines show the mean of the two seeds for short requests. Vertical bars span the two observations. The first panel pools token gaps within each run. The second takes the longest pause in each response and then the p99 across responses. The third uses a logarithmic scale.
+
+| Tokens/step | Short p99 gap at 0% long | 5% | 10% | 25% | Increase from 0% to 25% |
+|---:|---:|---:|---:|---:|---:|
+| 2,048 | 12.3 ms | 55.6 ms | 62.5 ms | 64.1 ms | +51.9 ms |
+| 8,192 | 12.2 ms | 50.2 ms | 95.2 ms | 109.5 ms | +97.2 ms |
+| 32,768 | 12.5 ms | 16.0 ms | 116.8 ms | 204.4 ms | +191.9 ms |
+
+At 5% long prompts, the largest budget gave a p99 gap of just 16 ms, yet the p99 of each response’s longest pause reached 229 ms. Rare interruptions can affect many responses while accounting for less than 1% of token gaps. The 10% result for this budget varied widely between seeds (51.5 and 182.1 ms). At 25% both measured about 204 ms.
+
+**At 25% long prompts**, the two larger budgets had similar first-token waits for both prompt lengths. Moving from 32,768 to 8,192 cut the short-request p99 longest pause by 59%. Long requests also benefited, with p99 token gaps falling from 356 to 112 ms.
+
+| Tokens/step | Completed/s | Short p99 TTFT | Long p99 TTFT | Short p99 longest pause | Long p99 longest pause |
+|---:|---:|---:|---:|---:|---:|
+| 2,048 | 8.36 | 27.27 s | 27.96 s | 158 ms | 157 ms |
+| 8,192 | 11.80 | 1.01 s | 1.12 s | 157 ms | 157 ms |
+| 32,768 | 11.82 | 1.03 s | 1.17 s | 382 ms | 382 ms |
+
+Completion rates include the time to drain the queue. Even at 2,048, the short-request p99 client launch delay stayed below 2.1 ms in both heavy-mix runs. The time spent waiting after dispatch accounts for the long startup delay.
+
+[Seed 1 · 4172890](../results/mixed-4172890-a0.csv) and [seed 2 · 4180023](../results/mixed-4180023-a0.csv) each completed 9,600 measured requests. The first attempt at seed 2 (4172891) stopped when vLLM delivered several token IDs in one event. On retry we assigned those tokens their shared client arrival time and recorded each bundle. Of 1,219,200 token gaps in the retry, 261 (0.021%) fell within a bundle. Excluding those gaps changed any class’s p99 by at most 0.01 ms. Reprocessing seed 1 reproduced all 21 original rows.
+
 ## Measurement notes
 
 ### First repeats are slower
