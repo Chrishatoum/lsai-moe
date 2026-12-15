@@ -1,0 +1,26 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+routing-4180022-a0-replicas ready
+Starting routing-4180022-a0-bounded-hot
+{'seed': 2, 'policy': 'bounded', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3587.69, 'hit_pct': 44.775, 'full_prefix_pct': 59.701, 'max_count_over_mean': 1.023, 'max_inflight_over_mean': 1.033, 'p99_queue_ms': 296.546, 'p50_ttft_ms': 253.879, 'p99_ttft_ms': 634.518, 'p50_tpot_ms': 17.25, 'p99_tpot_ms': 18.292}
+Starting routing-4180022-a0-hash-hot
+{'seed': 2, 'policy': 'hash', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3085.03, 'hit_pct': 62.218, 'full_prefix_pct': 82.943, 'max_count_over_mean': 2.081, 'max_inflight_over_mean': 2.623, 'p99_queue_ms': 623.206, 'p50_ttft_ms': 67.416, 'p99_ttft_ms': 932.438, 'p50_tpot_ms': 19.586, 'p99_tpot_ms': 25.323}
+Starting routing-4180022-a0-least-hot
+{'seed': 2, 'policy': 'least', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3922.22, 'hit_pct': 38.875, 'full_prefix_pct': 51.823, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.012, 'p99_queue_ms': 447.967, 'p50_ttft_ms': 265.21, 'p99_ttft_ms': 738.265, 'p50_tpot_ms': 15.384, 'p99_tpot_ms': 16.222}
+Starting routing-4180022-a0-roundrobin-hot
+{'seed': 2, 'policy': 'roundrobin', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3841.3, 'hit_pct': 38.18, 'full_prefix_pct': 50.846, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.024, 'p99_queue_ms': 450.417, 'p50_ttft_ms': 73.851, 'p99_ttft_ms': 728.261, 'p50_tpot_ms': 16.21, 'p99_tpot_ms': 18.261}
+Starting routing-4180022-a0-bounded-uniform
+{'seed': 2, 'policy': 'bounded', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3487.98, 'hit_pct': 33.453, 'full_prefix_pct': 44.596, 'max_count_over_mean': 1.052, 'max_inflight_over_mean': 1.049, 'p99_queue_ms': 333.958, 'p50_ttft_ms': 263.682, 'p99_ttft_ms': 645.721, 'p50_tpot_ms': 17.772, 'p99_tpot_ms': 18.739}
+Starting routing-4180022-a0-hash-uniform
+{'seed': 2, 'policy': 'hash', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3564.56, 'hit_pct': 63.818, 'full_prefix_pct': 85.091, 'max_count_over_mean': 1.052, 'max_inflight_over_mean': 1.091, 'p99_queue_ms': 168.044, 'p50_ttft_ms': 55.43, 'p99_ttft_ms': 463.02, 'p50_tpot_ms': 17.01, 'p99_tpot_ms': 20.38}
+Starting routing-4180022-a0-least-uniform
+{'seed': 2, 'policy': 'least', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3773.22, 'hit_pct': 25.439, 'full_prefix_pct': 33.919, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.013, 'p99_queue_ms': 598.605, 'p50_ttft_ms': 270.383, 'p99_ttft_ms': 858.672, 'p50_tpot_ms': 15.972, 'p99_tpot_ms': 16.85}
+Starting routing-4180022-a0-roundrobin-uniform
+{'seed': 2, 'policy': 'roundrobin', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 3730.73, 'hit_pct': 24.707, 'full_prefix_pct': 32.943, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.031, 'p99_queue_ms': 597.453, 'p50_ttft_ms': 76.074, 'p99_ttft_ms': 882.206, 'p50_tpot_ms': 16.7, 'p99_tpot_ms': 18.188}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (777193 > 131072). Running this sequence through the model will result in indexing errors
+routing-4180022-a0-tp4 ready
+Starting routing-4180022-a0-tp4-hot
+{'seed': 2, 'policy': 'tp4', 'pattern': 'hot', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 5196.83, 'hit_pct': 62.451, 'full_prefix_pct': 83.268, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.0, 'p99_queue_ms': 716.376, 'p50_ttft_ms': 217.286, 'p99_ttft_ms': 862.949, 'p50_tpot_ms': 11.699, 'p99_tpot_ms': 12.222}
+Starting routing-4180022-a0-tp4-uniform
+{'seed': 2, 'policy': 'tp4', 'pattern': 'uniform', 'concurrency': 256, 'count': 1536, 'tok_s_gpu': 5045.26, 'hit_pct': 63.919, 'full_prefix_pct': 85.221, 'max_count_over_mean': 1.0, 'max_inflight_over_mean': 1.0, 'p99_queue_ms': 646.659, 'p50_ttft_ms': 214.931, 'p99_ttft_ms': 794.27, 'p50_tpot_ms': 12.139, 'p99_tpot_ms': 12.517}
