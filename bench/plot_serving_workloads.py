@@ -1,5 +1,6 @@
 """Regenerate the workload figures with python -m bench.plot_serving_workloads."""
 import csv
+import re
 from pathlib import Path
 from statistics import mean
 
@@ -186,6 +187,86 @@ def low_load():
     save(fig, "lowload")
 
 
+def paired_mean(data, metric, **match):
+    pair = [r for r in data if all(r[k] == str(v) for k, v in match.items())]
+    if len(pair) != 2 or {r.get("seed", r.get("rep")) for r in pair} != {"1", "2"}:
+        raise ValueError(f"Expected two paired runs for {match}")
+    return mean(float(r[metric]) for r in pair)
+
+
+def routing():
+    data = rows("routing-4180021-a0.csv") + rows("routing-4180022-a0.csv")
+    policies = ["tp4", "roundrobin", "least", "hash", "bounded"]
+    names = ["One TP4 copy", "Round-robin", "Least loaded", "Prefix hash", "Bounded affinity"]
+    fig, axes = panels(["Output tokens/s/GPU", "Input tokens reused (%)", "p99 first token (ms)"])
+    fig.set_size_inches(11.5, 3.75)
+    for i, (ax, key) in enumerate(zip(axes, ["tok_s_gpu", "hit_pct", "p99_ttft_ms"])):
+        ax.grid(False)
+        ax.grid(axis="x", alpha=.2)
+        ax.set_yticks(range(5), names if i == 0 else [""]*5)
+        ax.tick_params(axis="y", length=0)
+        ax.set_ylim(4.5, -.5)
+        ax.axhline(.5, color="#abb7b9", lw=.8, ls="--")
+        values = [[paired_mean(data, key, policy=p, pattern=w) for p in policies]
+                  for w in ("uniform", "hot")]
+        ax.hlines(range(5), *values, color="#a1afb6", lw=2)
+        for v, label, color, marker in zip(values, ["Uniform demand", "35% on one prefix"],
+                                           COLORS, ["o", "D"]):
+            ax.scatter(v, range(5), label=label, color=color, marker=marker, s=46,
+                       edgecolor="white", linewidth=.7, zorder=3)
+        ax.margins(x=.12)
+        ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2)
+    save(fig, "routing")
+
+
+def mixed():
+    data = rows("mixed-4172890-a0.csv") + rows("mixed-4180023-a0.csv")
+    fig, axes = panels(["p99 token gap (ms)", "p99 longest pause (ms)", "p99 first token (ms, log scale)"])
+    fig.set_size_inches(11.5, 3.95)
+    shares = [0, 5, 10, 25]
+    for ax, key in zip(axes, ["p99_itl_ms", "p99_max_gap_ms", "p99_ttft_ms"]):
+        for budget, color, marker in zip([2048, 8192, 32768], [*COLORS, "#5551a2"], "os^"):
+            group = [r for r in data if r["budget"] == str(budget) and r["kind"] == "short"]
+            means = [paired_mean(group, key, long_pct=p) for p in shares]
+            spans = [abs(float(r[key])-m) for p, m in zip(shares, means)
+                     for r in group if r["long_pct"] == str(p) and r["seed"] == "1"]
+            ax.errorbar(shares, means, yerr=spans, fmt=marker+"-", color=color, capsize=3,
+                        markersize=5, lw=1.8, elinewidth=1, label=f"{budget:,} tokens/step")
+        ax.set_xticks(shares, [f"{p}%" for p in shares])
+        ax.set_xlabel("Long prompts")
+        ax.set_ylim(bottom=0)
+    axes[2].set_yscale("log")
+    axes[2].set_ylim(55, 45000)
+    axes[2].set_yticks([100, 300, 1000, 3000, 10000, 30000])
+    axes[2].yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3)
+    save(fig, "mixed")
+
+
+def fp8():
+    data = rows("fp8-tp1-4172905-a0.csv") + rows("fp8-tp2-4172906-a0.csv")
+    for r in data:
+        if r["status"] != "ok":
+            raise ValueError(r["source"])
+        log = (DATA / "logs" / r["source"]).with_suffix(".server").read_text()
+        # Each server log spans the warmup and measured requests.
+        r["peak_sample"] = max(map(float, re.findall(r"GPU KV cache usage: ([\d.]+)%", log)))
+    fig, axes = panels(["Output tokens/s/GPU", "p99 first token (s)", "Peak sampled KV use (%)"])
+    fig.set_size_inches(11.5, 3.8)
+    for ax, metric, scale in zip(axes, ["tok_s_gpu", "p99_ttft_ms", "peak_sample"], [1, 1000, 1]):
+        for arm, color, offset in zip(["bf16", "fp8"], COLORS, [-.19, .19]):
+            means = [paired_mean(data, metric, tp=tp, weights=arm)/scale for tp in (1, 2)]
+            bars = ax.bar([1+offset, 2+offset], means, width=.35, color=color, label=arm.upper())
+            labels = [f"{v:,.0f}" if metric == "tok_s_gpu" else f"{v:.1f}" for v in means]
+            ax.bar_label(bars, labels=labels, padding=3, fontsize=9)
+        ax.set_xticks([1, 2], ["TP1", "TP2"])
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        ax.margins(y=.16)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2)
+    save(fig, "fp8")
+
+
 if __name__ == "__main__":
     IMG.mkdir(parents=True, exist_ok=True)
     prefix()
@@ -194,3 +275,6 @@ if __name__ == "__main__":
     speculative()
     graph_sweep()
     low_load()
+    routing()
+    mixed()
+    fp8()
