@@ -23,11 +23,14 @@
 - [4. Serving](#4-serving)
   - [4.1 Models and baseline](#41-models-and-baseline)
   - [4.2 Levers one at a time](#42-levers-one-at-a-time)
+    - [Native FP8 weights](#fp8-weights-on-one-and-two-gpus) · [EAGLE-3](#speculative-decoding-with-eagle-3) · [CUDA graph coverage](#why-qwen3-slowed-down-at-128-requests) · [Low-load repeats](#did-the-low-load-result-hold-on-gpt-oss-120b)
   - [4.3 Best configuration per model](#43-best-configuration-per-model)
   - [4.4 Where the experts live: TP vs EP vs DP attention](#44-where-the-experts-live-tp-vs-ep-vs-dp-attention)
   - [4.5 Load imbalance under EP](#45-load-imbalance-under-ep)
   - [4.6 Granularity sweep on 1, 2 and 4 nodes](#46-granularity-sweep-on-1-2-and-4-nodes)
   - [4.7 Workloads](#47-workloads)
+    - [GPUs per copy](#how-many-gpus-should-serve-one-model-copy) · [Prefix caching](#prefix-caching) · [Replica routing](#routing-requests-across-four-copies)
+    - [Latency targets](#how-many-requests-per-second-met-our-latency-targets) · [Mixed prompt lengths](#what-happens-to-short-requests-when-long-prompts-arrive)
 - [5. Answer to the research question](#5-answer-to-the-research-question)
   - [5.1 Training vs serving](#51-training-vs-serving)
   - [5.2 What the model got right and what it missed](#52-what-the-model-got-right-and-what-it-missed)
@@ -55,6 +58,12 @@
 
 ### 2.3 Serving metric
 
+We measure **throughput** in generated tokens per second per active GPU. After warmup, we count the output tokens in completed requests and divide by the elapsed time and the number of GPUs serving them. The clock runs until the last response finishes. When we split one model copy across several GPUs, we also report the total for that copy.
+
+**Time to first token (TTFT)** includes queueing and prompt processing. **Time per output token (TPOT)** is the average gap between successive tokens in one response. **Inter-token latency (ITL)** measures individual gaps, so it can reveal pauses that a response average hides. We calculate the median and 99th percentile (p99) within each run, then average the corresponding percentiles across runs.
+
+Most tests capped the number of requests in flight and sent a new request as soon as one finished. The [latency](#how-many-requests-per-second-met-our-latency-targets) and [mixed-prompt](#what-happens-to-short-requests-when-long-prompts-arrive) tests scheduled arrivals independently of completions. For those tests we report both the offered rate and the rate of completed requests, including the time to finish the last responses.
+
 ### 2.4 Reproducing
 
 ## 3. Training
@@ -75,9 +84,44 @@
 
 ## 4. Serving
 
+We ran the single-node serving experiments on Clariden with four GH200 GPUs per node. We use Qwen3 for Qwen3-30B-A3B and Mixtral for Mixtral-8x7B. The native FP8, EAGLE-3 and [workload experiments](#47-workloads) used vLLM `0.27.1+93523f72.dev` and passages from *War and Peace*. Unless specified, these results average two runs per setting with 1,024 input tokens and 512 output tokens per request.
+
 ### 4.1 Models and baseline
 
 ### 4.2 Levers one at a time
+
+#### FP8 weights on one and two GPUs
+
+We compared the released FP8 and BF16 versions of Qwen3 with prefix caching disabled and the key-value (KV) cache at its default precision. On one GPU (TP1), each expert was 768 elements wide. With tensor parallelism across two GPUs (TP2), each slice was 384 elements wide. Both widths fit whole 128-element FP8 blocks, so we could use stock vLLM.
+
+For each GPU count, we ran both versions on the same node at 256 concurrent requests and reversed the order for the second pair. Each run used a fresh server, 256 warmup requests and 512 measured requests. We averaged the two paired throughput gains.
+
+| GPUs per copy | BF16 tokens/s/GPU | FP8 tokens/s/GPU | Throughput gain | p99 first token, BF16 | p99 first token, FP8 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 5,517 | 8,130 | **47.4%** | 10.57 s | 4.97 s |
+| 2 | 5,243 | 5,672 | **8.2%** | 4.13 s | 4.04 s |
+
+With one GPU, BF16 used almost the entire KV cache. FP8 weights left room for a larger cache, and the highest usage we recorded was 72%. On two GPUs even BF16 used at most 28%. The larger gain on one GPU is consistent with reduced cache pressure, though changing precision also affects computation. We measured 8,130 tokens/s on a single busy GPU. We did not test four simultaneous FP8 copies at that load.
+
+#### Speculative decoding with EAGLE-3
+
+EAGLE-3 proposes tokens for the model to verify in one step. On Qwen3 and gpt-oss-120B, we compared five draft tokens per step with ordinary decoding at 8, 32, 128, 256 and 512 concurrent requests. Both methods used four GPUs (TP4), greedy decoding, CUDA graphs and the same prompts. We used the released RedHatAI EAGLE-3 heads and disabled prefix caching.
+
+On Qwen3, EAGLE-3 raised throughput by **27% at 8 concurrent requests** and 8% at 32. At 128, throughput fell by **56%** relative to ordinary decoding. The model accepted about 32% of draft tokens at both 32 and 128 requests, so acceptance alone was unlikely to explain the drop.
+
+Ordinary decoding led on both models at 128, 256 and 512 requests. At 512 we replaced incomplete runs with [verified retries](results/spec-final.csv). The gpt-oss speculative retries also used a lower GPU memory utilisation limit (0.82), so that comparison changed two settings.
+
+##### Why Qwen3 slowed down at 128 requests
+
+In a separate sweep at 32, 64, 80, 96 and 128 concurrent requests, we traced which decoding steps used a CUDA graph. With five drafts, each active request needed six token positions. The largest default graph covered 498 positions, enough for 83 requests decoding together. With the default settings, all 1,037 observed steps with 84 or more requests decoding together ran without a graph. We excluded steps that also processed prompts. The number decoding together could be smaller than the number in flight.
+
+At 128 concurrent requests, extending the largest graph to 1,008 positions raised coverage from 43% to 100% and throughput from 1,511 to 2,774 tokens/s/GPU. That narrowed the gap to ordinary decoding from 50% to 8% in this sweep. With two drafts and the default graphs, throughput reached 2,958 tokens/s/GPU, close to ordinary decoding at 3,020.
+
+![At 96 and 128 concurrent requests, larger CUDA graphs restored full coverage and recovered most of the throughput lost with five proposed tokens.](docs/img/workload_graph.svg)
+
+##### Did the low-load result hold on gpt-oss-120B?
+
+At 8 and 32 concurrent requests, EAGLE-3 lost throughput in the first pair and gained it in the second. We ran four more pairs at both loads and varied which method ran first. At 8 requests, EAGLE-3 reduced median TPOT in all six pairs. The mean of those medians fell from 4.67 to 3.66 ms (22%), while mean throughput barely changed, from 390 to 389 tokens/s/GPU. At 32 requests, EAGLE-3 lost 12% of throughput on average and beat ordinary decoding in only one pair.
 
 ### 4.3 Best configuration per model
 
@@ -89,18 +133,88 @@
 
 ### 4.7 Workloads
 
+#### How many GPUs should serve one model copy?
+
+We varied the number of GPUs serving one BF16 copy while keeping the load at **256 concurrent requests per copy**. We used distinct prompts and disabled prefix caching. For TP4 we reused the matching cache-off runs from the [prefix experiment](#prefix-caching). As we added GPUs, total throughput rose while throughput per GPU fell.
+
+| Model | GPUs per copy | Output tokens/s per copy | Output tokens/s per GPU | p99 first token |
+|---|---:|---:|---:|---:|
+| Qwen3-30B-A3B | 1 | 5,511 | 5,511 | 10.78 s |
+| Qwen3-30B-A3B | 2 | 10,432 | 5,216 | 4.15 s |
+| Qwen3-30B-A3B | 4 | 15,611 | 3,903 | 2.77 s |
+| Mixtral-8x7B | 2 | 5,250 | 2,625 | 11.17 s |
+| Mixtral-8x7B | 4 | 9,330 | 2,332 | 5.65 s |
+
+On Qwen3, TP2 retained 95% of TP1’s per-GPU throughput and more than halved p99 TTFT. On one GPU, Mixtral loaded its weights but [could not allocate the KV cache](results/tp-scaling.md) under our settings. Changing the GPU count changed both the work per GPU and the communication between GPUs, so we cannot attribute the drop in efficiency to communication alone.
+
+#### Prefix caching
+
+We tested Qwen3 and Mixtral on four GPUs with prefix caching on and off at 256 concurrent requests. In one workload, all prompts shared the first 768 of their 1,024 tokens. In the other, each prompt started with a different passage. The last 256 tokens matched across each pair of prompts. We sent 256 warmup requests from the same workload before measuring 512 more. This primed the cache in the shared-prefix test.
+
+With a shared prefix, caching raised throughput by **29% on Qwen3 and 39% on Mixtral**. With distinct prefixes, throughput changed by only +0.4% and +2.0%. In the shared case, p99 TTFT fell on both models even as median TTFT rose. On Mixtral, the p99 fell from 5.65 to 2.06 seconds while the median rose from 0.75 to 1.29 seconds.
+
+#### Routing requests across four copies
+
+Could four independent single-GPU copies of Qwen3 beat one four-GPU copy? We kept **256 concurrent requests across the node**, enabled prefix caching and gave each GPU 24 GiB of KV cache. Each request drew its first 768 tokens from a pool of 512 prefixes. We used server timings for TTFT in this non-streaming test. The latency and streaming tests below timed responses at the client.
+
+We compared round-robin routing, choosing the least busy copy and assigning each prefix to a fixed copy. A fourth policy kept the fixed assignment unless that copy had at least eight more requests in flight than the least busy copy. In that case the least busy copy took the request.
+
+With uniformly sampled prefixes, fixed assignment gave the shortest p99 TTFT (460 ms). When one prefix accounted for 35% of requests, the busiest copy had 2.6 times the mean number of requests in flight across replicas. Allowing requests to move to another copy cut p99 TTFT from **931 to 615 ms**.
+
+Choosing the least busy copy gave the highest throughput among the four-copy options. One four-GPU copy still beat it by 33% under uniform demand and 32% with a popular prefix. Multiplying the isolated TP1 result by four would assume 1,024 requests in flight across the node.
+
+![Throughput, prefix reuse and first-token latency for one four-GPU copy and four ways of routing requests across single-GPU copies.](docs/img/workload_routing.svg)
+
+#### How many requests per second met our latency targets?
+
+We sent 2,048 requests to one four-GPU copy at each of six offered rates (4, 8, 16, 24, 32 and 40 requests/s). We disabled prefix caching and used distinct prompts. We scheduled arrivals independently of earlier completions and reversed the rate order on the second run.
+
+A rate passed if **both runs** met the p99 limits of one second for TTFT and 50 ms for TPOT, completed every request and sustained at least 90% of the offered rate.
+
+| Model | Highest tested rate that passed | Completed requests/s | Output tokens/s/GPU | p99 first token | p99 time per output token |
+|---|---:|---:|---:|---:|---:|
+| Qwen3-30B-A3B | 24 requests/s | 22.51 | 2,881 | 299 ms | 32.7 ms |
+| Mixtral-8x7B | 16 requests/s | 15.24 | 1,950 | 185 ms | 25.2 ms |
+
+At 32 requests/s, Qwen3 gained 8% throughput over 24 requests/s, but p99 TTFT rose from 0.30 to 1.70 seconds and p99 TPOT reached 65 ms. Mixtral still met the TTFT target at 24 requests/s, but its p99 TPOT reached 69 ms. Both models also dropped below 90% of the offered rate at those points.
+
+Even at the highest passing rates, the p99 **individual token gap** was 65 ms for Qwen3 and 67 ms for Mixtral. The 50 ms limit applies to the average gap within each response. The next test measures those pauses directly.
+
+#### What happens to short requests when long prompts arrive?
+
+On Qwen3 with four GPUs, we replayed 800 arrivals at an average of 12 requests/s. Within each run, we kept the arrival schedule fixed and lengthened 0%, 5%, 10% or 25% of the prompts from 256 to 16,384 tokens. Every response contained 128 tokens. We recorded token arrivals at the client, assigning the same timestamp to tokens delivered together.
+
+We varied how many tokens vLLM could schedule per step. With 25% long prompts, reducing the budget from 32,768 to 8,192 cut the p99 gap between tokens for short requests from **204 to 109 ms**. Both settings completed about 11.8 requests/s. At 2,048 tokens per step the gap fell to 64 ms, but the server completed only 8.36 requests/s and p99 TTFT for short requests rose from about one second to 27 seconds. At this arrival rate, 8,192 shortened pauses with little change in throughput.
+
+![Short requests on Qwen3 as the share of long prompts increases. The panels show individual token gaps, the longest pause per response and the wait for the first token.](docs/img/workload_mixed.svg)
+
+*Each line represents a token budget. The bars span the two runs. The middle panel takes the longest pause in each response before calculating the 99th percentile.*
+
 ## 5. Answer to the research question
 
 ### 5.1 Training vs serving
 
+Training throughput measures tokens processed per second per GPU. In serving, the configuration that makes the most efficient use of each GPU can also leave users waiting longer. At 256 concurrent requests per Qwen3 copy, moving from one GPU to four [cut p99 TTFT](#how-many-gpus-should-serve-one-model-copy) from 10.78 to 2.77 seconds, while throughput per GPU fell by 29%.
+
 ### 5.2 What the model got right and what it missed
+
+The [granularity sweep](#46-granularity-sweep-on-1-2-and-4-nodes) measures the cost of communication at a fixed load per GPU. Choosing how to serve a fixed number of users also requires accounting for batch size and cache reuse. In the [replica test](#routing-requests-across-four-copies), four independent copies avoided inter-GPU communication but split 256 requests across four queues and caches. Under uniform demand, one TP4 copy delivered 33% more tokens per second than the fastest replica policy.
 
 ## 6. Limitations
 
+The single-node workload tests used passages from one book and fixed output lengths. The [latency sweep](#how-many-requests-per-second-met-our-latency-targets) identifies the highest passing rate among six tested rates. The exact cutoff between adjacent rates remains unknown. The FP8 tests measured speed and latency only, leaving answer quality untested.
+
 ## 7. Contributions
+
+**Alexandros Pantalos** built the serving workload benchmarks and compared GPU counts per copy, native Qwen3 FP8 and BF16 weights at TP1 and TP2, prefix caching and request routing across independent replicas. He measured throughput under latency targets and the effect of long prompts on short responses. He also evaluated EAGLE-3 on Qwen3 and gpt-oss-120B and instrumented vLLM to show how gaps in CUDA graph coverage accounted for most of Qwen3’s slowdown at 128 concurrent requests.
 
 ## Appendix
 
 ### A. Full result tables and job IDs
 
+- (Alexandros) [GPUs per copy](results/tp-4106640-a0.csv), [prefix caching](docs/serving.md#prefix-caching-alexandros), [latency targets](docs/serving.md#throughput-at-a-latency-target-alexandros), [speculative decoding and retries](results/spec-final.csv), [six low-load repeats](docs/serving.md#six-paired-repeats-on-gpt-oss-at-low-load), [CUDA graph coverage](docs/serving.md#why-five-drafts-slow-down-on-qwen3), [replica routing](docs/serving.md#routing-results), [mixed prompt lengths](docs/serving.md#streaming-results) and [FP8 weights](docs/serving.md#fp8-weights-at-tp1-and-tp2).
+
 ### B. Detailed write-ups
+
+- (Theo and Alexandros) [Serving experiments on GH200](docs/serving.md)
+- (Alexandros) [Workload benchmark instructions](bench/README.md#prefix-caching-on-real-text-prompts) and [plotting script](bench/plot_serving_workloads.py)
