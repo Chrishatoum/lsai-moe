@@ -154,6 +154,24 @@ Noise, checked with 11 repeats: repeated `grouped_gemm` runs differ by 0.3–1.2
 
 ### 3.4 Levers combined on 2, 4 and 8 nodes
 
+![Speed on 2 nodes with grouped GEMM, comm overlap and fusion, against the 1-node speed](docs/img/combined.svg)
+
+| Nodes | Model | grouped GEMM | + overlap | + fusion + overlap | vs grouped GEMM | share of 1-node |
+|---|---|---:|---:|---:|---:|---:|
+| 2 | g2 | 22,640 | 23,306 | 19,464 | −14% | 78% |
+| 2 | g4 | 19,021 | 21,019 | 21,460 | +13% | 92% |
+| 2 | g8 | 12,669 | 16,119 | 15,189 | +20% | 70% |
+| 2 | g16 | 7,619 | 8,634 | 8,946 | +17% | 51% |
+| 4 | g4 | 14,228 | 16,721 | 17,398 | +22% | 74% |
+| 4 | g8 | 8,888 | 10,592 | 10,765 | +21% | 50% |
+| 4 | g16 | 4,665 | 5,033 | 5,657 | +21% | 32% |
+| 8 | g8 | 6,744 | 7,623 | 7,322 | +9% | 34% |
+| 8 | g16 | 4,136 | 4,239 | 4,273 | +3% | 24% |
+
+Fusion on top of overlap adds a few percent on 4 nodes, is mixed on 2 and 8 nodes, and hurts g2 on 2 nodes. On 8 nodes, stock levers barely move g16 (4,273 vs 4,136 tok/s/GPU, still only 24% of its 1-node speed) — the flat all-to-all remains the bottleneck no matter which stock lever is layered on top.
+
+Overlap without delayed weight gradients (`overlap_a2a_nodw`, needed since the container's Transformer Engine predates the version `--delay-wgrad-compute` requires) was tried twice: g8 on 2 nodes reached 15,496 (+22% over grouped GEMM alone), g4 on 4 nodes reached 13,976 (−2%).
+
 ### 3.5 Two-stage token exchange
 
 ### 3.6 Large models
