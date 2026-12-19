@@ -103,6 +103,55 @@ The stock baseline above runs each local expert as its own GEMM; grouped GEMM ba
 
 ### 3.3 Levers one at a time
 
+Change in speed when one lever is added to grouped GEMM, same model and node count (latest finished run per config). The first column is grouped GEMM alone, in tokens/s/GPU.
+
+![Change in speed for each lever added to grouped GEMM, per model and node count](docs/img/levers.svg)
+
+**1 node**
+
+| Model | grouped GEMM | fusion | overlap_a2a | fp8 | distopt | recompute | grouplimit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| g1 | 25,959 | +5% | −20% | −5% | −4% | −6% | – |
+| g2 | 24,877 | +7% | −7% | −10% | −4% | −6% | – |
+| g4 | 23,437 | +2% | −5% | −15% | 0% | −9% | – |
+| g8 | 21,605 | +3% | −11% | −26% | −4% | −3% | – |
+| g16 | 17,610 | +5% | −8% | −31% | −4% | −6% | – |
+
+**2 nodes**
+
+| Model | grouped GEMM | fusion | overlap_a2a | fp8 | distopt | recompute | grouplimit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| g1 | 25,489 | +6% | crash | −8% | +4% | −5% | −4% |
+| g2 | 22,640 | +7% | +3% | −11% | −1% | −4% | −3% |
+| g4 | 19,021 | −5% | +11% | −3% | −1% | 0% | −1% |
+| g8 | 12,669 | +4% | +27% | 0% | +2% | 0% | 0% |
+| g16 | 7,619 | +2% | +13% | −3% | 0% | −1% | 0% |
+
+**4 nodes**
+
+| Model | grouped GEMM | fusion | overlap_a2a | fp8 | distopt | recompute | grouplimit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| g2 | 21,556 | +3% | crash | −9% | −2% | −5% | −5% |
+| g4 | 14,228 | +7% | +18% | −6% | −15% | +2% | +2% |
+| g8 | 8,888 | −2% | +19% | −1% | 0% | +1% | −6% |
+| g16 | 4,665 | +10% | +8% | +6% | 0% | +10% | +6% |
+
+**8 nodes**
+
+| Model | grouped GEMM | fusion | overlap_a2a | fp8 | distopt | recompute | grouplimit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| g4 | 11,520 | −2% | crash | −3% | −5% | −6% | −4% |
+| g8 | 6,744 | +6% | +13% | +2% | +5% | +5% | +7% |
+| g16 | 4,136 | −4% | +2% | −2% | −3% | −4% | −6% |
+
+Noise, checked with 11 repeats: repeated `grouped_gemm` runs differ by 0.3–1.2% on g16, 0.9–6.6% on g8, and 4.5–8.9% on g4 (one g4 2-node repeat was 17,460 vs 19,021, which explains the apparent +6–9% other levers appear to get there). Repeated `overlap_a2a` runs spread by 1.3–2.9%, except 4-node g8 (9,546 vs 10,592, 11%) and 4-node g16 (5,766 vs 5,033, 15%).
+
+- **Comm overlap (`overlap_a2a`) is the only stock lever that clearly helps across nodes.** It was faster in all 9 multi-node runs that finished.
+- **It crashes whenever a GPU holds exactly one expert** (g1 on 2 nodes, g2 on 4, g4 on 8), with a Transformer Engine grouped-GEMM assertion, with or without delayed weight gradients.
+- **Fusion is a small, consistent gain on 1–2 nodes** (+2% to +7%, aside from a noisy g4 2-node point), mixed on 4 and 8.
+- **FP8 makes the MoE models slower on one node** (−5% to −31%, worst at the finest granularity), with no clear pattern across nodes.
+- **Distributed optimizer, recompute and group-limited routing give no consistent gain** against the flat exchange; recompute costs 3–9% on one node.
+
 ### 3.4 Levers combined on 2, 4 and 8 nodes
 
 ### 3.5 Two-stage token exchange
