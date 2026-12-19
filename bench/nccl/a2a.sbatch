@@ -9,5 +9,4 @@
 source env/containers.sh
 export MASTER_ADDR=$(scontrol show hostnames $SLURM_NODELIST | head -n1)
 export MASTER_PORT=29500
-export NCCL_DEBUG=INFO
 srun --environment=pytorch python bench/nccl/a2a.py
