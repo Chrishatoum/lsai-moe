@@ -248,6 +248,22 @@ Both headline models confirm §3.5's pattern at realistic scale: the two-stage e
 
 ### 3.7 Granularity vs network: measured against predicted
 
+The communication cliff predicted in §1.2 is `d* = C / (2·B)`: the network stays hidden only while expert width `d` is at least `d*`. Using 300 TFLOP/s achieved compute and the measured per-GPU all-to-all bandwidth (§1.3):
+
+| Nodes | Bandwidth | d* | g1 · 8192 | g2 · 4096 | g4 · 2048 | g8 · 1024 | g16 · 512 |
+|---|---:|---:|---|---|---|---|---|
+| 1 | 262 GB/s | 571 | hidden | hidden | hidden | hidden | waits |
+| 2 | 40.2 GB/s | 3,731 | hidden | hidden | waits | waits | waits |
+| 4 | 24.3 GB/s | 6,173 | hidden | waits | waits | waits | waits |
+| 8 | 18.2 GB/s | 8,242 | waits | waits | waits | waits | waits |
+
+Two things hold up against the measured results in §3.1–3.4:
+
+- **The predicted order matches.** The 2-node grouped-GEMM measurements (§3.2) agree with the "hidden"/"waits" split: going from 1 to 2 nodes costs g1 2% and g2 9% (both predicted hidden), but g4 19%, g8 41% and g16 57% (all predicted to wait). The cliff sits between g2 and g4 on 2 nodes, exactly where the table puts it.
+- **The predicted magnitude is pessimistic**, because the model assumes 300 TFLOP/s achieved compute while the MoE runs in §3.1–3.2 reach only 135–200 TFLOP/s in practice. That is why, for example, g2 on 4 nodes loses only 13% in the baseline sweep although the table marks it as waiting on the network — the GPUs are not actually fast enough to need all of `B` in the first place.
+
+The two-stage exchange in §3.5 is consistent with the same model rather than a separate effect: it does not raise achieved compute `C`, it raises the effective bandwidth `B` each token sees, by merging the Slingshot hop for however many of a token's experts share a remote node. That is also why its payoff tracks top-k and node count exactly as the d* model would predict for a higher effective `B` — negligible at `g4`/`top-4` (§3.6, `gptoss120b`), largest at `g16` on 8 nodes where the most duplicate hops exist to remove (§3.5).
+
 ## 4. Serving
 
 We ran the single-node serving experiments on Clariden with four GH200 GPUs per node. We use Qwen3 for Qwen3-30B-A3B and Mixtral for Mixtral-8x7B. The native FP8, EAGLE-3 and [workload experiments](#47-workloads) used vLLM `0.27.1+93523f72.dev` and passages from *War and Peace*. Unless specified, these results average two runs per setting with 1,024 input tokens and 512 output tokens per request.
