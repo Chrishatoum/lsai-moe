@@ -153,14 +153,14 @@ GPU compute speed / network speed  ≤  2 · d
 
 so the smallest expert width that still hides the network is `d* = C / (2·B)`.
 
-Rough numbers (C ≈ 400 TFLOP/s achieved):
+Measured (C = 300 TFLOP/s, `theory/roofline.py`):
 
 | Where | Bandwidth B per GPU | d* |
 |---|---|---|
-| Inside one node | ~600 GB/s | ~330 |
-| Across nodes | ~25 GB/s | ~8000 |
+| Inside one node (1 node, measured) | 262 GB/s | 571 |
+| Across nodes (4 nodes, measured) | 25 GB/s | 6000 |
 
-Inside a node all our models should be fine. Across nodes even g1 is near the limit and small experts should slow down a lot. We measure the real B with the a2a benchmark and recompute d*.
+Inside a node every model down to g1 (d=8192) clears the cliff. Across nodes only dense and g1 (d=8192) still clear it; g2 (d=4096) and finer fall into comm-bound territory, and the cliff keeps rising with node count (8242 at 8 nodes). We measure the real B with the a2a benchmark and recompute d* per node count.
 
 ## What we test
 
