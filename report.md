@@ -85,6 +85,22 @@ g1 and g2 stop early: they have fewer experts than GPUs on 4 or 8 nodes. Finer e
 
 ### 3.2 Grouped GEMM as the real base
 
+The stock baseline above runs each local expert as its own GEMM; grouped GEMM batches all of a GPU's local experts into one GEMM call instead. Since the baseline's single-node numbers already confound GPU inefficiency with network effects for the finer models, we use grouped GEMM as the base for every lever sweep that follows.
+
+![Training speed per GPU on 1 to 8 nodes, without optimisations and with grouped GEMM](docs/img/grouped_gemm.svg)
+
+| Model | 1 node | 2 nodes | 4 nodes | 8 nodes | 1-node gain over baseline |
+|---|---:|---:|---:|---:|---:|
+| g1 | 25,959 | 25,489 | – | – | 1.2× |
+| g2 | 24,877 | 22,640 | 21,556 | – | 1.2× |
+| g4 | 23,437 | 19,021 | 14,228 | 11,520 | 1.5× |
+| g8 | 21,605 | 12,669 | 8,888 | 6,744 | 2.1× |
+| g16 | 17,610 | 7,619 | 4,665 | 4,136 | 2.9× |
+
+- On one node, grouped GEMM is a large win for fine experts, and the win grows with granularity (1.2× at g1 up to 2.9× at g16). A gap remains even so: g16 is still 32% slower than g1 on one node, since more, smaller GEMMs are still less efficient per FLOP.
+- Across nodes it gives almost nothing: within about 12% of the baseline for every model. The GPUs are waiting on the network, so computing their local experts faster does not help.
+- With GEMM efficiency now controlled for, the network cliff predicted in §1.2 is directly visible in the node-to-node drop: from 1 to 8 nodes, g4 loses 51%, g8 69%, g16 77%.
+
 ### 3.3 Levers one at a time
 
 ### 3.4 Levers combined on 2, 4 and 8 nodes
