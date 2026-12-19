@@ -210,6 +210,42 @@ This isolates the effect the mechanism is built on: on 8 nodes for g16, `hier_bf
 
 ### 3.6 Large models
 
+The granularity sweep above fixes active compute per token to isolate expert width. These two models instead target realistic headline sizes, combining the best levers from §3.2–3.5.
+
+**`big`, 40.5B total / 6.4B active** (hidden 4096, 24 layers, 64 experts, top-8, expert width 2048):
+
+![Training speed per GPU for the 40.5B big model on 4 and 8 nodes](docs/img/big.svg)
+
+| Nodes | Config | tok/s/GPU | TFLOP/s/GPU | vs best fitting stock | Notes |
+|---|---|---:|---:|---:|---|
+| 4 | `baseline` | crash | – | – | OOM (87.0 / 95 GiB; needs `distopt`) |
+| 4 | `grouped_gemm,distopt` | 2,914 | 122.0 | – | fitting baseline on 4n |
+| 4 | `hier_bf16` + `gg,distopt` | 3,878 | 162.3 | +33% | 56.9 GB peak |
+| 4 | **`hier_fp8` + `gg,distopt,grouplimit`** | **5,772** | **241.6** | **+98% (1.98×)** | **best 4n**; 56.7 GB peak |
+| 8 | `baseline` | 2,327 | 97.4 | −1% | |
+| 8 | `grouped_gemm` | 2,340 | 98.0 | – | |
+| 8 | best stock (`gg,fusion,overlap_a2a_nodw,distopt,fp8`) | 2,692 | 112.7 | +15% | +16% vs baseline |
+| 8 | `hier_bf16` + `grouped_gemm` | 2,552 | 106.8 | +9% | 52.5 GB peak |
+| 8 | **`hier_fp8` + `gg,fusion,distopt,grouplimit`** | **5,569** | **233.2** | **+138% (2.39× vs baseline)** | **best 8n**; 45.3 GB peak |
+
+On 4 nodes, `baseline` without `distopt` OOMs; with it, `hier_bf16` alone lifts throughput +33%, and stacking `grouplimit` with `hier_fp8` nearly doubles it to **5,772 tok/s/GPU (241.6 TFLOP/s, 1.98×)** at 56.7 GB peak, same loss (~8.28 at step 15) as the flat run. On 8 nodes, `grouplimit` alone on the flat dispatcher gives only +3%, and the best all-stock combination reaches only +16% over baseline; pairing two-stage deduplication with `grouplimit`, `fusion` and FP8 dispatch instead reaches **5,569 tok/s/GPU (233.2 TFLOP/s, 2.39× over baseline)** at 45.3 GB peak — **96.5% weak-scaling efficiency** going from 4 nodes (16 GPUs) to 8 nodes (32 GPUs).
+
+**`gptoss120b`, 115.8B total / 5.1B active** — matches the serving model's released architecture in Megatron BF16 (36 layers, hidden 2880, 64 Q / 8 KV heads, 128 experts, top-4, expert width 2880), run on 8 nodes (32× GH200, EP=32):
+
+![Training speed per GPU for 115.8B gptoss120b on 8 nodes](docs/img/gptoss120b.svg)
+
+| Config (8 nodes, EP=32; all fitting runs use `distopt,recompute_moe`) | tok/s/GPU | TFLOP/s/GPU | vs flat `gg` | Peak mem |
+|---|---:|---:|---:|---:|
+| `gg,distopt,recompute_moe` | 3,246 | 101.9 | 1.00× | 67.5 GB |
+| `gg,distopt,recompute_moe,grouplimit` | 3,405 | 107.0 | 1.05× | 67.5 GB |
+| `hier_bf16` + `gg,distopt,recompute_moe` | 3,234 | 101.6 | 1.00× | 67.4 GB |
+| **`hier_bf16` + `gg,distopt,recompute_moe,grouplimit`** | **5,169** | **162.4** | **1.59×** | **67.4 GB** |
+
+- **Fitting 115.8B on 32× GH200 (95 GiB each):** with ordinary selective recompute (`core_attn` only) the model OOM'd on iteration 2. `recompute_moe` (`--recompute-modules core_attn moe_act layernorm`, which requires grouped GEMM and does not repeat the MoE all-to-all) plus `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` brought peak allocated memory down to 67.4 GB.
+- **Throughput:** at `top-4`, few tokens route to more than one expert on the same remote node, so unrestricted `hier_bf16` is neutral here (1.00×, matching the g4 result in §3.5) and flat `grouplimit` alone adds only +5%. Combining two-stage deduplication with `grouplimit` reaches **5,169 tok/s/GPU (162.4 TFLOP/s, 1.59×)** with matching convergence.
+
+Both headline models confirm §3.5's pattern at realistic scale: the two-stage exchange is only worth it combined with group-limited routing, and the gain grows with how many experts each token is routed to.
+
 ### 3.7 Granularity vs network: measured against predicted
 
 ## 4. Serving
