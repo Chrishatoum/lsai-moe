@@ -91,9 +91,13 @@ Full tables: `results/train.csv`, `results/serve.csv`. Status page: `docs/result
 | `bench/train/` | model definitions, optimisation flags, Megatron job script |
 | `bench/serve/` | vLLM job script |
 | `bench/nccl/` | all-to-all bandwidth benchmark |
-| `theory/roofline.py` | predicted communication cliff from measured bandwidth |
+| `theory/` | predicted communication cliff from measured bandwidth (training and serving) |
+| `exp/iso_wallclock/` | iso-wallclock granularity experiment |
+| `proto/hier_a2a/` | hierarchical (NVLink then Slingshot) all-to-all dispatcher prototype |
 | `results/` | raw job logs and parsed CSVs |
-| `docs/` | plain-language explainer and results page |
+| `docs/` | plain-language explainer, training results page, serving write-up |
+| `proposal.md` | Track A project proposal |
+| `report.md` | final report |
 
 ## Reproduce
 
@@ -111,4 +115,4 @@ python3 bench/parse.py                                  # logs -> results/train.
 python3 bench/plot.py                                   # results/train.csv -> docs/img/*.svg (charts in docs/results.md)
 ```
 
-Training optimisations: `grouped_gemm`, `fusion`, `overlap_a2a`, `fp8`, `distopt`, `recompute`, `deepep`, `grouplimit` (comma-separated to combine). Serving: `cudagraph`, `ep`, `fp8kv`, `prefix`.
+Training optimisations: `grouped_gemm`, `fusion`, `overlap_a2a`, `overlap_a2a_nodw`, `fp8`, `distopt`, `recompute`, `recompute_moe`, `deepep`, `grouplimit` (comma-separated to combine). Serving: `cudagraph`, `ep`, `fp8kv`, `prefix`.
