@@ -18,6 +18,8 @@ bench/submit.sh train g4 grouped_gemm,fusion,fp8 2
 | g4 | 32 | 4 | 2048 |
 | g8 | 64 | 8 | 1024 |
 | g16 | 128 | 16 | 512 |
+| big | 64 | 8 | 2048 (headline: ~40B total, ~6.4B active) |
+| gptoss120b | 128 | 4 | 2880 (gpt-oss-120b geometry: ~116B total, ~5.1B active) |
 
 h = 2048, 16 layers, seq 4096. Active FFN compute and total expert parameters are identical across g*, so only granularity changes. EP must divide the expert count (g1 runs at most EP=8). `LAYERS=4` gives a smaller model for single-GPU (EP=1, no-communication) controls.
 
@@ -27,9 +29,11 @@ h = 2048, 16 layers, seq 4096. Active FFN compute and total expert parameters ar
 | grouped_gemm | one batched GEMM for all local experts |
 | fusion | fused permute/unpermute and router kernels |
 | overlap_a2a | hide EP all-to-all behind compute (sets CUDA_DEVICE_MAX_CONNECTIONS=32) |
+| overlap_a2a_nodw | overlap_a2a without delayed wgrad (needed until TE >= 2.7) |
 | fp8 | FP8 blockwise training via Transformer Engine |
 | distopt | distributed optimizer, grad-reduce and param-gather overlap |
 | recompute | selective activation recomputation |
+| recompute_moe | selective recomputation of core_attn, moe_act and layernorm |
 | deepep | DeepEP dispatcher (needs DeepEP installed; inter-node unlikely on Slingshot) |
 | grouplimit | each token routed to at most GTOPK of NGROUPS node groups |
 
