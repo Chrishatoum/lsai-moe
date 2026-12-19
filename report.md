@@ -388,15 +388,22 @@ The single-node workload tests used passages from one book and fixed output leng
 
 ## 7. Contributions
 
+**Christophe Hatoum** set up the cluster environment (containers, Megatron-LM checkout, `env/setup.sh`), built the all-to-all bandwidth benchmark and the training/serving job harness (`bench/submit.sh`, `bench/parse.py`, `bench/sweep.sh`), defined the granularity model family (`dense`, `g1`–`g16`) and training levers (`bench/train/`), wrote the `d* = C/(2B)` communication-cost prediction (`theory/roofline.py`) and the project explainer, and ran the unoptimised and grouped-GEMM training baselines (§3.1–3.2).
+
+**Darius Foodeei** ran the training lever sweeps one at a time and combined (§3.3–3.4), designed and verified the two-stage hierarchical (NVLink-then-Slingshot) token dispatcher (§3.5, `proto/hier_a2a`), and trained the two headline models, `big` (40.5B) and `gptoss120b` (115.8B), to find the best combination of levers at realistic scale (§3.6). He also ran a separate real-data iso-wallclock granularity campaign on FineWeb-Edu comparing hard node-limited and soft topology-aware routing (`exp/iso_wallclock`, Appendix B), and built the training results page and its charts (`docs/results.md`, `bench/plot.py`).
+
 **Alexandros Pantalos** built the serving workload benchmarks and compared GPU counts per copy, native Qwen3 FP8 and BF16 weights at TP1 and TP2, prefix caching and request routing across independent replicas. He measured throughput under latency targets and the effect of long prompts on short responses. He also evaluated EAGLE-3 on Qwen3 and gpt-oss-120B and instrumented vLLM to show how gaps in CUDA graph coverage accounted for most of Qwen3’s slowdown at 128 concurrent requests.
 
 ## Appendix
 
 ### A. Full result tables and job IDs
 
+- (Christophe, Darius) [Training results](results/train.csv) (215 runs across baseline, grouped GEMM, one-at-a-time and combined levers, headline models), raw logs in `results/logs/`; [network bandwidth prediction](theory/roofline.py) against measured all-to-all bandwidth (§1.3, §3.7).
+- (Darius) [Two-stage exchange results](docs/results.md#two-stage-token-exchange-darius) (38 Megatron runs + 6 standalone exchange benchmarks, `proto/hier_a2a`); [iso-wallclock campaign results](exp/iso_wallclock/results_summary.csv) and [per-step curves](exp/iso_wallclock/results_curves.csv).
 - (Alexandros) [GPUs per copy](results/tp-4106640-a0.csv), [prefix caching](docs/serving.md#prefix-caching-alexandros), [latency targets](docs/serving.md#throughput-at-a-latency-target-alexandros), [speculative decoding and retries](results/spec-final.csv), [six low-load repeats](docs/serving.md#six-paired-repeats-on-gpt-oss-at-low-load), [CUDA graph coverage](docs/serving.md#why-five-drafts-slow-down-on-qwen3), [replica routing](docs/serving.md#routing-results), [mixed prompt lengths](docs/serving.md#streaming-results) and [FP8 weights](docs/serving.md#fp8-weights-at-tp1-and-tp2).
 
 ### B. Detailed write-ups
 
+- (Christophe, Darius) [Training results page and charts](docs/results.md); [plain-language explainer of granularity, nodes and the communication cliff](docs/explainer.md); [two-stage dispatcher prototype](proto/hier_a2a); [iso-wallclock granularity campaign on real data](exp/iso_wallclock/RESULTS.md)
 - (Theo and Alexandros) [Serving experiments on GH200](docs/serving.md)
 - (Alexandros) [Workload benchmark instructions](bench/README.md#prefix-caching-on-real-text-prompts) and [plotting script](bench/plot_serving_workloads.py)
