@@ -174,6 +174,40 @@ Overlap without delayed weight gradients (`overlap_a2a_nodw`, needed since the c
 
 ### 3.5 Two-stage token exchange
 
+The stock exchange sends a separate copy of a token over the network for every expert it is routed to. With g16, a token goes to 16 experts, and on 4 or 8 nodes several of those usually sit on the same remote node — so the same token crosses the slow Slingshot link more than once. The two-stage exchange (`proto/hier_a2a`) sends each token at most once to each remote node over Slingshot; that node then copies it to its own GPUs over NVLink, about 6× faster. Results travel back the same way, summed inside the node before crossing the network again. It replaces Megatron's token dispatcher at run time without modifying the Megatron checkout.
+
+We verified correctness before trusting the throughput numbers: outputs and gradients match the stock exchange to rounding error (relative 1e-7 in FP32) on 2, 4 and 8 nodes, both unrestricted and with group-limited routing (`GTOPK=1`).
+
+**Inside Megatron**, on top of grouped GEMM, same settings as the sweep above (losses at step 15 match the flat runs, 8.71–8.75):
+
+![Flat grouped GEMM vs best stock levers vs two-stage hierarchical exchange on 2, 4 and 8 nodes](docs/img/hier_a2a.svg)
+
+| Nodes | Model | Flat `gg` | `hier_bf16` | `hier_fp8` | `hier_bf16` + `grouplimit` | Best vs flat `gg` | Share of 1-node |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2 | g4 | 19,021 | 16,890 (0.89×) | – | 17,827 (0.94×) | 0.94× | 76% |
+| 2 | g8 | 12,669 | 14,158 (1.12×) | – | 16,198 (1.28×) | 1.28× | 75% |
+| 2 | g16 | 7,619 | 13,321 (1.75×) | – | 14,811 (1.94×) | **1.94×** | 84% |
+| 4 | g4 | 14,228 | 13,271 (0.93×) | – | 16,950 (1.19×) | 1.19× | 72% |
+| 4 | g8 | 8,888 | 11,211 (1.26×) | – | 15,925 (1.79×) | 1.79× | 74% |
+| 4 | g16 | 4,665 | 9,724 (2.08×) | 9,950 (2.13×) | 12,914 (2.77×) | **2.77×** | 73% |
+| 8 | g4 | 11,520 | 10,426 (0.91×) | – | 15,120 (1.31×) | 1.31× | 65% |
+| 8 | g8 | 6,744 | 7,701 (1.14×) | – | 14,676 (2.18×) | 2.18× | 68% |
+| 8 | g16 | 4,136 | 6,337 (1.53×) | 6,926 (1.67×) | **12,623 (3.05×)** | **3.05×** | **72%** |
+
+- **Without group-limited routing**, `hier_bf16` beats flat `gg` whenever `k` is large enough that duplicate node copies exist (g8: 1.12–1.26×, g16: 1.53–2.08×), but trails by 7–11% on g4, where few tokens hit multiple experts on the same remote node, so the extra local copy step is pure overhead. Adding FP8 on the cross-node dispatch stage (`hier_fp8`) lifts g16 to 2.13× on 4 nodes and 1.67× on 8 nodes.
+- **With group-limited routing** (`grouplimit`, `GTOPK=1`), the two levers compound: `grouplimit` gave almost nothing on the flat dispatcher (§3.3), but pairing it with two-stage deduplication removes nearly all Slingshot traffic, lifting every model on 4 and 8 nodes. g16 on 8 nodes goes from 4,136 to **12,623 tok/s/GPU (3.05×)**, recovering **72% of 1-node speed**, against 24% for the best stock combination (§3.4).
+- **Compatibility (g16, 4 nodes):** `hier_bf16 + fusion` runs cleanly at 9,738 tok/s/GPU (same as `hier_bf16` alone). `hier_bf16 + overlap_a2a` and `hier_bf16 + overlap_a2a_nodw` both fail in Transformer Engine with the same assertion as in §3.3, confirming `--overlap-moe-expert-parallel-comm` is incompatible with the monkey-patched dispatcher regardless of delayed weight gradients.
+
+**Isolating the exchange itself** (`bench_hier.py`, one MoE layer, 4,096 tokens per GPU, forward and backward), speed-up over the flat BF16 exchange:
+
+| Model | 2n | 4n | 8n | 2n, `GTOPK=1` | 4n, `GTOPK=1` | 8n, `GTOPK=1` |
+|---|---:|---:|---:|---:|---:|---:|
+| g4 | 1.11× | 1.04× | 0.91× | 1.37× | 1.68× | 1.90× |
+| g8 | 1.71× | 1.50× | 1.19× | 2.20× | 2.77× | 3.28× |
+| g16 | 2.57× | 2.29× | 1.60× | 3.32× | 4.45× | **5.00×** |
+
+This isolates the effect the mechanism is built on: on 8 nodes for g16, `hier_bf16` cuts Slingshot traffic 2.22× unrestricted (15.9× with `GTOPK=1`); `hier_fp8` reaches 1.69× unrestricted (2.96× byte reduction) and 5.09× with `GTOPK=1` (21.1× Slingshot byte reduction: 224 MB falls to 7.2 MB dispatch + 14.0 MB combine). The two-stage exchange works by raising the effective per-GPU bandwidth term in the d* model (§1.2) rather than changing GPU compute, which is why it pays off most exactly where the flat exchange sends the most duplicate copies — fine granularity, many nodes, unrestricted routing.
+
 ### 3.6 Large models
 
 ### 3.7 Granularity vs network: measured against predicted
