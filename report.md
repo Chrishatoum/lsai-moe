@@ -70,6 +70,19 @@ Most tests capped the number of requests in flight and sent a new request as soo
 
 ### 3.1 Unoptimised baseline
 
+All training numbers are tokens/s/GPU: hidden size 2048, 16 layers, sequence length 4096, 15 steps on synthetic data, mean of the last 5. Compute per token and total expert parameters are identical across `dense`, `g1`–`g16`; only expert width changes (§1.1).
+
+| Model | 1 node | 2 nodes | 4 nodes | 8 nodes |
+|---|---:|---:|---:|---:|
+| dense | 41,374 | 39,453 | 27,925 | 34,149 |
+| g1 | 22,228 | 27,045 | – | – |
+| g2 | 21,080 | 23,024 | 21,351 | – |
+| g4 | 15,843 | 16,379 | 15,122 | 11,519 |
+| g8 | 10,504 | 12,585 | 8,844 | 6,618 |
+| g16 | 6,122 | 7,237 | 4,225 | 3,995 |
+
+g1 and g2 stop early: they have fewer experts than GPUs on 4 or 8 nodes. Finer experts are already slower on a single node, before any cross-node communication, because the stock dispatcher runs each GPU's local experts one after another instead of as one batched job.
+
 ### 3.2 Grouped GEMM as the real base
 
 ### 3.3 Levers one at a time
